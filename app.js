@@ -190,7 +190,7 @@
 
   // ---------------------------------------------------------------- trip workspace
   async function loadTrip(id) {
-    const [trip, rules, members, households, constraints, dests, listings, noms, evals, ballot, results, vetoes, weekVotes, messages, favs, seen] = await Promise.all([
+    const [trip, rules, members, households, constraints, dests, listings, noms, evals, ballot, results, vetoes, weekVotes, messages, favs, seen, regionSponsors] = await Promise.all([
       sb.from("trips").select("*").eq("id", id).maybeSingle(),
       sb.from("trip_rules").select("*").eq("trip_id", id).maybeSingle(),
       sb.from("memberships").select("*, profiles(display_name, email)").eq("trip_id", id),
@@ -207,12 +207,13 @@
       sb.from("messages").select("*").eq("trip_id", id).order("created_at", { ascending: true }).limit(400),
       sb.from("favorites").select("trip_listing_id").eq("user_id", uid()),
       sb.from("seen_listings").select("trip_listing_id").eq("user_id", uid()),
+      sb.rpc("trip_region_sponsors", { t: id }),
     ]);
     if (!trip.data) return null;
     const me = (members.data || []).find((m) => m.user_id === uid());
     const listingIds = (listings.data || []).map((l) => l.listing_id);
     const { data: windows } = listingIds.length ? await sb.from("availability_windows").select("*").in("listing_id", listingIds) : { data: [] };
-    return { trip: trip.data, rules: rules.data, members: members.data || [], households: households.data || [], constraints: constraints.data || [], dests: dests.data || [], listings: listings.data || [], noms: noms.data || [], evals: evals.data || [], ballot: ballot.data, result: (results.data || [])[0] || null, vetoes: vetoes.data || [], weekVotes: weekVotes.data || [], messages: messages.data || [], windows: windows || [], favs: new Set((favs.data || []).map((f) => f.trip_listing_id)), seen: new Set((seen.data || []).map((f) => f.trip_listing_id)), me };
+    return { trip: trip.data, rules: rules.data, members: members.data || [], households: households.data || [], constraints: constraints.data || [], dests: dests.data || [], listings: listings.data || [], noms: noms.data || [], evals: evals.data || [], ballot: ballot.data, result: (results.data || [])[0] || null, vetoes: vetoes.data || [], weekVotes: weekVotes.data || [], messages: messages.data || [], windows: windows || [], sponsors: Object.fromEntries((regionSponsors.data || []).map((x) => [x.trip_destination_id, x])), favs: new Set((favs.data || []).map((f) => f.trip_listing_id)), seen: new Set((seen.data || []).map((f) => f.trip_listing_id)), me };
   }
   let realtime = null;
   function unwatch() { if (realtime) { sb.removeChannel(realtime); realtime = null; } }
@@ -300,14 +301,25 @@
   }
 
   // ---------------------------------------------------------------- places
+  // A tourism board or large manager can sponsor a region. Their line is labelled, links out, and has no say in any score.
+  const sponsorOf = (destId) => (S.trip.sponsors || {})[destId] || null;
+  const sponsorLine = (destId) => { const s = sponsorOf(destId); return s ? `<div class="sponsorline"><span class="tag sponsored">Sponsored</span> <b>${esc(s.name)}</b> <span>${esc(s.tagline)}</span> <a href="${esc(s.link_url)}" target="_blank" rel="noopener sponsored" data-sponsor-click="${s.sponsor_id}">${esc(s.link_label)} ↗</a></div>` : ""; };
+  const sponsorShown = new Set();
+  function wireSponsors(root) {
+    if (S.demo) return;
+    const ids = new Set(S.trip.dests.map((d) => sponsorOf(d.id)?.sponsor_id).filter(Boolean));
+    ids.forEach((sid) => { const k = S.trip.trip.id + sid; if (sponsorShown.has(k)) return; sponsorShown.add(k); sb.rpc("sponsor_seen", { s: sid, t: S.trip.trip.id, k: "shown" }).then(() => {}, () => {}); });
+    $$("[data-sponsor-click]", root).forEach((a) => a.addEventListener("click", (e) => { e.stopPropagation(); sb.rpc("sponsor_seen", { s: a.dataset.sponsorClick, t: S.trip.trip.id, k: "click" }).then(() => {}, () => {}); }));
+  }
   function renderPlaces(el) {
     const T = S.trip;
     const dests = [...T.dests].sort((a, b) => b.total - a.total);
     el.innerHTML = `
       <div class="card stack"${S.demo ? " hidden" : ""}><h3>Suggest a place</h3><p class="muted small">A town, a park, a resort, a region: the site works out where a group like yours would actually stay, scores it against your rules, estimates travel from every household, and pulls in any partner houses there.</p>
         <form id="f-place" class="row"><label class="f" style="flex:1">Where? <input name="text" required placeholder="e.g. Gatlinburg, Outer Banks, Yellowstone, Disney World"></label><button class="btn primary">Score this place</button></form><div id="place-progress" class="progress" hidden></div></div>
-      <div class="cards">${dests.map((d) => `<div class="card house" data-open-dest="${d.id}" role="button" tabindex="0"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div class="t">${esc(d.places?.facts?.display_name || d.places?.name)}<div class="muted tiny">${esc(d.places?.region)}, ${esc(d.places?.country)}${d.places?.elevation_ft != null ? " · " + d.places.elevation_ft.toLocaleString() + " ft" : ""}</div></div><span class="score">${d.total}<small>/100</small></span></div>${d.status !== "scored" ? `<span class="tag sun"><span class="spinner"></span>scoring…</span>` : d.gate_pass ? `<span class="tag ok">passes your deal-breakers</span>` : `<span class="tag warn">fails a deal-breaker</span>`}<p class="small">${esc((d.summary || "").slice(0, 180))}${(d.summary || "").length > 180 ? "…" : ""}</p><div class="muted tiny">${((n) => `${n} house${n === 1 ? "" : "s"}`)(T.listings.filter((l) => l.trip_destination_id === d.id).length)} here</div></div>`).join("") || `<p class="empty">No places yet.</p>`}</div>`;
+      <div class="cards">${dests.map((d) => `<div class="card house" data-open-dest="${d.id}" role="button" tabindex="0"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div class="t">${esc(d.places?.facts?.display_name || d.places?.name)}<div class="muted tiny">${esc(d.places?.region)}, ${esc(d.places?.country)}${d.places?.elevation_ft != null ? " · " + d.places.elevation_ft.toLocaleString() + " ft" : ""}</div></div><span class="score">${d.total}<small>/100</small></span></div>${d.status !== "scored" ? `<span class="tag sun"><span class="spinner"></span>scoring…</span>` : d.gate_pass ? `<span class="tag ok">passes your deal-breakers</span>` : `<span class="tag warn">fails a deal-breaker</span>`}<p class="small">${esc((d.summary || "").slice(0, 180))}${(d.summary || "").length > 180 ? "…" : ""}</p>${sponsorLine(d.id)}<div class="muted tiny">${((n) => `${n} house${n === 1 ? "" : "s"}`)(T.listings.filter((l) => l.trip_destination_id === d.id).length)} here</div></div>`).join("") || `<p class="empty">No places yet.</p>`}</div>`;
     $$("[data-open-dest]", el).forEach((c) => c.onclick = () => destModal(c.dataset.openDest));
+    wireSponsors(el);
     $("#f-place").onsubmit = async (e) => {
       e.preventDefault(); const text = new FormData(e.target).get("text").trim(); const b = e.target.querySelector("button"); b.disabled = true;
       const p = $("#place-progress"); p.hidden = false; p.innerHTML = `<span class="spinner"></span>Working out where that is, scoring it for your group and estimating travel for every household. About a minute.`;
@@ -321,12 +333,14 @@
     const travel = d.travel || {};
     openModal(`<div class="stack"><h2>${esc(d.places?.facts?.display_name || d.places?.name)} <span class="score">${d.total}<small>/100</small></span></h2>
       <p>${esc(d.summary || "")}</p>
+      ${sponsorLine(d.id)}
       <div class="grid2"><div><b>Why it might win</b>${(d.pros || []).map((p) => `<div class="small">· ${esc(p)}</div>`).join("")}</div><div><b>Why it might lose</b>${(d.cons || []).map((p) => `<div class="small">· ${esc(p)}</div>`).join("")}</div></div>
       <h3>Travel from each household</h3><div class="table-wrap"><table class="t"><tr><th>Household</th><th>Difficulty</th><th>Hours</th><th>Route</th></tr>${S.trip.households.map((h) => { const t = travel[h.id]; return `<tr><td>${esc(h.name)}</td><td>${t ? t.difficulty + "/10" : "?"}</td><td>${t ? t.hours : "?"}</td><td class="small">${esc(t?.route || "")}${t?.notes ? `<div class="muted tiny">${esc(t.notes)}</div>` : ""}</td></tr>`; }).join("")}</table></div>
       ${evalList(evs)}
       ${(d.places?.facts?.attractions || []).length ? `<h3>Things to do, rated for this group</h3>${d.places.facts.attractions.map((a) => `<div class="small">${"★".repeat(a.rating || 0)}${"☆".repeat(5 - (a.rating || 0))} <b>${esc(a.name)}</b> <span class="muted">${esc(a.category)} · ${esc(a.ages)}</span><div class="muted tiny">${esc(a.why)}</div></div>`).join("")}` : ""}
       <div class="row">${isOrg() ? `<button class="btn small" id="rescore-dest">Re-score this place</button>` : ""}<button class="btn small" id="prospect">Search the web for houses here</button></div><div id="dest-progress" class="progress" hidden></div></div>`);
     const prog = (html) => { const p = $("#dest-progress"); p.hidden = false; p.innerHTML = html; };
+    wireSponsors($("#modal"));
     $("#rescore-dest")?.addEventListener("click", async () => { prog(`<span class="spinner"></span>Re-scoring…`); try { await callFn("ingest", { action: "rescore_destination", trip_id: S.trip.trip.id, trip_destination_id: id }); S.trip = await loadTrip(S.trip.trip.id); destModal(id); } catch (e) { prog(esc(e.message)); } });
     $("#prospect")?.addEventListener("click", async () => {
       prog(`<span class="spinner"></span>Searching the web for houses that fit your rules (a minute or two)…`);

@@ -151,3 +151,7 @@ code { overflow-wrap: anywhere; }
   .card { padding: 14px; } .card.pad { padding: 16px; }
   .modal { padding: 0; } .modal-card { border-radius: 0; min-height: 100%; padding: 54px 16px 16px; }
 }
+
+/* featured-region sponsor line: plainly labelled, visually quiet */
+.sponsorline { font-size: 13px; background: #fffaf0; border: 1px solid #e8c98f; border-radius: 8px; padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.sponsorline a { font-weight: 700; white-space: nowrap; }

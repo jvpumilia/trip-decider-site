@@ -11,14 +11,26 @@ window.Partner = (() => {
     if (!ps || !ps.length) { P = { partners: [] }; return; }
     const partner = ps.find((p) => p.id === cur) || ps[0]; cur = partner.id;
     const since = new Date(Date.now() - 90 * 864e5).toISOString();
-    const [regions, houses, feeds, leads, inquiries] = await Promise.all([
+    const [regions, houses, feeds, leads, inquiries, statement, closed, featured] = await Promise.all([
       sb.from("partner_regions").select("*").eq("partner_id", cur).order("created_at"),
       sb.from("listings").select("id,title,city,state,bedrooms,bathrooms,sleeps,canonical_url,price_night_cents,fetched_at").eq("partner_id", cur).order("title"),
       sb.from("partner_feeds").select("*").eq("partner_id", cur).order("created_at"),
       sb.from("lead_events").select("listing_id,kind,created_at,trip_id").eq("partner_id", cur).gte("created_at", since).limit(5000),
       sb.from("inquiries").select("*").eq("partner_id", cur).order("created_at", { ascending: false }).limit(50),
+      sb.rpc("partner_statement", { p: cur }),
+      sb.from("partner_statements").select("month,plan,billable_groups,amount_cents,detail").eq("partner_id", cur).order("month", { ascending: false }).limit(12),
+      sb.rpc("my_region_sponsorships", { p: cur }),
     ]);
-    P = { partners: ps, partner, regions: regions.data || [], houses: houses.data || [], feeds: feeds.data || [], leads: leads.data || [], inquiries: inquiries.data || [] };
+    P = { partners: ps, partner, regions: regions.data || [], houses: houses.data || [], feeds: feeds.data || [], leads: leads.data || [], inquiries: inquiries.data || [], statement: statement.data || null, closed: closed.data || [], featured: featured.data || [] };
+  }
+
+  // A statement as a spreadsheet file, one row per house.
+  function statementCsv(st, name) {
+    const q = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+    const rows = [["Partner", name], ["Month", st.month.slice(0, 7)], ["Plan", st.plan === "per_lead" ? "Per qualified group" : "Flat monthly"], ["Qualified groups", st.billable_groups], ["Amount (USD)", (st.amount_cents / 100).toFixed(2)], [],
+      ["House", "Added to a trip", "Opened", "Nominated", "Book-direct clicks", "Inquiries", "Qualified groups"],
+      ...(st.by_house || []).map((h) => [h.title, h.placed, h.viewed, h.nominated, h.book_direct_clicks, h.inquiries, h.groups])];
+    return rows.map((r) => r.map(q).join(",")).join("\r\n");
   }
 
   async function render() {
@@ -63,6 +75,20 @@ window.Partner = (() => {
       : p.status === "churned" ? `<span class="tag neutral">Ended</span> Your listing has stopped. Start again under Billing any time.`
       : `<span class="tag sun">Not listed yet</span> Add a region and at least one house, then start your listing under Billing.`;
     const nice = (st) => { const t = String(st || "").replace(/^ok:\s*/, "").replace(/^error:\s*/, "Problem: "); return t ? t[0].toUpperCase() + t.slice(1) : ""; };
+    const monthName = (iso) => new Date(iso.slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+    const dollars = (c) => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
+    const statementCard = () => {
+      const st = P.statement; if (!st) return "";
+      const perLead = st.plan === "per_lead", n = st.billable_groups;
+      const owed = perLead ? `<b>${dollars(st.amount_cents)}</b> so far: ${n} qualified group${n === 1 ? "" : "s"} at ${dollars(st.unit_cents)} each.`
+        : st.amount_cents ? `Your flat fee this month is <b>${dollars(st.amount_cents)}</b>${n ? `, which works out to <b>${dollars(Math.round(st.amount_cents / n))}</b> per qualified group so far` : ""}.` : "Nothing is owed while your listing is off.";
+      return `<div class="card stack"><div class="row" style="justify-content:space-between;align-items:center"><h3>Statement: ${esc(monthName(st.month))} so far</h3><button class="btn small" data-csv="now">Download as a spreadsheet</button></div>
+        <div class="grid3"><div><div class="score">${n}</div><div class="muted tiny">qualified groups</div></div><div><div class="score">${st.trips_reached}</div><div class="muted tiny">trips your houses were added to</div></div><div><div class="score">${st.inquiries}</div><div class="muted tiny">questions sent to you</div></div></div>
+        <p class="small">${owed}</p>
+        <p class="muted tiny">A qualified group is one trip that nominated one of your houses for its ballot, clicked through to book with you, or sent you a question. Being added to a list or opened does not count. Months run on UTC time and close on the 1st.</p>
+        ${(st.by_house || []).length ? `<div class="table-wrap"><table class="t"><tr><th>House</th><th>Added</th><th>Opened</th><th>Nominated</th><th>Clicks</th><th>Questions</th><th>Qualified groups</th></tr>${st.by_house.map((h) => `<tr><td>${esc(h.title)}</td><td>${h.placed}</td><td>${h.viewed}</td><td>${h.nominated}</td><td>${h.book_direct_clicks}</td><td>${h.inquiries}</td><td><b>${h.groups}</b></td></tr>`).join("")}</table></div>` : ""}
+        ${P.closed.length ? `<details><summary class="small">Earlier months</summary><div class="table-wrap" style="margin-top:8px"><table class="t"><tr><th>Month</th><th>Plan</th><th>Qualified groups</th><th>Amount</th><th></th></tr>${P.closed.map((c) => `<tr><td>${esc(monthName(c.month))}</td><td>${c.plan === "per_lead" ? "Per group" : "Flat"}</td><td>${c.billable_groups}</td><td>${dollars(c.amount_cents)}</td><td><button class="link" data-csv="${esc(c.month)}">Spreadsheet</button></td></tr>`).join("")}</table></div></details>` : ""}</div>`;
+    };
     const feedFor = (hid) => P.feeds.find((f) => f.kind === "ical" && f.listing_id === hid);
     const listingFeeds = P.feeds.filter((f) => f.kind !== "ical");
     const count = (hid, kind, days) => { const cut = Date.now() - days * 864e5; return P.leads.filter((e) => (hid == null || e.listing_id === hid) && e.kind === kind && new Date(e.created_at).getTime() >= cut).length; };
@@ -89,6 +115,11 @@ window.Partner = (() => {
           <h3 style="margin-top:8px">Teammates</h3><p class="small">Someone else at ${esc(p.name)} can join this account with the code <b style="letter-spacing:.06em">${esc(p.claim_code || "")}</b> after signing in.</p></div>
       </div>
 
+      ${statementCard()}
+      ${P.featured.length ? `<div class="card stack"><h3>Featured region</h3><p class="muted small">Your line is shown, marked Sponsored, when a group looks at a place inside your area. It never changes a score.</p>
+        ${P.featured.map((f) => `<div style="border-top:1px solid var(--line2);padding-top:8px"><b>${esc(f.name)}</b> ${f.active ? `<span class="tag ok">running</span>` : `<span class="tag neutral">not running</span>`} <span class="muted tiny">within ${Number(f.radius_miles)} miles${f.ends_on ? " · until " + esc(f.ends_on) : ""}</span><div class="small">${esc(f.tagline)}</div>
+          <div class="grid3" style="margin-top:6px"><div><div class="score">${f.shown_30}</div><div class="muted tiny">groups shown your line, last 30 days</div></div><div><div class="score">${f.click_30}</div><div class="muted tiny">clicks to your site, last 30 days</div></div><div><div class="score">${f.shown_90} <span class="muted tiny">/ ${f.click_90}</span></div><div class="muted tiny">shown / clicks, last 90 days</div></div></div></div>`).join("")}</div>` : ""}
+
       <div class="card stack"><h3>Your houses (${P.houses.length})</h3>
         <form id="f-house" class="stack"><div class="row"><label class="f" style="flex:1">Link to the house on ${esc(p.website)} <input name="url" type="url" required placeholder="https://${esc(p.website)}/…"></label><button class="btn primary">Add this house</button></div>
           <div id="house-needs" class="stack" hidden><p class="msg info" id="house-note"></p><div class="grid3"><label class="f">Name <input name="title"></label><label class="f">Town <input name="city"></label><label class="f">State <input name="state" maxlength="40"></label><label class="f">Bedrooms <input name="bedrooms" type="number" min="1" max="60"></label><label class="f">Bathrooms <input name="bathrooms" type="number" step="0.5" min="0" max="60"></label><label class="f">Sleeps <input name="sleeps" type="number" min="1" max="120"></label></div></div>
@@ -107,6 +138,10 @@ window.Partner = (() => {
           <label class="tiny">Status <select data-inq="${q.id}" style="width:auto;min-height:32px;padding:2px 8px">${["sent", "replied", "booked", "closed"].map((s) => `<option ${q.status === s ? "selected" : ""}>${s}</option>`).join("")}</select></label></div>`).join("") || `<p class="empty">None yet. They also arrive by email at ${esc(p.contact_email || "")}; just reply to answer.</p>`}</div>`;
 
     const again = async () => { await load(); renderDash(); };
+    $$("[data-csv]").forEach((b) => b.onclick = () => {
+      const st = b.dataset.csv === "now" ? P.statement : P.closed.find((c) => c.month === b.dataset.csv)?.detail; if (!st) return;
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([statementCsv(st, p.name)], { type: "text/csv" })); a.download = `trip-decider-statement-${st.month.slice(0, 7)}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 500);
+    });
     $("#p-pick")?.addEventListener("change", async (e) => { cur = e.target.value; await again(); });
     $("#f-region").onsubmit = async (e) => {
       e.preventDefault(); const f = Object.fromEntries(new FormData(e.target).entries()); const b = e.target.querySelector("button"); b.disabled = true;
