@@ -18,8 +18,19 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#modal").hidden) closeModal(); });
   const go = (hash) => { location.hash = hash; };
 
-  const S = { session: null, profile: null, trip: null };
+  const S = { session: null, profile: null, trip: null, demo: false };
+  const uid = () => (S.demo && S.trip) ? S.trip.me.user_id : S.session.user.id;
   window.TD = { sb, S, $, $$, esc, toast, openModal, closeModal, go, fmtDate, fmtDT, money };
+  // The sample trip is read-only: looking around works, anything that would save is stopped here.
+  const demoBlock = (e) => {
+    if (!S.demo || !e.target.closest) return;
+    if (!e.target.closest("#panel, #modal-body")) return;
+    const t = e.target.closest("button, input, select, textarea, form"); if (!t) return;
+    if (e.target.closest("[data-tab], [data-open-house], [data-open-dest], summary, a")) return;
+    e.preventDefault(); e.stopPropagation();
+    if (e.type !== "change") toast("This is a sample trip, so nothing here can be changed. Set up your own to try it for real.", 4500);
+  };
+  ["click", "submit", "change"].forEach((ev) => document.addEventListener(ev, demoBlock, true));
 
   async function callFn(name, body) {
     const { data: { session } } = await sb.auth.getSession();
@@ -34,14 +45,14 @@
   async function boot() {
     const { data: { session } } = await sb.auth.getSession();
     S.session = session;
-    sb.auth.onAuthStateChange((_e, s) => { S.session = s; route(); });
+    sb.auth.onAuthStateChange((_e, s) => { const was = !!S.session; S.session = s; if (s && !was) { let next = null; try { const n = JSON.parse(localStorage.getItem("td_next") || "null"); localStorage.removeItem("td_next"); if (n && Date.now() - n.at < 3600e3) next = n.to; } catch { /* fine */ } if (next) { go(next); return; } if (location.hash.startsWith("#/signin")) { go("#/"); return; } } route(); });
     await route();
   }
   async function loadProfile() {
     if (!S.session) { S.profile = null; return; }
-    const { data } = await sb.from("profiles").select("*").eq("id", S.session.user.id).maybeSingle();
+    const { data } = await sb.from("profiles").select("*").eq("id", uid()).maybeSingle();
     S.profile = data;
-    if (!data) { const { data: created } = await sb.from("profiles").insert({ id: S.session.user.id, display_name: S.session.user.user_metadata?.name || (S.session.user.email || "Member").split("@")[0], email: S.session.user.email }).select("*").single(); S.profile = created; }
+    if (!data) { const { data: created } = await sb.from("profiles").insert({ id: uid(), display_name: S.session.user.user_metadata?.name || (S.session.user.email || "Member").split("@")[0], email: S.session.user.email }).select("*").single(); S.profile = created; }
     $("#userchip").hidden = false; $("#user-name").textContent = S.profile?.display_name || S.session.user.email;
   }
   $("#signout").onclick = async () => { await sb.auth.signOut(); $("#userchip").hidden = true; go("#/"); };
@@ -80,15 +91,72 @@
     $("#f-pw").onsubmit = async (e) => { e.preventDefault(); const { error } = await sb.auth.updateUser({ password: new FormData(e.target).get("password") }); const el = $("#auth-msg"); el.hidden = false; if (error) { el.textContent = error.message; el.className = "msg"; return; } el.textContent = "Saved. Taking you to your trips…"; el.className = "msg ok"; setTimeout(() => go("#/"), 800); };
   }
 
+  // ---------------------------------------------------------------- landing (signed out) and sample trip
+  let demoData = null;
+  async function loadDemo() { if (!demoData) { try { demoData = await fetch("demo.json?v=" + (window.TD_BUILD || "1")).then((r) => r.ok ? r.json() : null); } catch { demoData = null; } } return demoData; }
+  function renderLanding() {
+    $("#app").innerHTML = `
+      <section class="hero">
+        <div class="hero-text">
+          <h1>Pick the place without the family fight.</h1>
+          <p class="lead">Your group writes its own rules. Every house is scored the same way. Then you decide by a method you agreed on before anyone had a favorite.</p>
+          <div class="row"><a class="btn primary big" href="#/signin">Set up a trip. It's free.</a><a class="btn big" href="#/demo">See a sample trip</a></div>
+          <p class="muted tiny">For reunions, friend trips, and any group that has to agree on one place to stay.</p>
+        </div>
+        <div class="hero-card" id="hero-card"><div class="card"><p class="muted small">Loading a real scorecard…</p></div></div>
+      </section>
+      <section class="stack">
+        <h2>How it works</h2>
+        <div class="cards four">
+          <div class="card stack"><span class="stepnum">1</span><h3>Write your rules</h3><p class="small">Deal-breakers first: enough real bedrooms, a price ceiling, how far anyone will travel. Then how much each thing matters. Type anything in your own words, like <i>“Grandma can't do stairs,”</i> and it becomes a rule the site can check.</p></div>
+          <div class="card stack"><span class="stepnum">2</span><h3>Add places and houses</h3><p class="small">Paste any listing link: Airbnb, VRBO, or a cabin company's own site. In about a minute the house is read, placed, and scored against your rules, with the reason for every point and a list of what to ask the host.</p></div>
+          <div class="card stack"><span class="stepnum">3</span><h3>Nominate and vote</h3><p class="small">Each household nominates its two picks. Then everyone votes by the method you chose up front: ranked choice, approval, scores, or let the top score win. Nominations and voting lock on the dates you set.</p></div>
+          <div class="card stack"><span class="stepnum">4</span><h3>Book the winner</h3><p class="small">The count is shown round by round. If the winner can't be booked, the rule you agreed on decides what happens next. No re-litigating in the group text.</p></div>
+        </div>
+      </section>
+      <section class="grid2">
+        <div class="card stack"><h2>Why it's fair</h2>
+          <p class="small"><b>One scorer, one set of rules.</b> Your sister's find and your own are judged exactly the same way. Nobody, including the organizer, can edit a score.</p>
+          <p class="small"><b>Deal-breakers are checked, not argued.</b> A house that fails one is out however nice it looks. When a listing doesn't say, the site says so and tells you what to ask.</p>
+          <p class="small"><b>The rules are agreed first.</b> How you'll decide, who gets how many nominations, and when things lock are written down before anyone has a favorite.</p></div>
+        <div class="card stack"><h2>Free for your group</h2>
+          <p class="small">Families and friends never pay. Lodging companies can pay to have their houses added to the list in areas you're considering.</p>
+          <p class="small">Those houses are marked <span class="tag sponsored">Sponsored</span>, scored by exactly the same rules as everything else, and never reach your ballot unless one of your households nominates them. A sponsor can't buy a score, and never sees who you are unless you choose to contact them.</p></div>
+      </section>
+      <section class="card stack partner-cta">
+        <h2>Manage large vacation homes?</h2>
+        <p class="small">Groups using Trip Decider have a headcount, a bedroom requirement, a budget, and a week in mind. Put your houses in front of them at the moment they're choosing, with a Book Direct link and your real calendar. You're scored like everyone else, so the only groups you hear from are ones your house actually fits.</p>
+        <div class="row"><a class="btn" href="#/partners">List your houses</a></div>
+      </section>
+      <p class="muted tiny" style="text-align:center">The sample trip uses a made-up family and real public listings. Scores are our system's judgment against that family's rules, not a rating of the property.</p>`;
+    loadDemo().then((d) => {
+      const box = $("#hero-card"); if (!box) return;
+      if (!d) { box.innerHTML = ""; return; }
+      const win = d.listings.find((l) => l.id === d.result?.winner_trip_listing_id) || d.listings[0];
+      const cs = d.constraints, evs = d.evals.filter((e) => e.trip_listing_id === win.id);
+      const sum = cs.filter((c) => c.active && c.kind === "criterion").reduce((a, c) => a + c.weight, 0) || 1;
+      const rows = evs.map((e) => ({ e, c: cs.find((c) => c.id === e.constraint_id) })).filter((x) => x.c).sort((a, b) => (a.c.kind === "gate" ? 0 : 1) - (b.c.kind === "gate" ? 0 : 1) || b.c.weight - a.c.weight).slice(0, 6);
+      box.innerHTML = `<a class="card stack scorecard" href="#/demo/houses" style="text-decoration:none;color:inherit">
+        <div class="muted tiny" style="font-weight:700">FROM THE SAMPLE TRIP · THE HOUSE THAT WON</div>
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><b style="font-size:17px">${esc(win.listings.title)}</b><span class="score">${win.total}<small>/100</small></span></div>
+        <div class="muted tiny">${esc([win.listings.city, win.listings.state].filter(Boolean).join(", "))} · ${win.listings.bedrooms ?? "?"} bedrooms</div>
+        ${rows.map(({ e, c }) => c.kind === "gate"
+          ? `<div class="sc-row"><span class="ic ${e.passed === true ? "pass" : e.passed === false ? "fail" : "unk"}">${e.passed === true ? "✓" : e.passed === false ? "✗" : "?"}</span><span>${esc(c.label)}</span><span class="tag ${e.passed === true ? "ok" : e.passed === false ? "warn" : "sun"}">${e.passed === true ? "passes" : e.passed === false ? "fails" : "ask host"}</span></div>`
+          : `<div class="sc-row"><span class="ic">·</span><span>${esc(c.label)}<div class="bar"><i style="width:${Math.round(100 * (e.raw || 0))}%"></i></div></span><b>${Math.round(100 * (e.raw || 0) * c.weight / sum)}<span class="muted tiny"> / ${Math.round(100 * c.weight / sum)}</span></b></div>`).join("")}
+        <span class="tiny" style="color:var(--accent);font-weight:700">Open the sample trip →</span></a>`;
+    });
+  }
+
   // ---------------------------------------------------------------- home
   async function renderHome() {
-    const { data: ms } = await sb.from("memberships").select("role, household_id, trips(id, title, status, nights, season_start, season_end, check_in, check_out, created_at)").eq("user_id", S.session.user.id);
+    const { data: ms } = await sb.from("memberships").select("role, household_id, trips(id, title, status, nights, season_start, season_end, check_in, check_out, created_at)").eq("user_id", uid());
     const trips = (ms || []).map((m) => ({ ...m.trips, role: m.role })).filter((t) => t.id).sort((a, b) => b.created_at.localeCompare(a.created_at));
     const statusWord = { setup: "Still being set up", open: "Open: adding and nominating", locked: "Ballot locked, voting", voting: "Voting", decided: "Decided", archived: "Archived" };
     $("#app").innerHTML = `
       <div class="row" style="justify-content:space-between;align-items:center"><h1>Your trips</h1><a class="btn primary" href="#/new">Set up a new trip</a></div>
       <div class="cards">${trips.map((t) => `<a class="card house" href="#/trip/${t.id}" style="text-decoration:none;color:inherit"><div class="t">${esc(t.title)}</div><div class="muted small">${esc(statusWord[t.status] || t.status)} · ${t.nights} nights${t.check_in ? " · " + fmtDate(t.check_in) : t.season_start ? " · " + fmtDate(t.season_start) + " to " + fmtDate(t.season_end) : ""}</div><span class="tag ${t.role === "organizer" ? "info" : "neutral"}">${t.role}</span></a>`).join("") || `<p class="empty">No trips yet. Set one up, or join one with the code your organizer sent.</p>`}</div>
-      <div class="card stack" style="max-width:520px"><h3>Join a trip with a code</h3><form id="f-join" class="row"><label class="f" style="flex:1">The code from the group text <input name="code" required placeholder="e.g. 7A3F9C2B1D" style="text-transform:uppercase"></label><button class="btn">Join</button></form><p id="join-msg" class="msg" hidden></p></div>`;
+      <div class="card stack" style="max-width:520px"><h3>Join a trip with a code</h3><form id="f-join" class="row"><label class="f" style="flex:1">The code from the group text <input name="code" required placeholder="e.g. 7A3F9C2B1D" style="text-transform:uppercase"></label><button class="btn">Join</button></form><p id="join-msg" class="msg" hidden></p></div>
+      <p class="muted tiny">Run a lodging company? <a href="#/partners">List your houses.</a> · <a href="#/welcome">About Trip Decider</a> · <a href="#/demo">Sample trip</a></p>`;
     $("#f-join").onsubmit = async (e) => {
       e.preventDefault(); const code = new FormData(e.target).get("code").trim();
       const { data, error } = await sb.rpc("join_trip", { code, name: S.profile?.display_name || null });
@@ -99,7 +167,7 @@
 
   // ---------------------------------------------------------------- trip workspace
   async function loadTrip(id) {
-    const [trip, rules, members, households, constraints, dests, listings, noms, evals, ballot, results, vetoes, weekVotes, messages] = await Promise.all([
+    const [trip, rules, members, households, constraints, dests, listings, noms, evals, ballot, results, vetoes, weekVotes, messages, favs, seen] = await Promise.all([
       sb.from("trips").select("*").eq("id", id).maybeSingle(),
       sb.from("trip_rules").select("*").eq("trip_id", id).maybeSingle(),
       sb.from("memberships").select("*, profiles(display_name, email)").eq("trip_id", id),
@@ -109,17 +177,19 @@
       sb.from("trip_listings").select("*, listings(*)").eq("trip_id", id).order("total", { ascending: false }),
       sb.from("nominations").select("*").eq("trip_id", id),
       sb.from("evaluations").select("*").eq("trip_id", id),
-      sb.from("ballots").select("*").eq("trip_id", id).eq("user_id", S.session.user.id).maybeSingle(),
+      sb.from("ballots").select("*").eq("trip_id", id).eq("user_id", uid()).maybeSingle(),
       sb.from("results").select("*").eq("trip_id", id).order("computed_at", { ascending: false }).limit(1),
       sb.from("vetoes").select("*").eq("trip_id", id),
       sb.from("week_votes").select("*").eq("trip_id", id),
       sb.from("messages").select("*").eq("trip_id", id).order("created_at", { ascending: true }).limit(400),
+      sb.from("favorites").select("trip_listing_id").eq("user_id", uid()),
+      sb.from("seen_listings").select("trip_listing_id").eq("user_id", uid()),
     ]);
     if (!trip.data) return null;
-    const me = (members.data || []).find((m) => m.user_id === S.session.user.id);
+    const me = (members.data || []).find((m) => m.user_id === uid());
     const listingIds = (listings.data || []).map((l) => l.listing_id);
     const { data: windows } = listingIds.length ? await sb.from("availability_windows").select("*").in("listing_id", listingIds) : { data: [] };
-    return { trip: trip.data, rules: rules.data, members: members.data || [], households: households.data || [], constraints: constraints.data || [], dests: dests.data || [], listings: listings.data || [], noms: noms.data || [], evals: evals.data || [], ballot: ballot.data, result: (results.data || [])[0] || null, vetoes: vetoes.data || [], weekVotes: weekVotes.data || [], messages: messages.data || [], windows: windows || [], me };
+    return { trip: trip.data, rules: rules.data, members: members.data || [], households: households.data || [], constraints: constraints.data || [], dests: dests.data || [], listings: listings.data || [], noms: noms.data || [], evals: evals.data || [], ballot: ballot.data, result: (results.data || [])[0] || null, vetoes: vetoes.data || [], weekVotes: weekVotes.data || [], messages: messages.data || [], windows: windows || [], favs: new Set((favs.data || []).map((f) => f.trip_listing_id)), seen: new Set((seen.data || []).map((f) => f.trip_listing_id)), me };
   }
   let realtime = null;
   function watch(id) {
@@ -139,6 +209,18 @@
   const locked = () => { const r = S.trip.rules; return ["voting", "decided", "archived"].includes(S.trip.trip.status) || (r?.nominations_close && new Date(r.nominations_close) < new Date()); };
   const votingOpen = () => { const r = S.trip.rules; return ["open", "locked", "voting"].includes(S.trip.trip.status) && (!r?.voting_closes || new Date(r.voting_closes) >= new Date()); };
   const onBallot = () => S.trip.listings.filter((l) => l.is_finalist && l.status === "scored" && l.avail_status !== "unavailable" && !S.trip.vetoes.some((v) => v.trip_listing_id === l.id));
+  const isFav = (l) => S.trip.favs?.has(l.id);
+  const isNew = (l) => !S.demo && S.trip.me && l.added_by !== uid() && !S.trip.seen?.has(l.id) && new Date(l.created_at).getTime() > new Date(S.trip.me.joined_at).getTime();
+  const favBtn = (l) => S.demo ? "" : `<button class="fav ${isFav(l) ? "on" : ""}" data-fav="${l.id}" title="${isFav(l) ? "Remove from my favorites" : "Save to my favorites (only you see this)"}" aria-label="favorite">${isFav(l) ? "♥" : "♡"}</button>`;
+  async function toggleFav(id) {
+    const l = S.trip.listings.find((x) => x.id === id); if (!l) return;
+    if (isFav(l)) { await sb.from("favorites").delete().eq("user_id", uid()).eq("trip_listing_id", id); S.trip.favs.delete(id); }
+    else { const { error } = await sb.from("favorites").insert({ user_id: uid(), trip_listing_id: id }); if (error) return toast(error.message, 5000); S.trip.favs.add(id); if (l.is_sponsored) callFn("partner", { action: "track", trip_listing_id: id, kind: "favorited" }).catch(() => {}); }
+  }
+  const unread = () => { if (S.demo || !S.trip.me) return { n: 0, mine: 0 }; const since = S.trip.me.chat_read_at || S.trip.me.joined_at || ""; const ms = S.trip.messages.filter((m) => m.user_id !== uid() && m.created_at > since); return { n: ms.length, mine: ms.filter((m) => (m.mentions || []).includes(uid())).length }; };
+  // What the owner's own calendar (a partner feed) says about our dates, when we have dates.
+  const calendarSays = (l) => { const t = S.trip.trip; if (!t.check_in || !t.check_out) return ""; const ws = S.trip.windows.filter((w) => w.listing_id === l.listing_id && w.source === "feed" && w.start_date < t.check_out && t.check_in < w.end_date); if (ws.some((w) => w.status === "booked")) return "booked"; return ws.some((w) => w.status === "available" && w.start_date <= t.check_in && w.end_date >= t.check_out) ? "open" : ""; };
+  const calendarTag = (l) => { const c = calendarSays(l); return c === "booked" ? `<span class="tag warn">owner's calendar: booked for our dates</span>` : c === "open" && l.avail_status !== "available" ? `<span class="tag ok">owner's calendar: open for our dates</span>` : ""; };
   const statusTag = (l) => l.status === "scored" ? "" : l.status === "error" ? `<span class="tag warn">scoring failed</span>` : `<span class="tag sun"><span class="spinner"></span>scoring…</span>`;
   // A gate can pass, fail, or be unknown (the listing didn't say; the host has to confirm). Only a real failure is a red mark.
   const gateState = (l) => { if (l.status !== "scored") return ""; if (l.gate_pass) return "pass"; const gs = S.trip.evals.filter((e) => e.trip_listing_id === l.id && e.passed !== null && S.trip.constraints.find((c) => c.id === e.constraint_id && c.kind === "gate")); return gs.some((e) => e.passed === false) ? "fail" : "unknown"; };
@@ -149,13 +231,14 @@
     const T = S.trip, t = T.trip;
     const tabs = TABS.filter(([k]) => k !== "settings" || isOrg());
     $("#app").innerHTML = `
+      ${S.demo ? `<div class="demo-banner"><span><b>Sample trip.</b> A made-up family, real listings, scored and counted by the same engine your trip would use. Look around; nothing here can be changed.</span><a class="btn primary small" href="#/signin">Set up your own trip</a></div>` : ""}
       <div class="row" style="justify-content:space-between;align-items:flex-end">
-        <div><a href="#/" class="muted tiny">← Your trips</a><h1>${esc(t.title)}</h1><div class="muted small">${t.nights} nights · ${t.check_in ? fmtDate(t.check_in) + " to " + fmtDate(t.check_out) : t.season_start ? "between " + fmtDate(t.season_start) + " and " + fmtDate(t.season_end) : "dates open"} · ${T.households.length} households · ${esc(t.adults ?? "?")} adults${(t.kids_ages || []).length ? ", kids " + t.kids_ages.join(", ") : ""}</div></div>
-        ${t.status === "setup" ? `<span class="tag sun">Setup: not open to the group yet</span>` : locked() ? `<span class="tag info">Ballot locked</span>` : `<span class="tag ok">Open</span>`}
+        <div><a href="${S.demo ? "#/welcome" : "#/"}" class="muted tiny">${S.demo ? "← About Trip Decider" : "← Your trips"}</a><h1>${esc(t.title)}</h1><div class="muted small">${t.nights} nights · ${t.check_in ? fmtDate(t.check_in) + " to " + fmtDate(t.check_out) : t.season_start ? "between " + fmtDate(t.season_start) + " and " + fmtDate(t.season_end) : "dates open"} · ${T.households.length} households · ${esc(t.adults ?? "?")} adults${(t.kids_ages || []).length ? ", kids " + t.kids_ages.join(", ") : ""}</div></div>
+        ${t.status === "setup" ? `<span class="tag sun">Setup: not open to the group yet</span>` : t.status === "decided" ? `<span class="tag ok">Decided</span>` : locked() ? `<span class="tag info">Ballot locked</span>` : `<span class="tag ok">Open</span>`}
       </div>
-      <nav class="tabs">${tabs.map(([k, l]) => `<button class="tab ${k === currentTab ? "active" : ""}" data-tab="${k}">${l}</button>`).join("")}</nav>
+      <nav class="tabs">${tabs.map(([k, l]) => `<button class="tab ${k === currentTab ? "active" : ""}" data-tab="${k}">${l}${k === "chat" && currentTab !== "chat" && unread().n ? ` <span class="dot ${unread().mine ? "me" : ""}">${unread().mine ? "@" : unread().n}</span>` : ""}</button>`).join("")}</nav>
       <section id="panel"></section>`;
-    $$("[data-tab]").forEach((b) => b.onclick = () => go(`#/trip/${t.id}/${b.dataset.tab}`));
+    $$("[data-tab]").forEach((b) => b.onclick = () => go(S.demo ? `#/demo/${b.dataset.tab}` : `#/trip/${t.id}/${b.dataset.tab}`));
     ({ overview: renderOverview, places: renderPlaces, houses: renderHouses, dates: renderDates, chat: renderChat, vote: renderVote, results: renderResults, people: renderPeople, settings: renderSettings })[currentTab]?.($("#panel"));
   }
 
@@ -247,20 +330,24 @@
     if (ids.length) scoreMany(ids);
   }
 
+  let houseFilter = "all";
   function houseCard(l) {
     const L = l.listings, noms = nomsFor(l.id);
     const img = (L.photos && L.photos[0]) || "";
     return `<div class="card house" data-open-house="${l.id}">
-      <div class="img" style="${img ? `background-image:url('${esc(img)}')` : ""}"></div>
+      <div class="img" style="${img ? `background-image:url('${esc(img)}')` : ""}">${favBtn(l)}${isNew(l) ? `<span class="tag ok newtag">New</span>` : ""}</div>
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div class="t">${esc(L.title)}</div><span class="score">${l.status === "scored" ? l.total : "–"}<small>/100</small></span></div>
       <div class="muted tiny">${esc([L.city, L.state].filter(Boolean).join(", "))} · ${L.bedrooms ?? "?"} BR · ${L.bathrooms ?? "?"} BA${L.sleeps ? " · sleeps " + L.sleeps : ""}${L.price_night_cents ? " · " + money(L.price_night_cents) + "/night" : ""}</div>
-      <div class="chips">${statusTag(l)}${l.is_sponsored ? `<span class="tag sponsored">Sponsored</span>` : ""}${l.added_via === "ai" ? `<span class="tag info">Found by search</span>` : ""}${gateTag(l, false)}${l.avail_status === "unavailable" ? `<span class="tag warn">not available</span>` : l.avail_status === "available" ? `<span class="tag ok">availability confirmed</span>` : ""}${noms.map((n) => `<span class="tag sun">★ ${esc(hhName(n.household_id))}</span>`).join("")}</div>
+      <div class="chips">${statusTag(l)}${l.is_sponsored ? `<span class="tag sponsored">Sponsored</span>` : ""}${l.added_via === "ai" ? `<span class="tag info">Found by search</span>` : ""}${gateTag(l, false)}${l.avail_status === "unavailable" ? `<span class="tag warn">not available</span>` : l.avail_status === "available" ? `<span class="tag ok">availability confirmed</span>` : ""}${calendarTag(l)}${noms.map((n) => `<span class="tag sun">★ ${esc(hhName(n.household_id))}</span>`).join("")}</div>
       ${(L.facts?.highlights || []).length ? `<div class="chips">${L.facts.highlights.slice(0, 5).map((h) => `<span class="chip">${esc(h)}</span>`).join("")}</div>` : ""}
     </div>`;
   }
   function renderHouses(el) {
     const T = S.trip;
-    const list = [...T.listings].sort((a, b) => (b.status === "scored") - (a.status === "scored") || (b.gate_pass - a.gate_pass) || (b.total - a.total));
+    const all = [...T.listings].sort((a, b) => (b.status === "scored") - (a.status === "scored") || (b.gate_pass - a.gate_pass) || (b.total - a.total));
+    const nFav = all.filter(isFav).length, nNew = all.filter(isNew).length;
+    if ((houseFilter === "fav" && !nFav) || (houseFilter === "new" && !nNew)) houseFilter = "all";
+    const list = houseFilter === "fav" ? all.filter(isFav) : houseFilter === "new" ? all.filter(isNew) : all;
     el.innerHTML = `
       <div class="card stack" id="add-house"><h3>Add a house</h3>
         <form id="f-preview" class="row"><label class="f" style="flex:1">Paste the listing link (Airbnb, VRBO, a cabin company…) <input name="url" type="url" placeholder="https://www.airbnb.com/rooms/…"></label><button class="btn primary">Read the listing</button><button class="btn" type="button" id="manual">Enter by hand</button></form>
@@ -275,9 +362,12 @@
           <label class="f">Notes for the scorer <textarea name="notes" rows="2" placeholder="Beds in each room, anything the page doesn't say…"></textarea></label>
           <div class="row"><button class="btn primary">Save &amp; score it</button><button class="btn" type="button" id="cancel-submit">Cancel</button></div>
           <div id="submit-progress" class="progress" hidden></div></form></div>
-      <div class="row" style="justify-content:space-between"><div class="muted small">${list.length} house${list.length === 1 ? "" : "s"} · sorted by score; houses that fail a deal-breaker sink</div></div>
+      <div class="row" style="justify-content:space-between;align-items:center"><div class="muted small">${list.length} house${list.length === 1 ? "" : "s"} · sorted by score; houses that fail a deal-breaker sink</div>
+        ${S.demo ? "" : `<div class="chips"><button class="chipbtn ${houseFilter === "all" ? "on" : ""}" data-hf="all">All ${all.length}</button><button class="chipbtn ${houseFilter === "fav" ? "on" : ""}" data-hf="fav" ${nFav ? "" : "disabled"}>♥ My favorites ${nFav}</button><button class="chipbtn ${houseFilter === "new" ? "on" : ""}" data-hf="new" ${nNew ? "" : "disabled"}>New since I joined ${nNew}</button></div>`}</div>
       <div class="cards">${list.map(houseCard).join("") || `<p class="empty">No houses yet. Paste a listing link above, or open a place and search the web.</p>`}</div>`;
     $$("[data-open-house]", el).forEach((c) => c.onclick = () => houseModal(c.dataset.openHouse));
+    $$("[data-fav]", el).forEach((b) => b.onclick = async (e) => { e.stopPropagation(); await toggleFav(b.dataset.fav); renderTrip("houses"); });
+    $$("[data-hf]", el).forEach((b) => b.onclick = () => { houseFilter = b.dataset.hf; renderTrip("houses"); });
     const fs = $("#f-submit"), fp = $("#f-preview");
     const showSubmit = (p) => { fs.hidden = false; fp.hidden = true; const set = (k, v) => { const i = fs.elements[k]; if (i) i.value = v == null ? "" : (Array.isArray(v) ? JSON.stringify(v) : v); }; ["url", "title", "city", "state", "bedrooms", "bathrooms", "sleeps", "price_night", "price_total", "description", "rating", "review_count", "photos"].forEach((k) => set(k, p[k])); const n = $("#prefill-note"); n.hidden = !p.note; n.textContent = p.note || ""; fs.elements.title.focus(); };
     fp.onsubmit = async (e) => { e.preventDefault(); const url = new FormData(fp).get("url").trim(); if (!url) return showSubmit({}); const b = fp.querySelector("button"); b.disabled = true; b.innerHTML = `<span class="spinner"></span>Reading…`; try { const r = await callFn("ingest", { action: "preview", trip_id: T.trip.id, url }); showSubmit({ ...r.prefill, url }); } catch (err) { toast(err.message, 6000); showSubmit({ url }); } finally { b.disabled = false; b.textContent = "Read the listing"; } };
@@ -309,13 +399,14 @@
 
   function houseModal(id) {
     const l = S.trip.listings.find((x) => x.id === id); if (!l) return;
+    if (isNew(l)) { S.trip.seen.add(id); sb.from("seen_listings").upsert({ user_id: uid(), trip_listing_id: id }).then(() => {}); if (currentTab === "houses") renderTrip("houses"); }
     const L = l.listings, evs = S.trip.evals.filter((e) => e.trip_listing_id === id), noms = nomsFor(id), mine = myHousehold();
     const myNom = noms.find((n) => n.household_id === mine), myCount = S.trip.noms.filter((n) => n.household_id === mine).length, cap = S.trip.rules?.nom_cap || 2;
     const canNominate = mine && !locked() && S.trip.trip.status !== "setup" && l.status === "scored" && l.avail_status !== "unavailable" && !["score_only", "organizer"].includes(S.trip.rules?.method);
     const photos = L.photos || [];
     openModal(`<div class="stack">
       ${photos[0] ? `<img class="hero" src="${esc(photos[0])}" alt="" referrerpolicy="no-referrer">` : ""}
-      <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap"><div><h2>${esc(L.title)}</h2><div class="muted small">${esc([L.city, L.state].filter(Boolean).join(", "))} · ${L.bedrooms ?? "?"} BR · ${L.bathrooms ?? "?"} BA${L.sleeps ? " · sleeps " + L.sleeps : ""}${L.price_night_cents ? " · " + money(L.price_night_cents) + "/night" : ""}${L.rating ? ` · ★ ${L.rating}${L.review_count ? ` (${L.review_count})` : ""}` : ""}${L.elevation_ft != null ? " · " + L.elevation_ft.toLocaleString() + " ft" : ""}</div></div><span class="score" style="font-size:30px">${l.status === "scored" ? l.total : "–"}<small>/100</small></span></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap"><div><h2>${esc(L.title)} ${favBtn(l)}</h2><div class="muted small">${esc([L.city, L.state].filter(Boolean).join(", "))} · ${L.bedrooms ?? "?"} BR · ${L.bathrooms ?? "?"} BA${L.sleeps ? " · sleeps " + L.sleeps : ""}${L.price_night_cents ? " · " + money(L.price_night_cents) + "/night" : ""}${L.rating ? ` · ★ ${L.rating}${L.review_count ? ` (${L.review_count})` : ""}` : ""}${L.elevation_ft != null ? " · " + L.elevation_ft.toLocaleString() + " ft" : ""}</div></div><span class="score" style="font-size:30px">${l.status === "scored" ? l.total : "–"}<small>/100</small></span></div>
       <div class="chips">${statusTag(l)}${l.is_sponsored ? `<span class="tag sponsored">Sponsored: a partner paid to be included. Scored by the same rules as everything else.</span>` : ""}${gateTag(l, false)}${noms.map((n) => `<span class="tag sun">★ nominated by ${esc(hhName(n.household_id))}</span>`).join("")}</div>
       ${l.ai_summary ? `<p>${esc(l.ai_summary)}</p>` : ""}
       ${L.facts?.bed_plan ? `<p class="small"><b>Sleeping plan:</b> ${esc(L.facts.bed_plan)}</p>` : ""}
@@ -324,10 +415,11 @@
       ${(l.verify_checklist || []).length ? `<h3>Ask the host before a deposit</h3>${l.verify_checklist.map((q) => `<div class="small">☐ ${esc(q)}</div>`).join("")}` : ""}
       <div class="row">
         ${canNominate ? (myNom ? `<button class="btn" id="withdraw">Withdraw my household's nomination</button>` : `<button class="btn primary" id="nominate" ${myCount >= cap ? "disabled" : ""}>Nominate for ${esc(hhName(mine))} (${myCount}/${cap} used)</button>`) : ""}
-        ${L.canonical_url ? `<a class="btn" href="${esc(L.canonical_url)}" target="_blank" rel="noopener">${l.is_sponsored ? "Book direct with the owner ↗" : "Open the listing ↗"}</a>` : ""}
-        ${(l.added_by === S.session.user.id || isOrg()) && l.status !== "scoring" ? `<button class="btn small" id="rescore">Re-score</button>` : ""}
+        ${L.canonical_url ? `<a class="btn" id="listing-link" href="${esc(L.canonical_url)}" target="_blank" rel="noopener">${l.is_sponsored ? "Book direct with the owner ↗" : "Open the listing ↗"}</a>` : ""}
+        ${(l.added_by === uid() || isOrg()) && l.status !== "scoring" ? `<button class="btn small" id="rescore">Re-score</button><button class="btn small" id="rephoto">Refresh photos</button>` : ""}
       </div>
-      <div class="card stack"><b>Availability for our dates</b><p class="muted tiny">The site can't read a host's calendar. When you check, record what you learned. "Not available" removes the house from the ballot; it is the only thing that does.</p>
+      ${l.is_sponsored ? `<details class="card"><summary><b>Ask the owner a question</b></summary><form id="f-inquire" class="stack" style="margin-top:10px"><textarea name="message" rows="3" maxlength="2000" required placeholder="e.g. Is there a bedroom and full bath on the entry level? Is the week of June 12 open?"></textarea><p class="muted tiny">Sending this shares your name and email address with the owner so they can reply to you. Nothing about you or your group is shared with them until you send.</p><div class="row"><button class="btn">Send to the owner</button></div></form></details>` : ""}
+      <div class="card stack"><b>Availability for our dates</b>${calendarTag(l) ? `<div>${calendarTag(l)}</div>` : ""}<p class="muted tiny">The site can't read a host's calendar. When you check, record what you learned. "Not available" removes the house from the ballot; it is the only thing that does.</p>
         <div class="row"><button class="btn small ${l.avail_status === "available" ? "primary" : ""}" data-av="available">Confirmed open</button><button class="btn small danger" data-av="unavailable">Not available for our dates</button><button class="btn small ghost" data-av="unknown">Clear</button></div>
         ${l.avail_note ? `<div class="muted tiny">${esc(l.avail_note)}</div>` : ""}
         <details><summary class="small">Record what the host's calendar showed (feeds the Dates tab)</summary>
@@ -338,11 +430,18 @@
       <div id="house-progress" class="progress" hidden></div></div>`);
     const prog = (h) => { const p = $("#house-progress"); p.hidden = false; p.innerHTML = h; };
     const after = async () => { S.trip = await loadTrip(S.trip.trip.id); renderTrip(currentTab); houseModal(id); };
-    $("#nominate")?.addEventListener("click", async () => { const { error } = await sb.from("nominations").insert({ trip_id: S.trip.trip.id, household_id: mine, trip_listing_id: id, nominated_by: S.session.user.id }); if (error) return toast(error.message.replace(/^[a-z_]+: /, ""), 6000); toast("Nominated. It is on the ballot."); after(); });
+    $("#modal-body [data-fav]")?.addEventListener("click", async () => { await toggleFav(id); renderTrip(currentTab); houseModal(id); });
+    if (l.is_sponsored && !S.demo) {   // the partner's lead meter: counts, never identities
+      callFn("partner", { action: "track", trip_listing_id: id, kind: "viewed" }).catch(() => {});
+      $("#listing-link")?.addEventListener("click", () => { callFn("partner", { action: "track", trip_listing_id: id, kind: "book_direct_click" }).catch(() => {}); });
+      $("#f-inquire")?.addEventListener("submit", async (e) => { e.preventDefault(); const b = e.target.querySelector("button"); b.disabled = true; try { const r = await callFn("partner", { action: "inquire", trip_listing_id: id, message: new FormData(e.target).get("message") }); toast(r.emailed ? "Sent. The owner will reply to your email." : "Saved for the owner.", 6000); e.target.reset(); } catch (x) { toast(x.message, 7000); } b.disabled = false; });
+    }
+    $("#nominate")?.addEventListener("click", async () => { const { error } = await sb.from("nominations").insert({ trip_id: S.trip.trip.id, household_id: mine, trip_listing_id: id, nominated_by: uid() }); if (error) return toast(error.message.replace(/^[a-z_]+: /, ""), 6000); toast("Nominated. It is on the ballot."); after(); });
     $("#withdraw")?.addEventListener("click", async () => { const { error } = await sb.from("nominations").delete().eq("id", myNom.id); if (error) return toast(error.message.replace(/^[a-z_]+: /, ""), 6000); after(); });
     $("#rescore")?.addEventListener("click", async () => { prog(`<span class="spinner"></span>Re-reading and re-scoring (about a minute)…`); try { await callFn("ingest", { action: "score", trip_id: S.trip.trip.id, trip_listing_id: id, reread: true }); after(); } catch (e) { prog(esc(e.message)); } });
-    $("#f-window")?.addEventListener("submit", async (e) => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target).entries()); const { error } = await sb.from("availability_windows").insert({ listing_id: l.listing_id, start_date: f.start_date, end_date: f.end_date, status: f.status, source: "member", recorded_by: S.session.user.id }); if (error) return toast(error.message, 6000); after(); });
-    $$("[data-av]").forEach((b) => b.onclick = async () => { const st = b.dataset.av; let note = null; if (st !== "unknown") { note = prompt(st === "available" ? "Optional: what did you see? (e.g. 'host confirmed June 12-19 open')" : "What did you learn? (e.g. 'host says booked that week')") ; if (note === null) return; } const { error } = await sb.from("trip_listings").update({ avail_status: st, avail_note: note || null, avail_by: S.session.user.id, avail_at: new Date().toISOString() }).eq("id", id); if (error) return toast(error.message, 6000); after(); });
+    $("#f-window")?.addEventListener("submit", async (e) => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target).entries()); const { error } = await sb.from("availability_windows").insert({ listing_id: l.listing_id, start_date: f.start_date, end_date: f.end_date, status: f.status, source: "member", recorded_by: uid() }); if (error) return toast(error.message, 6000); after(); });
+    $("#rephoto")?.addEventListener("click", async () => { prog(`<span class="spinner"></span>Reading the listing's photos again…`); try { const r = await callFn("ingest", { action: "refresh_photos", trip_id: S.trip.trip.id, trip_listing_id: id }); if (r.note) { prog(esc(r.note)); return; } after(); } catch (e) { prog(esc(e.message)); } });
+    $$("[data-av]").forEach((b) => b.onclick = async () => { const st = b.dataset.av; let note = null; if (st !== "unknown") { note = prompt(st === "available" ? "Optional: what did you see? (e.g. 'host confirmed June 12-19 open')" : "What did you learn? (e.g. 'host says booked that week')") ; if (note === null) return; } const { error } = await sb.from("trip_listings").update({ avail_status: st, avail_note: note || null, avail_by: uid(), avail_at: new Date().toISOString() }).eq("id", id); if (error) return toast(error.message, 6000); after(); });
   }
 
   // ---------------------------------------------------------------- dates (which week?)
@@ -369,7 +468,7 @@
     if (!cs.length) return ""; if (cs.includes("no")) return "no"; if (cs.includes("prefer")) return "prefer"; return "ok";
   }
   function renderDates(el) {
-    const T = S.trip, weeks = seasonWeeks(), me = S.session.user.id;
+    const T = S.trip, weeks = seasonWeeks(), me = uid();
     if (!weeks.length) { el.innerHTML = `<div class="card"><p>The organizer hasn't set the possible date range yet${isOrg() ? ` (<a href="#/new/${T.trip.id}/1">set it in step 1 of the wizard</a>)` : ""}.</p></div>`; return; }
     const mine = (ws) => T.weekVotes.find((v) => v.user_id === me && v.week_start === ws)?.choice || "";
     const hhs = T.households;
@@ -390,12 +489,22 @@
     const T = S.trip;
     const msgs = T.messages;
     const tagOf = (m) => m.trip_listing_id ? T.listings.find((l) => l.id === m.trip_listing_id) : null;
-    el.innerHTML = `<div class="card stack"><h3>Family chat</h3><p class="muted small">One thread for everyone. Tag a house so the conversation stays attached to it.</p>
-      <div id="chat-list" style="max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:10px">${msgs.map((m) => { const t = tagOf(m); return `<div style="display:flex;gap:10px;align-items:flex-start"><div style="width:32px;height:32px;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex:none">${esc(nameOf(m.user_id).split(/\s+/).map((x) => x[0]).join("").slice(0, 2).toUpperCase())}</div><div style="min-width:0"><div class="tiny"><b>${esc(nameOf(m.user_id))}</b> <span class="muted">${fmtDT(m.created_at)}</span>${t ? ` · <a href="#" data-open-house="${t.id}">🏠 ${esc(t.listings.title.slice(0, 40))}</a>` : ""}</div><div style="white-space:pre-wrap">${esc(m.body)}</div></div></div>`; }).join("") || `<p class="empty">No messages yet. Say hello.</p>`}</div>
-      <form id="f-chat" class="stack"><textarea name="body" rows="2" maxlength="4000" placeholder="Say something…" required></textarea><div class="row"><select name="tag" style="max-width:320px"><option value="">No house tagged</option>${T.listings.map((l) => `<option value="${l.id}">${esc(l.listings.title.slice(0, 50))}</option>`).join("")}</select><button class="btn primary">Send</button></div></form></div>`;
+    const names = T.members.map((m) => ({ id: m.user_id, name: m.profiles?.display_name || "" })).filter((m) => m.name).sort((a, b) => b.name.length - a.name.length);
+    const mentionsIn = (body) => { const low = body.toLowerCase(); return /@everyone\b/i.test(body) ? names.map((n) => n.id) : names.filter((n) => low.includes("@" + n.name.toLowerCase())).map((n) => n.id); };
+    const show = (body) => { let h = esc(body); for (const n of names) h = h.split("@" + esc(n.name)).join(`<b class="mention">@${esc(n.name)}</b>`); return h.replace(/@everyone\b/g, `<b class="mention">@everyone</b>`); };
+    const since = S.demo ? "9999" : (T.me?.chat_read_at || T.me?.joined_at || "");
+    el.innerHTML = `<div class="card stack"><h3>Family chat</h3><p class="muted small">One thread for everyone. Tag a house so the conversation stays attached to it. Type @ and a name to get someone's attention; they'll get an email.</p>
+      <div id="chat-list" style="max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:10px">${msgs.map((m) => { const t = tagOf(m); const toMe = !S.demo && (m.mentions || []).includes(uid()); const fresh = m.user_id !== uid() && m.created_at > since; return `<div class="chatmsg ${toMe ? "tome" : ""} ${fresh ? "fresh" : ""}"><div class="avatar">${esc(nameOf(m.user_id).split(/\s+/).map((x) => x[0]).join("").slice(0, 2).toUpperCase())}</div><div style="min-width:0"><div class="tiny"><b>${esc(nameOf(m.user_id))}</b> <span class="muted">${fmtDT(m.created_at)}</span>${t ? ` · <a href="#" data-open-house="${t.id}">${esc(t.listings.title.slice(0, 40))}</a>` : ""}${fresh ? ` <span class="tag ok">new</span>` : ""}</div><div style="white-space:pre-wrap">${show(m.body)}</div></div></div>`; }).join("") || `<p class="empty">No messages yet. Say hello.</p>`}</div>
+      <form id="f-chat" class="stack"><textarea name="body" rows="2" maxlength="4000" placeholder="Say something… type @ and a name to mention someone" required></textarea>
+        <div class="chips">${names.filter((n) => n.id !== (S.demo ? "" : uid())).sort((a, b) => a.name.localeCompare(b.name)).map((n) => `<button type="button" class="chipbtn" data-at="${esc(n.name)}">@${esc(n.name)}</button>`).join("")}<button type="button" class="chipbtn" data-at="everyone">@everyone</button></div>
+        <div class="row"><select name="tag" style="max-width:320px"><option value="">No house tagged</option>${T.listings.map((l) => `<option value="${l.id}">${esc(l.listings.title.slice(0, 50))}</option>`).join("")}</select><button class="btn primary">Send</button></div></form></div>`;
     wireOpeners(el);
     const list = $("#chat-list"); list.scrollTop = list.scrollHeight;
-    $("#f-chat").onsubmit = async (e) => { e.preventDefault(); const f = new FormData(e.target); const body = String(f.get("body")).trim(); if (!body) return; const { error } = await sb.from("messages").insert({ trip_id: T.trip.id, user_id: S.session.user.id, body, trip_listing_id: f.get("tag") || null }); if (error) return toast(error.message, 6000); S.trip = await loadTrip(T.trip.id); renderTrip("chat"); };
+    const ta = $("#f-chat textarea");
+    $$("[data-at]", el).forEach((b) => b.onclick = () => { ta.value = (ta.value && !/\s$/.test(ta.value) ? ta.value + " " : ta.value) + "@" + b.dataset.at + " "; ta.focus(); });
+    $("#f-chat").onsubmit = async (e) => { e.preventDefault(); const f = new FormData(e.target); const body = String(f.get("body")).trim(); if (!body) return; const { error } = await sb.from("messages").insert({ trip_id: T.trip.id, user_id: uid(), body, mentions: mentionsIn(body), trip_listing_id: f.get("tag") || null }); if (error) return toast(error.message, 6000); S.trip = await loadTrip(T.trip.id); renderTrip("chat"); };
+    // opening the chat marks it read (after this render, so the "new" marks show once)
+    if (!S.demo && T.me && unread().n) { const now = new Date().toISOString(); sb.from("memberships").update({ chat_read_at: now }).eq("trip_id", T.trip.id).eq("user_id", uid()).then(() => { T.me.chat_read_at = now; }); }
   }
 
   // ---------------------------------------------------------------- vote
@@ -429,14 +538,14 @@
     el.innerHTML = head + nomBlock + ballotBlock;
     wireOpeners(el);
     const reload = async (tab = "vote") => { S.trip = await loadTrip(T.trip.id); renderTrip(tab); };
-    $$("[data-nom]", el).forEach((b) => b.onclick = async () => { const { error } = await sb.from("nominations").insert({ trip_id: T.trip.id, household_id: mine, trip_listing_id: b.dataset.nom, nominated_by: S.session.user.id }); if (error) return toast(error.message.replace(/^[a-z_]+: /, ""), 6000); reload(); });
+    $$("[data-nom]", el).forEach((b) => b.onclick = async () => { const { error } = await sb.from("nominations").insert({ trip_id: T.trip.id, household_id: mine, trip_listing_id: b.dataset.nom, nominated_by: uid() }); if (error) return toast(error.message.replace(/^[a-z_]+: /, ""), 6000); reload(); });
     $$("[data-withdraw]", el).forEach((b) => b.onclick = async () => { const { error } = await sb.from("nominations").delete().eq("id", b.dataset.withdraw); if (error) return toast(error.message.replace(/^[a-z_]+: /, ""), 6000); reload(); });
     $$("[data-add]", el).forEach((b) => b.onclick = () => { ranking.push(b.dataset.add); renderVote(el); });
     $$("[data-rm]", el).forEach((b) => b.onclick = () => { ranking = ranking.filter((x) => x !== b.dataset.rm); renderVote(el); });
     $$("[data-mv]", el).forEach((b) => b.onclick = () => { const i = ranking.indexOf(b.dataset.mv), j = i + Number(b.dataset.dir); if (j < 0 || j >= ranking.length) return; [ranking[i], ranking[j]] = [ranking[j], ranking[i]]; renderVote(el); });
-    $("#veto-save")?.addEventListener("click", async () => { const id = $("#veto-pick").value; if (!id) return; const { error } = await sb.from("vetoes").upsert({ trip_id: T.trip.id, household_id: mine, trip_listing_id: id, vetoed_by: S.session.user.id }); if (error) return toast(error.message.replace(/^[a-z_]+: /, ""), 6000); reload(); });
+    $("#veto-save")?.addEventListener("click", async () => { const id = $("#veto-pick").value; if (!id) return; const { error } = await sb.from("vetoes").upsert({ trip_id: T.trip.id, household_id: mine, trip_listing_id: id, vetoed_by: uid() }); if (error) return toast(error.message.replace(/^[a-z_]+: /, ""), 6000); reload(); });
     $("#save-vote")?.addEventListener("click", async () => {
-      const row = { trip_id: T.trip.id, user_id: S.session.user.id };
+      const row = { trip_id: T.trip.id, user_id: uid() };
       if (m === "irv" || m === "irv_veto") row.ranking = ranking; else if (m === "approval") row.approvals = $$("[data-ap]:checked", el).map((i) => i.dataset.ap); else row.scores = Object.fromEntries($$("[data-sc]", el).filter((s) => s.value).map((s) => [s.dataset.sc, Number(s.value)]));
       const { error } = await sb.from("ballots").upsert(row); if (error) return toast(error.message.replace(/^[a-z_]+: /, ""), 7000);
       toast("Vote saved. You can change it any time before the deadline."); reload();
@@ -446,7 +555,7 @@
   // ---------------------------------------------------------------- results
   function renderResults(el) {
     const T = S.trip, r = T.rules, res = T.result;
-    const canCount = isOrg() || !votingOpen() || r?.results_public || !r?.hide_results;
+    const canCount = !S.demo && (isOrg() || !votingOpen() || r?.results_public || !r?.hide_results);
     const titleOf = (id) => T.listings.find((l) => l.id === id)?.listings.title || "(removed)";
     el.innerHTML = `<div class="card stack"><h3>Results</h3><p class="muted small">${esc(methodName(r?.method))}. ${r?.hide_results && votingOpen() && !isOrg() ? "Hidden until voting closes." : ""}</p>
       ${canCount ? `<div class="row"><button class="btn primary" id="count">Count the votes now</button>${isOrg() ? `<button class="btn" id="count-publish">Count and publish to everyone</button>` : ""}</div>` : ""}
@@ -466,14 +575,16 @@
     el.innerHTML = `<div class="grid2">
       <div class="card stack"><h3>Who's in</h3>${T.households.map((h) => `<div><b>${esc(h.name)}</b> <span class="muted tiny">${esc(h.home_town || "")}</span>${T.members.filter((m) => m.household_id === h.id).map((m) => `<div class="small">· ${esc(m.profiles?.display_name || m.profiles?.email || "")} ${m.role === "organizer" ? `<span class="tag info">organizer</span>` : ""}</div>`).join("") || `<div class="muted tiny">nobody yet</div>`}</div>`).join("")}${T.members.filter((m) => !m.household_id).length ? `<div><b>Not in a household yet</b>${T.members.filter((m) => !m.household_id).map((m) => `<div class="small">· ${esc(m.profiles?.display_name || "")}</div>`).join("")}</div>` : ""}</div>
       <div class="card stack"><h3>You</h3><label class="f">Your household <select id="my-hh"><option value="">Choose…</option>${T.households.map((h) => `<option value="${h.id}" ${T.me?.household_id === h.id ? "selected" : ""}>${esc(h.name)}</option>`).join("")}</select></label><p class="muted tiny">Your household is your voting unit and your nomination allowance.</p>
-        ${T.me?.role !== "viewer" ? `<h3>Invite people</h3><p class="small">Share this link: <code>${esc(location.origin + location.pathname)}#/join/${esc(T.trip.invite_code)}</code> (or the code <b style="letter-spacing:.06em">${esc(T.trip.invite_code)}</b>). Or let us email it:</p>
+        ${S.demo ? "" : `<label class="f"><span><input type="checkbox" id="my-emails" ${T.me?.email_optout ? "" : "checked"} style="width:18px;height:18px;min-height:0;vertical-align:middle"> Email me about this trip</span></label><p class="muted tiny">When nominations are about to lock, when it's time to vote, when results are in, and when someone mentions you in the chat.</p>`}
+        ${T.me?.role !== "viewer" && !S.demo ? `<h3>Invite people</h3><p class="small">Share this link: <code>${esc(location.origin + location.pathname)}#/join/${esc(T.trip.invite_code)}</code> (or the code <b style="letter-spacing:.06em">${esc(T.trip.invite_code)}</b>). Or let us email it:</p>
         <form id="f-invite" class="stack"><label class="f">Email addresses, separated by commas <textarea name="emails" rows="2" placeholder="mom@example.com, uncle.bob@example.com"></textarea></label><label class="f">A note from you (optional) <input name="note" placeholder="e.g. Add any house you like by Friday; we vote the week after."></label><button class="btn">Send invitations</button></form><p id="invite-msg" class="msg" hidden></p>` : ""}</div></div>`;
     $("#f-invite")?.addEventListener("submit", async (e) => {
       e.preventDefault(); const f = new FormData(e.target); const b = e.target.querySelector("button"); b.disabled = true; const el = $("#invite-msg");
       try { const r = await callFn("invite", { trip_id: T.trip.id, emails: f.get("emails"), note: f.get("note") }); el.hidden = false; el.className = "msg ok"; el.textContent = `Sent ${r.sent} invitation${r.sent === 1 ? "" : "s"}.`; e.target.reset(); }
       catch (err) { el.hidden = false; el.className = "msg"; el.textContent = err.message; } finally { b.disabled = false; }
     });
-    $("#my-hh").onchange = async (e) => { const { error } = await sb.from("memberships").update({ household_id: e.target.value || null }).eq("trip_id", T.trip.id).eq("user_id", S.session.user.id); if (error) return toast(error.message, 6000); S.trip = await loadTrip(T.trip.id); renderTrip("people"); toast("Saved."); };
+    $("#my-emails")?.addEventListener("change", async (e) => { const { error } = await sb.from("memberships").update({ email_optout: !e.target.checked }).eq("trip_id", T.trip.id).eq("user_id", uid()); if (error) return toast(error.message, 6000); T.me.email_optout = !e.target.checked; toast(e.target.checked ? "Emails on." : "Emails off for this trip."); });
+    $("#my-hh").onchange = async (e) => { const { error } = await sb.from("memberships").update({ household_id: e.target.value || null }).eq("trip_id", T.trip.id).eq("user_id", uid()); if (error) return toast(error.message, 6000); S.trip = await loadTrip(T.trip.id); renderTrip("people"); toast("Saved."); };
   }
 
   // ---------------------------------------------------------------- settings (organizer)
@@ -509,6 +620,8 @@
     };
   }
 
+  const renderPartners = () => window.Partner.render();
+
   // ---------------------------------------------------------------- routing
   let pendingJoin = null;
   async function route() {
@@ -529,7 +642,15 @@
     }
     const j = h.match(/^#\/join\/([A-Za-z0-9]+)/);
     if (j) pendingJoin = j[1].toUpperCase();
-    if (!S.session) { $("#userchip").hidden = true; renderAuth(pendingJoin); return; }
+    $("#signin-link").hidden = !!S.session;
+    const dm = h.match(/^#\/demo(?:\/([a-z]+))?/);
+    if (dm) {
+      if (!S.demo) { $("#app").innerHTML = `<p class="progress"><span class="spinner"></span>Loading the sample trip…</p>`; const d = await loadDemo(); if (!d) { $("#app").innerHTML = `<div class="card"><p>The sample trip isn't available right now. <a href="#/welcome">Back</a></p></div>`; return; } S.trip = JSON.parse(JSON.stringify(d)); S.trip.favs = new Set(); S.trip.seen = new Set(); S.demo = true; ranking = null; }
+      renderTrip(dm[1] || "overview"); window.scrollTo(0, 0); return;
+    }
+    if (S.demo) { S.demo = false; S.trip = null; ranking = null; }
+    if (h.startsWith("#/welcome")) { renderLanding(); return; }
+    if (!S.session) { $("#userchip").hidden = true; if (pendingJoin || h.startsWith("#/signin")) renderAuth(pendingJoin); else if (h.startsWith("#/partners")) renderPartners(); else renderLanding(); return; }
     if (!S.profile) await loadProfile();
     if (h.startsWith("#/password")) { renderPassword(); return; }
     if (pendingJoin) {
@@ -544,6 +665,7 @@
       if (S.trip?.trip.id !== m[1]) { $("#app").innerHTML = `<p class="progress"><span class="spinner"></span>Loading the trip…</p>`; S.trip = await loadTrip(m[1]); if (!S.trip) { $("#app").innerHTML = `<div class="card"><p>You are not a member of that trip. <a href="#/">Back to your trips</a></p></div>`; return; } watch(m[1]); resumed = false; }
       renderTrip(m[2] || "overview"); resumePending(); return;
     }
+    if (h.startsWith("#/partners")) { await renderPartners(); return; }
     S.trip = null; await renderHome();
   }
   window.addEventListener("hashchange", route);

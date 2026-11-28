@@ -1,0 +1,4240 @@
+{
+ "trip": {
+  "id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+  "slug": "sample",
+  "title": "Henderson family reunion",
+  "organizer_id": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+  "status": "decided",
+  "kind": "house",
+  "season_start": "2027-06-05",
+  "season_end": "2027-07-31",
+  "nights": 7,
+  "check_in": "2027-06-12",
+  "check_out": "2027-06-19",
+  "book_by": "2027-01-15",
+  "adults": 10,
+  "kids_ages": [
+   11,
+   8,
+   4,
+   2
+  ],
+  "description": "Four households, three generations. Grandma Ruth has a bad knee. We cook one big dinner together every night.",
+  "invite_code": "",
+  "settings": {},
+  "created_at": "2026-11-28T16:42:50.166539+00:00",
+  "updated_at": "2026-11-28T16:54:30.554723+00:00"
+ },
+ "rules": {
+  "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+  "method": "irv",
+  "weighting": "household",
+  "nom_cap": 2,
+  "min_ranked": 2,
+  "nominations_close": "2026-11-16T04:59:00+00:00",
+  "voting_closes": "2026-11-23T04:59:00+00:00",
+  "hide_results": true,
+  "blind_submitters": true,
+  "fallback": "next",
+  "results_public": true,
+  "updated_at": "2026-11-28T16:54:30.419044+00:00"
+ },
+ "members": [
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "5c204039-16a2-4a8a-9679-c9ddecb8d002",
+   "household_id": "2be91588-8a10-4997-a1be-40ecc1b2df99",
+   "role": "member",
+   "chat_read_at": null,
+   "joined_at": "2026-11-28T16:43:13.320198+00:00",
+   "profiles": {
+    "display_name": "Chris"
+   }
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "household_id": "dbf06728-bf6d-4191-8662-39491f2cb1e7",
+   "role": "organizer",
+   "chat_read_at": null,
+   "joined_at": "2026-11-28T16:42:50.166539+00:00",
+   "profiles": {
+    "display_name": "Sarah"
+   }
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "93838d5a-b29e-4975-9d54-1e5a74c30a1e",
+   "household_id": "d88555eb-03ea-417d-ab1e-0c6671253082",
+   "role": "member",
+   "chat_read_at": null,
+   "joined_at": "2026-11-28T16:43:12.837714+00:00",
+   "profiles": {
+    "display_name": "Uncle Dave"
+   }
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "9d0f04c5-3700-4fde-996b-843c27e3d433",
+   "household_id": "d88555eb-03ea-417d-ab1e-0c6671253082",
+   "role": "member",
+   "chat_read_at": null,
+   "joined_at": "2026-11-28T16:43:12.96781+00:00",
+   "profiles": {
+    "display_name": "Megan"
+   }
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "befd31fa-4bf2-48e1-9421-427b233d43e2",
+   "household_id": "dbf06728-bf6d-4191-8662-39491f2cb1e7",
+   "role": "member",
+   "chat_read_at": null,
+   "joined_at": "2026-11-28T16:43:12.632149+00:00",
+   "profiles": {
+    "display_name": "Grandma Ruth"
+   }
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "d1b5b506-d1ca-41e0-a700-12ca72f553ed",
+   "household_id": "93d6c81e-437c-4bb0-9af3-10bfe8c3c207",
+   "role": "member",
+   "chat_read_at": null,
+   "joined_at": "2026-11-28T16:43:13.173582+00:00",
+   "profiles": {
+    "display_name": "Aunt Carol"
+   }
+  }
+ ],
+ "households": [
+  {
+   "id": "dbf06728-bf6d-4191-8662-39491f2cb1e7",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "name": "Nashville (Grandma's side)",
+   "home_town": "Nashville, TN",
+   "lat": 36.16,
+   "lng": -86.78,
+   "airports": [
+    "BNA"
+   ],
+   "sort": 0,
+   "created_at": "2026-11-28T16:42:50.36572+00:00"
+  },
+  {
+   "id": "d88555eb-03ea-417d-ab1e-0c6671253082",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "name": "Atlanta cousins",
+   "home_town": "Atlanta, GA",
+   "lat": 33.75,
+   "lng": -84.39,
+   "airports": [
+    "ATL"
+   ],
+   "sort": 1,
+   "created_at": "2026-11-28T16:42:50.36572+00:00"
+  },
+  {
+   "id": "93d6c81e-437c-4bb0-9af3-10bfe8c3c207",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "name": "Chicago crew",
+   "home_town": "Chicago, IL",
+   "lat": 41.88,
+   "lng": -87.63,
+   "airports": [
+    "ORD",
+    "MDW"
+   ],
+   "sort": 2,
+   "created_at": "2026-11-28T16:42:50.36572+00:00"
+  },
+  {
+   "id": "2be91588-8a10-4997-a1be-40ecc1b2df99",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "name": "Tampa family",
+   "home_town": "Tampa, FL",
+   "lat": 27.95,
+   "lng": -82.46,
+   "airports": [
+    "TPA"
+   ],
+   "sort": 3,
+   "created_at": "2026-11-28T16:42:50.36572+00:00"
+  }
+ ],
+ "constraints": [
+  {
+   "id": "1356aab0-477d-4006-af84-fcb47c4d79e8",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "template_key": "min_bedrooms",
+   "kind": "gate",
+   "applies_to": "listing",
+   "label": "Enough real bedrooms",
+   "as_written": null,
+   "rule_text": "Enclosed rooms with real beds. Lofts and sofa beds don't count.",
+   "rubric": "Count only enclosed bedrooms with real beds (king, queen, full, twin, bunk). Lofts, nooks and pull-out couches count for nothing. Pass only if you are reasonably confident there are at least 7. If the listing does not say what is in each room, count what you can verify and say so.",
+   "check_method": "listing",
+   "auto_check": null,
+   "param": "7",
+   "host_question": "How many enclosed bedrooms are there, and what beds are in each one?",
+   "weight": 0,
+   "sort": 10,
+   "active": true,
+   "ai_confidence": null,
+   "ai_reasoning": null,
+   "created_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:42:50.842917+00:00",
+   "updated_at": "2026-11-28T16:42:50.842917+00:00"
+  },
+  {
+   "id": "3143987a-80ac-44f4-a156-05a29bd2d969",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "template_key": "max_total_price",
+   "kind": "gate",
+   "applies_to": "listing",
+   "label": "Price ceiling",
+   "as_written": null,
+   "rule_text": "The whole stay, before taxes and fees.",
+   "rubric": "Estimate the total for our nights at the listed nightly rate (or the quoted total). Fail if it exceeds $14000. Unknown price: do not fail, flag it.",
+   "check_method": "listing",
+   "auto_check": {
+    "test": "max_total_cents"
+   },
+   "param": "14000",
+   "host_question": "What is the all-in total for our dates, including cleaning and fees?",
+   "weight": 0,
+   "sort": 20,
+   "active": true,
+   "ai_confidence": null,
+   "ai_reasoning": null,
+   "created_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:42:50.842917+00:00",
+   "updated_at": "2026-11-28T16:42:50.842917+00:00"
+  },
+  {
+   "id": "b1ed1238-5106-4b2b-9a52-1dd0d93b27da",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "template_key": "max_travel_hours",
+   "kind": "gate",
+   "applies_to": "both",
+   "label": "Nobody travels more than",
+   "as_written": null,
+   "rule_text": "Door to door, flights plus driving, for the farthest household.",
+   "rubric": "Using the travel estimates for each household, fail if any household's door-to-door time exceeds 9 hours.",
+   "check_method": "auto",
+   "auto_check": {
+    "test": "max_travel_hours"
+   },
+   "param": "9",
+   "host_question": null,
+   "weight": 0,
+   "sort": 30,
+   "active": true,
+   "ai_confidence": null,
+   "ai_reasoning": null,
+   "created_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:42:50.842917+00:00",
+   "updated_at": "2026-11-28T16:42:50.842917+00:00"
+  },
+  {
+   "id": "38c969b6-0fdf-427c-b68a-289a7c3d6234",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "template_key": "sleeping_plan",
+   "kind": "criterion",
+   "applies_to": "listing",
+   "label": "Sleeping plan fits us",
+   "as_written": null,
+   "rule_text": "Right beds for each couple and the kids.",
+   "rubric": "Score how well the bedrooms and beds fit this group: couples need a king, queen or two fulls; kids' rooms can be bunks or twins. Extra rooms are margin. 1.0 = every couple and every kid has a proper room with room to spare; 0.5 = it works but someone is squeezed; 0 = it does not fit.",
+   "check_method": "listing",
+   "auto_check": null,
+   "param": null,
+   "host_question": null,
+   "weight": 25,
+   "sort": 200,
+   "active": true,
+   "ai_confidence": null,
+   "ai_reasoning": null,
+   "created_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:42:50.842917+00:00",
+   "updated_at": "2026-11-28T16:42:50.842917+00:00"
+  },
+  {
+   "id": "11675978-3ab9-40bd-91a4-0d0a86952dc0",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "template_key": "travel_burden",
+   "kind": "criterion",
+   "applies_to": "both",
+   "label": "Travel burden",
+   "as_written": null,
+   "rule_text": "Farthest household weighed most.",
+   "rubric": "From the travel estimates per household: 1.0 = everyone under four hours door to door; weight the longest trip at half the score and the rest combined at half.",
+   "check_method": "auto",
+   "auto_check": {
+    "test": "travel_burden"
+   },
+   "param": null,
+   "host_question": null,
+   "weight": 20,
+   "sort": 210,
+   "active": true,
+   "ai_confidence": null,
+   "ai_reasoning": null,
+   "created_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:42:50.842917+00:00",
+   "updated_at": "2026-11-28T16:42:50.842917+00:00"
+  },
+  {
+   "id": "2d3cea83-0d6d-4022-b4a3-81bf5e9b6f09",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "template_key": "kid_activities",
+   "kind": "criterion",
+   "applies_to": "both",
+   "label": "Things for the kids",
+   "as_written": null,
+   "rule_text": "Works for the youngest and the oldest, including rainy days.",
+   "rubric": "Score the range of activities for the ages in this group, within an easy drive, including rainy-day options. 1.0 = plenty for every age; 0.3 = fine for one age band only.",
+   "check_method": "listing",
+   "auto_check": null,
+   "param": null,
+   "host_question": null,
+   "weight": 15,
+   "sort": 220,
+   "active": true,
+   "ai_confidence": null,
+   "ai_reasoning": null,
+   "created_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:42:50.842917+00:00",
+   "updated_at": "2026-11-28T16:42:50.842917+00:00"
+  },
+  {
+   "id": "5cd006db-0ac3-4931-9194-e8cc7e351026",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "template_key": "nature_access",
+   "kind": "criterion",
+   "applies_to": "both",
+   "label": "Nature and parks nearby",
+   "as_written": null,
+   "rule_text": "National or state park within an easy drive.",
+   "rubric": "1.0 = adjacent to a national park or equivalent; 0.6 = strong state park or national forest within 30 minutes; 0.2 = token green space.",
+   "check_method": "auto",
+   "auto_check": {
+    "test": "nature_access"
+   },
+   "param": null,
+   "host_question": null,
+   "weight": 15,
+   "sort": 230,
+   "active": true,
+   "ai_confidence": null,
+   "ai_reasoning": null,
+   "created_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:42:50.842917+00:00",
+   "updated_at": "2026-11-28T16:42:50.842917+00:00"
+  },
+  {
+   "id": "2d425c09-7188-4404-a09a-ac45d40e5097",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "template_key": "value",
+   "kind": "criterion",
+   "applies_to": "listing",
+   "label": "Value for the season",
+   "as_written": null,
+   "rule_text": "Price per bedroom-night against the local market.",
+   "rubric": "Compare price per bedroom-night to typical large homes in the same area for the same month. 1.0 = clearly below market for what you get; 0.5 = market rate; 0.2 = expensive for what it is. Unknown price = 0.5 with a note.",
+   "check_method": "listing",
+   "auto_check": null,
+   "param": null,
+   "host_question": null,
+   "weight": 10,
+   "sort": 240,
+   "active": true,
+   "ai_confidence": null,
+   "ai_reasoning": null,
+   "created_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:42:50.842917+00:00",
+   "updated_at": "2026-11-28T16:42:50.842917+00:00"
+  },
+  {
+   "id": "46d1b876-1b42-47b1-bbb4-5866dab52bff",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "template_key": "kitchen_gathering",
+   "kind": "criterion",
+   "applies_to": "listing",
+   "label": "Kitchen and gathering space",
+   "as_written": null,
+   "rule_text": "Cooks for everyone, table seats everyone.",
+   "rubric": "Score the kitchen (second fridge or dishwasher is a plus), a table that seats the whole group, and a living space that holds everyone at once.",
+   "check_method": "listing",
+   "auto_check": null,
+   "param": null,
+   "host_question": "How many does the dining table seat, and is there a second refrigerator?",
+   "weight": 10,
+   "sort": 250,
+   "active": true,
+   "ai_confidence": null,
+   "ai_reasoning": null,
+   "created_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:42:50.842917+00:00",
+   "updated_at": "2026-11-28T16:42:50.842917+00:00"
+  },
+  {
+   "id": "5d44e1a7-9afe-4a6f-880f-9fb02167f5f7",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "template_key": "reviews",
+   "kind": "criterion",
+   "applies_to": "listing",
+   "label": "Reviews",
+   "as_written": null,
+   "rule_text": "Rating times how many, recent ones count more.",
+   "rubric": "1.0 = 4.9+ across many recent reviews; 0.6 = good but few; 0.3 = mixed or old; a new listing with no reviews scores 0.4 and gets a red flag.",
+   "check_method": "listing",
+   "auto_check": null,
+   "param": null,
+   "host_question": null,
+   "weight": 5,
+   "sort": 260,
+   "active": true,
+   "ai_confidence": null,
+   "ai_reasoning": null,
+   "created_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:42:50.842917+00:00",
+   "updated_at": "2026-11-28T16:42:50.842917+00:00"
+  },
+  {
+   "id": "99ee91bb-d21f-4a65-9b41-b15fc3a83651",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "template_key": null,
+   "kind": "gate",
+   "applies_to": "listing",
+   "label": "Step-free bedroom for Grandma",
+   "as_written": "Grandma can't do stairs",
+   "rule_text": "The house must have a bedroom with a full bathroom on the entry level, reachable from parking without any steps.",
+   "rubric": "Look for a bedroom and a full bath (with a shower or tub) on the same level as the entrance, plus a step-free path from where the car parks to the door. Pass only if the listing clearly shows or states this, for example 'main-floor primary suite', 'single-level home', 'no stairs', or a floor plan or photos that confirm it. Fail if every bedroom is upstairs or downstairs, if the only full bath is on another floor, or if the entry has steps with no ramp or level alternative. If the listing is silent or unclear (for example a ground-floor bedroom but no mention of entry steps), mark it unknown and send it to the host to confirm. Do not count it as a pass.",
+   "check_method": "listing",
+   "auto_check": null,
+   "param": null,
+   "host_question": "Grandma can't do stairs. Is there a bedroom with a full bathroom on the entry level, and can she get from the parking spot into the house without any steps at all?",
+   "weight": 0,
+   "sort": 500,
+   "active": true,
+   "ai_confidence": "medium",
+   "ai_reasoning": "I read this as a must-have for Grandma Ruth's knee, so a house that fails it is out. This is the same as the common 'Step-free bedroom and bath' rule, so you can switch that one on instead of adding a new rule. It is checked from the listing's photos and description, and if those don't make it clear, the question goes to the host.",
+   "created_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:42:58.203454+00:00",
+   "updated_at": "2026-11-28T16:42:58.203454+00:00"
+  },
+  {
+   "id": "da49025c-f537-43ba-99d8-f6eb9f268cd0",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "template_key": null,
+   "kind": "criterion",
+   "applies_to": "listing",
+   "label": "Big porch for evening sitting",
+   "as_written": "a big porch where the adults can sit after the kids are in bed",
+   "rule_text": "The house has a porch, deck or covered patio large enough for all 10 adults to sit together in the evening.",
+   "rubric": "Look in the photos, amenities and description for a porch, deck, screened porch or patio with outdoor seating. Score 1.0 if it clearly seats about 10 adults (large deck or porch with lots of seating, ideally covered or screened, with lighting). Score 0.7 if a sizable deck or porch is shown but it seats fewer people or the seating is unclear. Score 0.4 if there is only a small porch or balcony, or a patio with limited seating. Score 0.1 if the outdoor space is just a yard with no real sitting area. If the listing shows no outdoor sitting space and doesn't mention one, score 0.2 and flag it to ask the host. Bonus within the range if the space is away from the bedrooms, so adults can talk without waking the kids.",
+   "check_method": "listing",
+   "auto_check": null,
+   "param": "10",
+   "host_question": "Is there a big porch or deck where all 10 adults can sit together in the evening after the kids are in bed? How many does the outdoor seating hold, and is it covered or lit?",
+   "weight": 6,
+   "sort": 501,
+   "active": true,
+   "ai_confidence": "medium",
+   "ai_reasoning": "I read this as a nice-to-have, not a deal-breaker. It earns points when a house has an outdoor sitting area big enough for all 10 adults. Photos and the amenity list usually show porches and decks, so this is scored from the listing. When the size or seating isn't clear, it's added as a question for the host.",
+   "created_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:43:05.410021+00:00",
+   "updated_at": "2026-11-28T16:43:05.410021+00:00"
+  },
+  {
+   "id": "abb8549d-89be-42c6-96cc-dd92c5145e43",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "template_key": null,
+   "kind": "checklist",
+   "applies_to": "listing",
+   "label": "No cats for allergic brother",
+   "as_written": "my brother is allergic to cats",
+   "rule_text": "The house must not have had cats living in it or staying in it recently, because the organizer's brother is allergic to cats.",
+   "rubric": "This cannot be judged reliably from a listing. Do not score or exclude a house on this. If a listing says the owner's cat lives there or that pets are welcome, flag it for the organizer, but still send the question to the host. A 'no pets' policy is a good sign, not proof. Record the host's answer on the checklist.",
+   "check_method": "host",
+   "auto_check": null,
+   "param": null,
+   "host_question": "My brother is allergic to cats. Has a cat lived in or stayed at the house recently, and do you allow cats?",
+   "weight": 0,
+   "sort": 502,
+   "active": true,
+   "ai_confidence": "low",
+   "ai_reasoning": "A cat allergy is a real health need, but a listing can't show whether cats have been in the house, so this goes on the host checklist. It matches the common rule 'No pets have stayed recently', so you can switch that on instead of adding a new rule.",
+   "created_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:43:12.156747+00:00",
+   "updated_at": "2026-11-28T16:43:12.156747+00:00"
+  }
+ ],
+ "dests": [
+  {
+   "id": "c7707e52-0606-4fbf-9932-45306e101913",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "place_id": "389e5c74-4448-4e7e-86f5-c18ae52f5109",
+   "added_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "added_via": "member",
+   "status": "scored",
+   "gate_pass": true,
+   "total": 73,
+   "summary": "Blue Ridge is a North Georgia mountain town on Lake Blue Ridge and the Toccoa River, packed with big cabin rentals that fit a 14-person, cook-together-every-night reunion. It wins on easy drives for Atlanta and Nashville, plentiful large-kitchen cabins, and real national-forest nature right outside the door. It loses some ground because Chicago and Tampa face a fly-to-Atlanta-then-drive-2-hours day, and rainy-day kid options mostly mean a 1.5-hour trip to Chattanooga. The biggest practical risk is Grandma Ruth's knee: many cabins sit on steep gravel driveways with multiple levels of stairs, so a main-level primary suite and level parking must be confirmed before booking.",
+   "pros": [
+    "Two households drive in under 4 hours, with Atlanta at about 2 hours",
+    "Large cabins with big kitchens and dining tables are common, which suits nightly group dinners",
+    "Chattahoochee National Forest, Lake Blue Ridge and the Toccoa River are minutes away",
+    "Gentle activities like the scenic railway, lake beach and berry picking work for the toddler and for Grandma alike",
+    "At about 1,700 ft elevation it is slightly milder than Atlanta or Tampa in summer"
+   ],
+   "cons": [
+    "Chicago (~7.5h) and Tampa (~6.5h) face a full travel day with a 2-hour drive after landing at ATL",
+    "Mountain cabins often mean steep driveways, outdoor steps and multi-level layouts, which are hard on a bad knee",
+    "Steep decks, drop-offs and hot tubs need toddler-proofing for the 2-year-old",
+    "Limited rainy-day options in town; frequent afternoon thunderstorms in June-July",
+    "Summer weekends are busy and large cabins book early, so aim well before the Jan 15 deadline",
+    "Grocery options are limited (a few supermarkets in Blue Ridge), so plan big shops for nightly dinners"
+   ],
+   "travel": {
+    "2be91588-8a10-4997-a1be-40ecc1b2df99": {
+     "hours": 6.5,
+     "notes": "Frequent nonstops to ATL. Driving the whole way up I-75 is about 8-8.5 hours, a viable alternative that avoids renting a car and car-seat logistics.",
+     "route": "Nonstop TPA to ATL (~1.5h flight), rental car, then ~2-2.25h drive north",
+     "nonstop": true,
+     "difficulty": 5
+    },
+    "93d6c81e-437c-4bb0-9af3-10bfe8c3c207": {
+     "hours": 7.5,
+     "notes": "Many daily nonstops to ATL, but the ATL rental center plus a 2-hour drive makes for a long day. Chattanooga (CHA) may have limited ORD service and is about 1.5h from the cabin; worth checking but not certain. Driving all the way is roughly 10-11 hours.",
+     "route": "Nonstop ORD or MDW to ATL (~2h flight), rental car, then ~2-2.25h drive north via I-575/GA-515",
+     "nonstop": true,
+     "difficulty": 6
+    },
+    "d88555eb-03ea-417d-ab1e-0c6671253082": {
+     "hours": 2,
+     "notes": "Easiest trip of the group. Friday-afternoon traffic leaving Atlanta can add 30-45 minutes. This household could handle the big grocery run on the way up.",
+     "route": "Drive I-575 north to GA-515 into Blue Ridge",
+     "nonstop": true,
+     "difficulty": 1
+    },
+    "dbf06728-bf6d-4191-8662-39491f2cb1e7": {
+     "hours": 3.75,
+     "notes": "Straightforward drive of about 200 miles. You cross into Eastern time and lose an hour on the clock. The last stretch is winding mountain road; plan a stop for Grandma's knee.",
+     "route": "Drive I-24 east to Chattanooga, then US-76 / GA-5 / GA-515 into Blue Ridge",
+     "nonstop": true,
+     "difficulty": 3
+    }
+   },
+   "created_at": "2026-11-28T16:44:08.069345+00:00",
+   "updated_at": "2026-11-28T16:44:57.422444+00:00",
+   "places": {
+    "id": "389e5c74-4448-4e7e-86f5-c18ae52f5109",
+    "lat": 34.86397,
+    "lng": -84.32409,
+    "name": "Blue Ridge",
+    "facts": {
+     "hint": "The group asked for \"Blue Ridge, Georgia\" (Blue Ridge, Georgia, town). Base town: Blue Ridge, Georgia, United States. Blue Ridge is a North Georgia mountain town on the Toccoa River and Lake Blue Ridge, with many large cabin rentals nearby that suit a multi-household group wanting a single house with a full kitchen, and it is a drive of about 1.5 to 2 hours from Atlanta and roughly 4 hours from Nashville.",
+     "attractions": [
+      {
+       "why": "A 4-hour round trip along the Toccoa River to McCaysville/Copperhill with minimal walking, so all three generations can do it together.",
+       "ages": "All ages, including the 2-year-old and Grandma",
+       "name": "Blue Ridge Scenic Railway",
+       "rating": 5,
+       "category": "scenic"
+      },
+      {
+       "why": "A swim beach suits the little ones, and a pontoon rental lets the whole family get on the water. Morganton Point is about 15 minutes from town.",
+       "ages": "All ages",
+       "name": "Lake Blue Ridge (Morganton Point beach, boat rentals)",
+       "rating": 5,
+       "category": "water"
+      },
+      {
+       "why": "A summer highlight for the 8- and 11-year-olds and adults. The toddler and Grandma would likely sit this one out.",
+       "ages": "Roughly 8+ (outfitters set minimum age/weight)",
+       "name": "Toccoa River tubing",
+       "rating": 4,
+       "category": "water"
+      },
+      {
+       "why": "U-pick berries in June-July are easy for little kids, and the haul can feed the nightly group dinner. Picking season should be confirmed for your week.",
+       "ages": "All ages",
+       "name": "Mercier Orchards (u-pick blueberries, cider, bakery)",
+       "rating": 4,
+       "category": "food"
+      },
+      {
+       "why": "The Fall Branch Falls trail is short and close to town. Grandma's knee may limit her to the trailhead.",
+       "ages": "4+ for hikes; short falls walk OK for most",
+       "name": "Fall Branch Falls and the Aska trails (Chattahoochee NF)",
+       "rating": 4,
+       "category": "outdoors"
+      },
+      {
+       "why": "Gem mining entertains the 4- and 2-year-olds, while the adventure park ropes course gives the 8- and 11-year-olds a thrill.",
+       "ages": "Gem mining 2+; ropes/zip course about 7+",
+       "name": "Gem mining and Blue Ridge Adventure Park",
+       "rating": 4,
+       "category": "other"
+      },
+      {
+       "why": "A classic family night out in town where everyone stays seated in the car, easy on Grandma.",
+       "ages": "All ages",
+       "name": "Swan Drive-In Theatre",
+       "rating": 4,
+       "category": "other"
+      },
+      {
+       "why": "These are the best rainy-day options, but they are about 1.5 hours each way, so plan a full day trip rather than a quick escape.",
+       "ages": "All ages",
+       "name": "Tennessee Aquarium and Creative Discovery Museum (Chattanooga)",
+       "rating": 4,
+       "category": "rainy day"
+      },
+      {
+       "why": "Georgia's tallest waterfall, with an accessible upper viewing area for Grandma, about an hour away.",
+       "ages": "All ages (drive-up top viewpoint)",
+       "name": "Amicalola Falls State Park",
+       "rating": 3,
+       "category": "national park"
+      },
+      {
+       "why": "Walkable and flat enough for a short outing on a stormy afternoon, but it fills only a few hours.",
+       "ages": "All ages",
+       "name": "Downtown Blue Ridge shops, ice cream and arts center",
+       "rating": 3,
+       "category": "rainy day"
+      }
+     ],
+     "display_name": "Blue Ridge, Georgia (North Georgia Mountains)"
+    },
+    "region": "GA",
+    "country": "US",
+    "created_at": "2026-11-28T16:44:07.986654+00:00",
+    "elevation_ft": 1762,
+    "researched_at": "2026-11-28T16:44:57.309+00:00"
+   }
+  },
+  {
+   "id": "1914e09b-43f4-483d-b7b4-c81a3cda56cf",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "place_id": "b6174c12-18c2-4cab-84b0-01e25009abf9",
+   "added_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "added_via": "member",
+   "status": "scored",
+   "gate_pass": true,
+   "total": 93,
+   "summary": "Gatlinburg is a mountain resort town at the doorstep of Great Smoky Mountains National Park, with Pigeon Forge's Dollywood and attractions 15-30 minutes away. It likely wins on kids' activities and nature, and Nashville and Atlanta can simply drive about 4 hours. It could lose on Tampa's trip of about 7 hours, likely with a connection, and on summer crowds and Parkway traffic. The biggest practical risk is the house: many big cabins sit on steep, winding roads with multiple levels and stairs. We would need a listing with a main-floor bedroom and bath for Grandma Ruth and a kitchen and dining table big enough for 14.",
+   "pros": [
+    "Directly adjacent to the most-visited national park in the US, with scenic drives Grandma can enjoy from the car (Cades Cove, Newfound Gap)",
+    "Huge range of kid activities for ages 2 to 11, including strong rainy-day options",
+    "Nashville and Atlanta can drive in about 4 hours with no flights for the young kids",
+    "Large cabin rentals for 14+ are plentiful, and Publix, Food City and Kroger in Pigeon Forge/Sevierville handle big grocery runs",
+    "Knoxville airport (TYS) is about 50-60 minutes away"
+   ],
+   "cons": [
+    "Tampa likely needs a connection or a ~10-hour drive; a nonstop to TYS from TPA is unconfirmed (Allegiant may fly from St. Pete-Clearwater, PIE)",
+    "Many large cabins have steep driveways, multiple stories and lots of stairs, so the host must confirm a main-level bedroom and bath for Grandma Ruth",
+    "June-July brings peak crowds, Parkway traffic and frequent afternoon thunderstorms",
+    "National park parking tags are required (about $5/day or $15/week per car), and popular trailheads fill early",
+    "Tourist-strip atmosphere in Pigeon Forge, and many cabins are 20+ minutes up winding roads from town"
+   ],
+   "travel": {
+    "2be91588-8a10-4997-a1be-40ecc1b2df99": {
+     "hours": 7,
+     "notes": "I'm not sure a TPA-TYS nonstop exists; check PIE-TYS on Allegiant, which could cut this to about 5.5 hours. Driving is ~600 miles and about 10 hours, which would break the 9-hour rule.",
+     "route": "TPA to Knoxville TYS with a connection via ATL or CLT (or possibly an Allegiant nonstop from PIE), then ~55 min drive",
+     "nonstop": false,
+     "difficulty": 6
+    },
+    "93d6c81e-437c-4bb0-9af3-10bfe8c3c207": {
+     "hours": 6,
+     "notes": "Nonstop availability from MDW is unconfirmed, so ORD is the safer bet. Driving the whole way is ~530 miles and 8.5-9 hours, too close to the limit.",
+     "route": "Nonstop ORD to Knoxville TYS (~1h45, American/United), then rent a car and drive ~55 min to Gatlinburg",
+     "nonstop": true,
+     "difficulty": 4
+    },
+    "d88555eb-03ea-417d-ab1e-0c6671253082": {
+     "hours": 4,
+     "notes": "About 3.75-4.5 hours depending on Atlanta traffic. The Cherokee route over Newfound Gap is scenic but slow and curvy for car seats.",
+     "route": "Drive I-75 North to Knoxville area then US-441 south, or US-441 through Cherokee and over the park (~200-230 miles)",
+     "nonstop": true,
+     "difficulty": 3
+    },
+    "dbf06728-bf6d-4191-8662-39491f2cb1e7": {
+     "hours": 4,
+     "notes": "Straightforward drive, but you lose an hour going from Central to Eastern time. Easiest option for Grandma Ruth: no airports and frequent stops possible.",
+     "route": "Drive I-40 East from Nashville to Knoxville/Sevierville, then US-441 to Gatlinburg (~215 miles)",
+     "nonstop": true,
+     "difficulty": 2
+    }
+   },
+   "created_at": "2026-11-28T16:43:18.331059+00:00",
+   "updated_at": "2026-11-28T16:44:02.85437+00:00",
+   "places": {
+    "id": "b6174c12-18c2-4cab-84b0-01e25009abf9",
+    "lat": 35.7143,
+    "lng": -83.5102,
+    "name": "Gatlinburg",
+    "facts": {
+     "hint": "The group asked for \"Gatlinburg\" (Gatlinburg, town). Base town: Gatlinburg, Tennessee, United States. Gatlinburg is a Smoky Mountains resort town at the entrance to Great Smoky Mountains National Park, and a large group would stay in a big cabin or chalet rental in the surrounding hills or nearby Pigeon Forge, ideally with limited stairs and a full kitchen for Grandma Ruth and the nightly group dinners.",
+     "attractions": [
+      {
+       "why": "Dedicated kids' areas (Country Fair, Wildwood Grove) work for the 2- and 4-year-olds, real coasters suit the 11-year-old, and there are shows and shaded seating for Grandma.",
+       "ages": "2-11 and adults",
+       "name": "Dollywood",
+       "rating": 5,
+       "category": "theme park"
+      },
+      {
+       "why": "Indoor, flat and stroller-friendly. The shark tunnel and penguins are a perfect rainy afternoon in downtown Gatlinburg.",
+       "ages": "All ages",
+       "name": "Ripley's Aquarium of the Smokies",
+       "rating": 5,
+       "category": "rainy day"
+      },
+      {
+       "why": "An 11-mile one-way scenic drive with frequent bear, deer and turkey sightings that Grandma can enjoy without walking. It is car-free on summer Wednesday mornings, and you should go early to beat traffic.",
+       "ages": "All ages",
+       "name": "Cades Cove Loop",
+       "rating": 5,
+       "category": "national park"
+      },
+      {
+       "why": "Short, mostly gentle trails along creeks and to waterfalls. The Gatlinburg Trail is flat, but Laurel Falls is steeper and paved-but-uneven, so it's not for Grandma's knee.",
+       "ages": "4+ (2-year-old in a carrier)",
+       "name": "Great Smoky Mountains easy walks (Gatlinburg Trail, Laurel Falls, Sugarlands Valley)",
+       "rating": 4,
+       "category": "national park"
+      },
+      {
+       "why": "A water park with toddler splash areas and bigger slides for the older kids, well suited to hot July days.",
+       "ages": "2-11",
+       "name": "Dollywood's Splash Country",
+       "rating": 4,
+       "category": "water"
+      },
+      {
+       "why": "A spectacular drive with big overlooks at the pull-offs. The Clingmans Dome tower walk is steep, so Grandma should enjoy the parking-lot views instead.",
+       "ages": "All ages",
+       "name": "Newfound Gap Road and Clingmans Dome",
+       "rating": 4,
+       "category": "scenic"
+      },
+      {
+       "why": "Reached by chondola, with a treetop skywalk, a kids' play area and views. Gentle for older adults, but pricey.",
+       "ages": "4+",
+       "name": "Anakeesta",
+       "rating": 4,
+       "category": "other"
+      },
+      {
+       "why": "Hands-on science and indoor ropes at WonderWorks fill rainy days. Mountain coasters thrill the 8- and 11-year-olds but have height and age limits for the little ones.",
+       "ages": "4-11",
+       "name": "WonderWorks or Gatlinburg Mountain Coaster",
+       "rating": 3,
+       "category": "rainy day"
+      },
+      {
+       "why": "Gristmill, pottery and candy kitchen, plus a farm-style general store for stocking up on group-dinner extras.",
+       "ages": "All ages",
+       "name": "Old Mill Square, Pigeon Forge",
+       "rating": 3,
+       "category": "food"
+      }
+     ],
+     "display_name": "Gatlinburg / Pigeon Forge, Smoky Mountains"
+    },
+    "region": "TN",
+    "country": "US",
+    "created_at": "2026-10-08T01:32:30.989604+00:00",
+    "elevation_ft": 1286,
+    "researched_at": "2026-11-28T16:44:02.739+00:00"
+   }
+  },
+  {
+   "id": "0a05129c-7c59-4f51-98a6-bd652181efb2",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "place_id": "58bbc5d5-611b-465a-abcc-61e98bf4b187",
+   "added_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "added_via": "member",
+   "status": "scored",
+   "gate_pass": true,
+   "total": 68,
+   "summary": "Hilton Head is a classic family beach island with big rental houses, full kitchens for nightly group dinners, flat bike paths and gentle beaches that suit a 2-year-old as well as Grandma. It might win because everyone can drive or take one nonstop flight, and the beach-plus-pool routine is easy for three generations. It might lose on travel: nobody is under 5 hours, and Nashville faces about an 8-hour drive unless a Savannah nonstop fits their schedule. Many beach houses are raised on stilts with lots of stairs, so the group must confirm an elevator or a ground-floor bedroom for Grandma Ruth's knee. June–July brings heat, humidity, biting gnats, peak pricing and the early part of hurricane season.",
+   "pros": [
+    "Huge stock of 6–10 bedroom rental houses with big kitchens and dining tables for nightly family dinners",
+    "Calm, wide, flat beaches that are great for toddlers",
+    "Over 60 miles of flat paved bike paths",
+    "Atlanta, Tampa and Nashville can all drive with no flights or car rentals needed",
+    "Savannah is within an hour for a day trip and rainy-day backup"
+   ],
+   "cons": [
+    "Nashville faces about 8 hours door to door, close to the 9-hour limit",
+    "No household is under 4 hours, so the travel-burden score is weak",
+    "Many beach houses are elevated with steep stairs; an elevator or ground-floor suite is needed for Grandma's knee (host must confirm)",
+    "Hilton Head's own airport (HHH) has limited, mostly seasonal service, so most fliers use Savannah (SAV) plus a 45–60 min drive",
+    "Peak-season pricing in June–July; heat, humidity, afternoon storms and no-see-ums",
+    "Limited rainy-day options on the island itself",
+    "Gated communities like Sea Pines charge daily gate fees"
+   ],
+   "travel": {
+    "2be91588-8a10-4997-a1be-40ecc1b2df99": {
+     "hours": 6,
+     "notes": "Nonstop flights TPA–SAV are scarce, so driving is the practical choice. Expect I-95 congestion around Jacksonville.",
+     "route": "Drive Tampa → I-75/I-4 → I-95 north past Jacksonville → Hilton Head (about 380 miles)",
+     "nonstop": false,
+     "difficulty": 5
+    },
+    "93d6c81e-437c-4bb0-9af3-10bfe8c3c207": {
+     "hours": 6.5,
+     "notes": "Nonstops to SAV are usually available from ORD; MDW service may be limited. A seasonal United nonstop to HHH may exist, but I'm not certain. Driving (about 14 hrs) is not viable. Bring car seats or rent them for any young kids.",
+     "route": "Fly ORD or MDW → Savannah (SAV) nonstop about 2 hrs, rent a car, drive about 50 min to the island",
+     "nonstop": true,
+     "difficulty": 5
+    },
+    "d88555eb-03ea-417d-ab1e-0c6671253082": {
+     "hours": 5,
+     "notes": "This is the easiest trip. Driving beats flying, though ATL–SAV and ATL–HHH nonstops exist on Delta. Watch Atlanta traffic when leaving on a Saturday.",
+     "route": "Drive Atlanta → I-75 → I-16 → I-95 → Hilton Head (about 290 miles)",
+     "nonstop": false,
+     "difficulty": 3
+    },
+    "dbf06728-bf6d-4191-8662-39491f2cb1e7": {
+     "hours": 8,
+     "notes": "This is an all-day drive, hard on Grandma's knee, so plan stops. A BNA–SAV nonstop may exist seasonally, but I'm not certain; if it does, door to door could drop to about 5.5–6 hours.",
+     "route": "Drive Nashville → Chattanooga → Atlanta → Macon → I-16 → I-95 → Hilton Head (about 500+ miles)",
+     "nonstop": false,
+     "difficulty": 6
+    }
+   },
+   "created_at": "2026-11-28T16:45:03.397782+00:00",
+   "updated_at": "2026-11-28T16:45:50.814419+00:00",
+   "places": {
+    "id": "58bbc5d5-611b-465a-abcc-61e98bf4b187",
+    "lat": 32.19382,
+    "lng": -80.73816,
+    "name": "Hilton Head Island",
+    "facts": {
+     "hint": "The group asked for \"Hilton Head Island\" (Hilton Head Island, lake / beach). Base town: Hilton Head Island, South Carolina, United States. Hilton Head Island is a barrier island beach resort town on South Carolina's coast, and a large group would stay in a big rental house in areas like Sea Pines, Palmetto Dunes, or Shipyard Plantation, with beach access, bike paths, and full kitchens for group dinners.",
+     "attractions": [
+      {
+       "why": "Gentle surf and a wide, hard-packed beach, with restrooms, showers and boardwalk access. Beach wheelchairs may be available for Grandma.",
+       "ages": "All ages",
+       "name": "Coligny Beach Park and public beaches",
+       "rating": 5,
+       "category": "water"
+      },
+      {
+       "why": "The flat, paved, car-free paths are perfect for the 8- and 11-year-olds, and bike rentals deliver to the house.",
+       "ages": "All ages (trailers for the 2- and 4-year-olds)",
+       "name": "Island bike paths (Sea Pines / Palmetto Dunes)",
+       "rating": 5,
+       "category": "outdoors"
+      },
+      {
+       "why": "Dolphins are nearly guaranteed in Broad Creek or Calibogue Sound, and the boat is a sit-down outing that works for Grandma.",
+       "ages": "All ages",
+       "name": "Dolphin-watching boat cruise",
+       "rating": 5,
+       "category": "animals"
+      },
+      {
+       "why": "The iconic lighthouse comes with a playground, ice cream and a nightly kids' show at Liberty Oak in summer. The lighthouse stairs aren't for a bad knee. Sea Pines gate fee applies.",
+       "ages": "All ages; climbing for 4+",
+       "name": "Harbour Town Lighthouse and playground (Sea Pines)",
+       "rating": 4,
+       "category": "scenic"
+      },
+      {
+       "why": "A good rainy-morning stop for the 2-, 4- and 8-year-olds. It's small, so the 11-year-old will be bored quickly.",
+       "ages": "About 1–8",
+       "name": "The Sandbox – An Interactive Children's Museum",
+       "rating": 4,
+       "category": "rainy day"
+      },
+      {
+       "why": "Free grounds with a butterfly enclosure, marsh boardwalks and live animals. Indoor exhibits help on rainy days.",
+       "ages": "4+",
+       "name": "Coastal Discovery Museum at Honey Horn",
+       "rating": 4,
+       "category": "museum"
+      },
+      {
+       "why": "Flat trails with wading birds and alligators, about 15 minutes away. Bring bug spray and go early to beat the summer heat.",
+       "ages": "All ages",
+       "name": "Pinckney Island National Wildlife Refuge",
+       "rating": 3,
+       "category": "outdoors"
+      },
+      {
+       "why": "About 50 minutes away. Trolley tours spare Grandma's knee, and museums and the riverfront give a rainy-day escape.",
+       "ages": "All ages",
+       "name": "Savannah day trip (Forsyth Park, riverfront, trolley)",
+       "rating": 4,
+       "category": "rainy day"
+      },
+      {
+       "why": "Wild beach, maritime forest and a climbable lighthouse. It's about 1h15m each way, so it's a half-day outing.",
+       "ages": "4+ for the lighthouse",
+       "name": "Hunting Island State Park",
+       "rating": 3,
+       "category": "national park"
+      },
+      {
+       "why": "Buy local shrimp for a Lowcountry boil, an easy big-group dinner for the nightly cook-together.",
+       "ages": "All ages",
+       "name": "Fresh shrimp from local markets and docks",
+       "rating": 4,
+       "category": "food"
+      }
+     ],
+     "display_name": "Hilton Head Island, SC"
+    },
+    "region": "SC",
+    "country": "US",
+    "created_at": "2026-11-28T16:45:03.340007+00:00",
+    "elevation_ft": 69,
+    "researched_at": "2026-11-28T16:45:50.704+00:00"
+   }
+  }
+ ],
+ "listings": [
+  {
+   "id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "listing_id": "6e86a5d4-5584-40a1-953d-6240c383b407",
+   "trip_destination_id": "1914e09b-43f4-483d-b7b4-c81a3cda56cf",
+   "added_by": "9d0f04c5-3700-4fde-996b-843c27e3d433",
+   "household_id": "d88555eb-03ea-417d-ab1e-0c6671253082",
+   "added_via": "member",
+   "is_sponsored": false,
+   "partner_id": null,
+   "notes": null,
+   "status": "scored",
+   "gate_pass": false,
+   "total": 81,
+   "ai_summary": "This is a huge 8-bedroom, 6,000 sq ft cabin in Pigeon Forge, 15 minutes from Dollywood and Gatlinburg. It has a private heated indoor pool, game room and movie theater, so kids have plenty to do even on rainy days. Seven king suites with private baths and a bunk room bed this group comfortably, and the giant covered pavilion is ideal for evening sitting. The big worries are three things the listing doesn't answer: whether Grandma Ruth can reach a bedroom and bath without steps, what it costs, and the fact that it is a pet-friendly cabin when one of us is allergic to cats.",
+   "red_flags": [
+    "Pet-friendly cabin: a cat may have stayed recently, a serious concern for the cat-allergic brother.",
+    "No price listed, so we can't confirm it stays under the $14,000 ceiling.",
+    "No confirmation of a step-free bedroom and full bath on the entry level for Grandma Ruth; large mountain cabins are usually multi-level.",
+    "Private pool and hot tub with a 2- and 4-year-old in the group; ask about pool fencing, locks or covers.",
+    "Listing contradicts itself on the bunk room: 'queen bunk beds' in the text vs 'Two Twin Bunks' in the photo caption.",
+    "No crib or pack-n-play mentioned for the 2-year-old.",
+    "Tampa's trip is about 7 hours with a connection, and Chicago's is about 6 hours."
+   ],
+   "verify_checklist": [
+    "Exact total for our 7 nights (summer 2027) before taxes and fees, to confirm it is under $14,000.",
+    "Is there a king suite with a full bath on the same level as the entrance, and is the path from parking to that door completely step-free?",
+    "Has a cat lived in or stayed at the house recently, and do you allow cats? (Brother is allergic.)",
+    "Bunk room: are the bunks queen or twin?",
+    "Is a crib or pack-n-play provided for a 2-year-old?",
+    "How many people does the dining table seat? Can 14 eat together indoors?",
+    "Is there a second refrigerator, for example in the outdoor kitchen?",
+    "What safety features are on the indoor pool and hot tub (door locks, alarms, covers) for young children?",
+    "How many people do the covered pavilion's seating and furniture hold?",
+    "How steep and winding is the road to the cabin, and is it OK in a regular car?",
+    "My brother is allergic to cats. Has a cat lived in or stayed at the house recently, and do you allow cats?"
+   ],
+   "avail_status": "unknown",
+   "avail_note": null,
+   "avail_by": null,
+   "avail_at": null,
+   "is_finalist": true,
+   "created_at": "2026-11-28T16:47:01.834043+00:00",
+   "updated_at": "2026-11-28T16:54:21.452779+00:00",
+   "listings": {
+    "id": "6e86a5d4-5584-40a1-953d-6240c383b407",
+    "lat": 35.7743850890359,
+    "lng": -83.5595011197845,
+    "city": "Pigeon Forge",
+    "facts": {
+     "bed_plan": "Each couple can take one of the seven king suites with its own bath, the 11- and 8-year-olds can share the bunk room, and the 4- and 2-year-olds can sleep with parents or in a spare king room, leaving margin. Still unknown: which suite (if any) is step-free for Grandma Ruth, whether a crib is provided, and whether the bunks are queen or twin.",
+     "highlights": [
+      "Private heated indoor pool",
+      "Hot tub",
+      "7 king suites",
+      "Bunk room",
+      "Game room",
+      "Movie theater",
+      "Dishwasher",
+      "Outdoor kitchen",
+      "Giant covered pavilion",
+      "Outdoor fireplace",
+      "Washer and dryer",
+      "15 min to Dollywood"
+     ],
+     "real_bedrooms": 8
+    },
+    "state": "TN",
+    "title": "Mountaineer - Indoor Pool & Pet Friendly Cabin",
+    "photos": [],
+    "rating": 4.77,
+    "sleeps": 16,
+    "source": "airbnb",
+    "country": "US",
+    "bedrooms": 8,
+    "bathrooms": 8.5,
+    "created_at": "2026-10-21T15:12:31.91255+00:00",
+    "fetched_at": "2026-11-28T16:47:01.484+00:00",
+    "partner_id": null,
+    "updated_at": "2026-11-28T16:47:45.190716+00:00",
+    "description": null,
+    "elevation_ft": 1017,
+    "external_ref": null,
+    "fetch_status": "ok",
+    "review_count": 91,
+    "canonical_url": "https://www.airbnb.com/rooms/673723068409276547",
+    "price_night_cents": null
+   }
+  },
+  {
+   "id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "listing_id": "5531dee7-9fa1-42e9-9f20-3a2f392b0440",
+   "trip_destination_id": "c7707e52-0606-4fbf-9932-45306e101913",
+   "added_by": null,
+   "household_id": null,
+   "added_via": "ai",
+   "is_sponsored": false,
+   "partner_id": null,
+   "notes": null,
+   "status": "scored",
+   "gate_pass": false,
+   "total": 81,
+   "ai_summary": "This is a 12,000 sq ft ridge-top lodge near Blue Ridge, GA, with 9 real bedrooms (5 king, 2 queen, 2 bunk rooms), 8 full baths and a 79-review, 10/10 rating. It fits the Hendersons very well: every couple gets a proper bed, there are two kitchens and a 14-seat table for nightly dinners, big decks seat all the adults, and a theater and game rooms cover rainy days. An elevator, entry ramp and ADA features are promising for Grandma Ruth. The big unknowns are the price, which isn't listed and could push past $14,000 for a summer week, and whether there is a bedroom with a full bath on the step-free entry level.",
+   "red_flags": [
+    "No price listed: a luxury lodge this size in June/July may exceed the $14,000 cap, so get a quote for the exact week.",
+    "Grandma Ruth's room is not confirmed: the elevator and ramp are listed, but not that a bedroom with a full bath sits on the entry level, or that the path from parking is step-free.",
+    "Hot tub, waterfall, fire pit and a ridge-top site with decks are safety concerns for the 2- and 4-year-old; ask about gates and railings.",
+    "Cat allergy: the house says no pets, but ask whether the owners or past guests have had cats there recently.",
+    "Chicago and Tampa face 6.5 to 7.5-hour travel days through Atlanta plus a mountain drive.",
+    "Bunk rooms aren't ideal for the 2- and 4-year-old (top bunks); plan on the cribs and toddler beds for them."
+   ],
+   "verify_checklist": [
+    "Exact total price for our chosen 7 nights (June 5 to July 31, 2027), confirm it is under $14,000 before taxes, and confirm that 'prices include all fees' covers cleaning.",
+    "Is there a bedroom with a full bathroom (shower or tub) on the same level as the ramp entrance, and is the path from the garage or driveway to the door completely step-free?",
+    "Which levels the elevator serves, and whether the ADA bedroom/bath is on the basement or main level.",
+    "Has a cat lived in or stayed at the house recently? The no-pets rule is noted, but my brother is allergic.",
+    "How the bunk rooms are configured (how many bunks, any lower twins), and which floor each bedroom is on.",
+    "Does the main kitchen have a dishwasher (and the basement kitchen too)?",
+    "Are there gates or covers for the hot tub, waterfall and deck stairs for toddlers?",
+    "How steep the driveway is and whether it is paved.",
+    "Availability for our weeks and the booking deadline of January 15, 2027.",
+    "My brother is allergic to cats. Has a cat lived in or stayed at the house recently, and do you allow cats?"
+   ],
+   "avail_status": "unknown",
+   "avail_note": null,
+   "avail_by": null,
+   "avail_at": null,
+   "is_finalist": true,
+   "created_at": "2026-11-28T16:51:16.056752+00:00",
+   "updated_at": "2026-11-28T16:54:21.117707+00:00",
+   "listings": {
+    "id": "5531dee7-9fa1-42e9-9f20-3a2f392b0440",
+    "lat": 34.8542995663994,
+    "lng": -84.3260669321554,
+    "city": "Blue Ridge",
+    "facts": {
+     "bed_plan": "The 10 adults take the 5 king and 2 queen rooms, so every couple gets a proper bed with spare rooms left over. The 11- and 8-year-old can share a bunk room, and the 4- and 2-year-old can sleep near their parents in pack-and-plays or toddler beds, leaving the second bunk room as margin. Still unknown: which floor each room is on, the bunk layout, and whether a king/queen room with a full bath is on the step-free entry level for Grandma Ruth.",
+     "highlights": [
+      "9 real bedrooms",
+      "5 king beds",
+      "Elevator",
+      "Entry ramp",
+      "Table seats 14",
+      "Second full kitchen",
+      "Deck seats 10+",
+      "Covered deck fire table",
+      "Theater room",
+      "Game rooms",
+      "Cribs and toddler beds",
+      "Near national forest"
+     ],
+     "real_bedrooms": 9
+    },
+    "state": "GA",
+    "title": "Blue Ridge Luxury Lodge | 9BR | Stunning Views | Ideal for Retreats & Getaways",
+    "photos": [],
+    "rating": 10,
+    "sleeps": 20,
+    "source": "vrbo",
+    "country": "US",
+    "bedrooms": 9,
+    "bathrooms": 8,
+    "created_at": "2026-11-28T16:51:15.990175+00:00",
+    "fetched_at": "2026-11-28T16:51:15.824+00:00",
+    "partner_id": null,
+    "updated_at": "2026-11-28T16:52:06.902965+00:00",
+    "description": null,
+    "elevation_ft": 1762,
+    "external_ref": null,
+    "fetch_status": "ok",
+    "review_count": 79,
+    "canonical_url": "https://www.vrbo.com/2157091",
+    "price_night_cents": null
+   }
+  },
+  {
+   "id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "listing_id": "672033c9-3394-4a87-9705-1a220a0532f0",
+   "trip_destination_id": "1914e09b-43f4-483d-b7b4-c81a3cda56cf",
+   "added_by": "93838d5a-b29e-4975-9d54-1e5a74c30a1e",
+   "household_id": "d88555eb-03ea-417d-ab1e-0c6671253082",
+   "added_via": "member",
+   "is_sponsored": false,
+   "partner_id": null,
+   "notes": null,
+   "status": "scored",
+   "gate_pass": false,
+   "total": 79,
+   "ai_summary": "Grinning Bear Retreat is a large three-level luxury cabin near Gatlinburg with 8 real bedrooms (5 kings and 3 bunkrooms), each with its own bathroom. It suits this reunion very well: Grandma Ruth gets a step-free main-level king room with a roll-in shower, and an indoor pool, theater and game room keep all four kids busy on rainy days. The Smokies, Dollywood and Pigeon Forge are minutes away. The big unknown is price: the nightly range runs from $669 to $3,339, so a summer week could land well over our $14,000 ceiling. We also need to confirm that the dining table seats 14, the deck can hold all the adults, and the cabin is cat-free for your brother.",
+   "red_flags": [
+    "Price unknown: at the top of the nightly range, 7 nights is about $23,400, well over the $14,000 ceiling. Get a quote for our exact dates.",
+    "Cat allergy: the listing says 'no dogs' but says nothing about cats. Ask whether cats are allowed or have stayed recently.",
+    "Private indoor pool with a 2- and 4-year-old: ask about a locking door, pool gate or alarm.",
+    "A recent guest said the accessible shower needs grab bars, which matters for Grandma Ruth's knee.",
+    "Tampa must fly, likely with a connection; driving takes about 10 hours, which breaks the 9-hour rule.",
+    "No crib or pack-and-play is mentioned for the 2-year-old.",
+    "Seating for 14 at the dining table and on the deck is not confirmed.",
+    "The listing header says '0 half bathrooms' while the description says 8.5 baths, a minor inconsistency."
+   ],
+   "verify_checklist": [
+    "Exact total price for our 7 nights (June–July 2027), before taxes and fees, and whether it is under $14,000.",
+    "Has a cat lived in or stayed at the house recently, and are cats allowed? (allergy)",
+    "Does the dining table seat all 14? Is there a second fridge and a dishwasher?",
+    "How big is the deck? Is it covered, and is there seating for 10 adults in the evening?",
+    "Can grab bars be installed in the Bedroom 2 roll-in shower before we arrive?",
+    "Is there a step-free path from the parking spot to the ramp entry?",
+    "Is a crib or pack-and-play available? Is the bunkroom safe for a 4-year-old?",
+    "What safety measures (lock, gate, alarm) are there for the indoor pool and hot tub?",
+    "Is the road up to the cabin steep or winding, and does the parking hold 4 households' cars?",
+    "My brother is allergic to cats. Has a cat lived in or stayed at the house recently, and do you allow cats?"
+   ],
+   "avail_status": "unknown",
+   "avail_note": null,
+   "avail_by": null,
+   "avail_at": null,
+   "is_finalist": true,
+   "created_at": "2026-11-28T16:46:02.623352+00:00",
+   "updated_at": "2026-11-28T16:54:21.006406+00:00",
+   "listings": {
+    "id": "672033c9-3394-4a87-9705-1a220a0532f0",
+    "lat": 35.7147841794592,
+    "lng": -83.520370773096,
+    "city": "Gatlinburg",
+    "facts": {
+     "bed_plan": "Grandma Ruth takes main-level Bedroom 2 (king, ADA roll-in shower), and the other couples take Bedroom 1 and the upper-level king Bedrooms 3–5. The kids share the queen-size bunkrooms, with the youngest bunked near their parents. A crib for the 2-year-old is not mentioned, and futons and sleeper sofas give spare space.",
+     "highlights": [
+      "Private indoor pool",
+      "Hot tub on deck",
+      "Home theater",
+      "Arcade game room",
+      "Pool table",
+      "Ramp entry main level",
+      "Roll-in shower",
+      "Bath in every bedroom",
+      "Gourmet kitchen",
+      "Spacious dining area",
+      "Rocking chairs",
+      "Near national park"
+     ],
+     "real_bedrooms": 8
+    },
+    "state": "TN",
+    "title": "Grinning Bear Retreat",
+    "photos": [],
+    "rating": null,
+    "sleeps": 34,
+    "source": "other",
+    "country": "US",
+    "bedrooms": 8,
+    "bathrooms": 8.5,
+    "created_at": "2026-11-28T16:46:02.560121+00:00",
+    "fetched_at": "2026-11-28T16:46:02.431+00:00",
+    "partner_id": null,
+    "updated_at": "2026-11-28T16:46:56.877211+00:00",
+    "description": null,
+    "elevation_ft": 1289,
+    "external_ref": null,
+    "fetch_status": "ok",
+    "review_count": null,
+    "canonical_url": "https://www.largecabinrentals.com/cabins/grinning-bear-retreat/",
+    "price_night_cents": null
+   }
+  },
+  {
+   "id": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "listing_id": "4aba468f-bbd8-42d4-b6c3-ecfa734cb06d",
+   "trip_destination_id": "1914e09b-43f4-483d-b7b4-c81a3cda56cf",
+   "added_by": null,
+   "household_id": null,
+   "added_via": "ai",
+   "is_sponsored": false,
+   "partner_id": null,
+   "notes": null,
+   "status": "scored",
+   "gate_pass": false,
+   "total": 78,
+   "ai_summary": "The Hoosier is a 7-bedroom, multi-level luxury cabin bordering Great Smoky Mountains National Park, less than half a mile from downtown Gatlinburg. It suits the group well on beds (five king en-suites plus two bunk rooms), kids' fun (game room, swim spa, Dollywood nearby) and nature. The big worries are Grandma Ruth's knee: the kitchen and living room are upstairs from the main-level suites, and it's unclear whether the entry is step-free. It is also pet-friendly despite the cat allergy, has no posted price, and has only 6 reviews at a middling score.",
+   "red_flags": [
+    "No price listed, so we can't confirm it's under the $14,000 limit.",
+    "Multiple levels: kitchen and living room are on the upper level, and step-free entry is unconfirmed. This is hard for Grandma Ruth's knee.",
+    "Pet-friendly house: a cat may have stayed recently, which matters for the cat allergy.",
+    "Only 6 reviews with a rating of 8, a thin track record.",
+    "Swim spa and multiple staircases are safety concerns for the 2- and 4-year-olds.",
+    "The listing contradicts itself on bed count (13 vs 10 beds).",
+    "Pool and spa maintenance visits may occur during the stay (they can be declined).",
+    "Tampa's 7-hour trip depends on flights; driving would be about 10 hours, over the limit."
+   ],
+   "verify_checklist": [
+    "Exact total price for 7 nights in our June-July window, and confirmation it includes all fees.",
+    "Which level do you enter from the driveway, and is there a step-free path from parking to a main-level king suite with full bath?",
+    "How many stairs are between the main-level suites and the upstairs kitchen and dining area? Is there an elevator?",
+    "How many people does the dining table seat? Can it seat 14?",
+    "Is there a dishwasher in the main kitchen?",
+    "How much seating is on the deck, is any of it covered, and is it near the bedrooms?",
+    "Has a cat lived in or stayed at the house recently, and do you allow cats? (Brother is allergic.)",
+    "Which is correct, 13 beds or 10? Please confirm the beds in each room.",
+    "Is the swim spa fenced or lockable for toddler safety, and are there stair gates?",
+    "Can pool and spa maintenance visits be declined for our week?",
+    "Is the driveway steep, and is there enough parking for several cars?",
+    "My brother is allergic to cats. Has a cat lived in or stayed at the house recently, and do you allow cats?"
+   ],
+   "avail_status": "unknown",
+   "avail_note": null,
+   "avail_by": null,
+   "avail_at": null,
+   "is_finalist": true,
+   "created_at": "2026-11-28T16:52:31.970501+00:00",
+   "updated_at": "2026-11-28T16:54:21.244489+00:00",
+   "listings": {
+    "id": "4aba468f-bbd8-42d4-b6c3-ecfa734cb06d",
+    "lat": 35.7335237850176,
+    "lng": -83.5270406983837,
+    "city": "Gatlinburg",
+    "facts": {
+     "bed_plan": "The five king suites go to the couples (with a main-level suite for Grandma Ruth if the entry proves step-free). Remaining adults take the queens in the two basement bunk rooms, the four kids use the bunk beds, and the 2-year-old can sleep in the provided Pack 'n Play. Exact household makeup and the conflicting bed counts still need confirming.",
+     "highlights": [
+      "Borders national park",
+      "5 king en-suites",
+      "2 bunk rooms",
+      "Private swim spa",
+      "Game room",
+      "Large dining area",
+      "Expansive deck",
+      "Fire pit",
+      "Pack 'n Play, high chair",
+      "Second fridge downstairs",
+      "Gas fireplace",
+      "Free driveway parking"
+     ],
+     "real_bedrooms": 7
+    },
+    "state": "TN",
+    "title": "7-Bedroom Gatlinburg Cabin with Swim Spa, Sauna & Mountain Views",
+    "photos": [],
+    "rating": 8,
+    "sleeps": 20,
+    "source": "vrbo",
+    "country": "US",
+    "bedrooms": 7,
+    "bathrooms": 6,
+    "created_at": "2026-11-28T16:52:31.930521+00:00",
+    "fetched_at": "2026-11-28T16:52:31.833+00:00",
+    "partner_id": null,
+    "updated_at": "2026-11-28T16:53:16.175374+00:00",
+    "description": null,
+    "elevation_ft": 1289,
+    "external_ref": null,
+    "fetch_status": "ok",
+    "review_count": 6,
+    "canonical_url": "https://www.vrbo.com/5193620",
+    "price_night_cents": null
+   }
+  },
+  {
+   "id": "707c8856-b970-4817-8b01-0ee15dc9730a",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "listing_id": "f0aecb6c-d6ec-43d4-966c-0317f5992b90",
+   "trip_destination_id": "1914e09b-43f4-483d-b7b4-c81a3cda56cf",
+   "added_by": "d1b5b506-d1ca-41e0-a700-12ca72f553ed",
+   "household_id": "93d6c81e-437c-4bb0-9af3-10bfe8c3c207",
+   "added_via": "member",
+   "is_sponsored": false,
+   "partner_id": null,
+   "notes": null,
+   "status": "scored",
+   "gate_pass": false,
+   "total": 78,
+   "ai_summary": "Summit Swagger is a 6,800 sq ft, three-level luxury home on Bluff Mountain just outside Pigeon Forge, with six king suites and a six-queen kids' bunkroom. It is excellent for the kids: an indoor heated pool, theater and game rooms for rainy days, with Dollywood and Pigeon Forge attractions nearby. The dining area seats 17, so our nightly family dinner fits. The big unknowns are price, since none is listed and it could approach our $14,000 cap, and whether Grandma Ruth can get from the car to a bedroom and bath without stairs in a multi-level mountain house.",
+   "red_flags": [
+    "No price listed, so we can't confirm it fits the $14,000 budget.",
+    "Three-level mountain home where the 'main level' is the 2nd floor; step-free access from parking to a bedroom suite is not confirmed for Grandma Ruth.",
+    "Exactly 7 bedrooms, the bare minimum; there is no spare room if one is unusable.",
+    "Indoor pool and an open game level are a supervision concern for the 2- and 4-year-olds; ask about pool gates or locks.",
+    "Kids' beds are built-in queens; the 2-year-old may need a crib or pack-n-play.",
+    "Pets are not allowed now, but past cat presence is unknown (brother's cat allergy).",
+    "Located near Pigeon Forge, not Gatlinburg; the national park is about 30-45 minutes away, not next door.",
+    "Ring camera on the front porch facing the driveway."
+   ],
+   "verify_checklist": [
+    "Exact total for 7 nights in our chosen June/July week, before taxes and fees, and whether it is under $14,000.",
+    "Which level do you enter from the driveway, and is the path from parking to the door completely step-free?",
+    "Is there a king suite with a full bath on that entry level, so Grandma Ruth never needs stairs? Is there an elevator?",
+    "Has a cat lived in or stayed at the house recently, and are cats ever allowed?",
+    "Are the bunkroom queens stacked or at floor level, and is a crib or pack-n-play available for our 2-year-old?",
+    "Is the indoor pool room lockable or gated for small children?",
+    "How many people does the covered outdoor seating hold? Is it enough for 10 adults, and is it lit at night?",
+    "Is there a dishwasher, and a second fridge?",
+    "Are the reviews recent, from 2025-2026?",
+    "Availability during June 5 - July 31, 2027, and the booking and deposit terms before January 15, 2027.",
+    "My brother is allergic to cats. Has a cat lived in or stayed at the house recently, and do you allow cats?"
+   ],
+   "avail_status": "unknown",
+   "avail_note": null,
+   "avail_by": null,
+   "avail_at": null,
+   "is_finalist": false,
+   "created_at": "2026-11-28T16:47:57.118772+00:00",
+   "updated_at": "2026-11-28T16:48:44.900812+00:00",
+   "listings": {
+    "id": "f0aecb6c-d6ec-43d4-966c-0317f5992b90",
+    "lat": 35.7872115765118,
+    "lng": -83.5673066249446,
+    "city": "Pigeon Forge",
+    "facts": {
+     "bed_plan": "Couples can take five of the six king suites, leaving one king room spare or for Grandma, and all four kids fit in the six-queen bunkroom. The 2-year-old may be better in a crib in a parents' room, and which king suite Grandma can reach without stairs is unknown.",
+     "highlights": [
+      "Indoor heated pool",
+      "Hot tub",
+      "Home theater",
+      "Arcade and game room",
+      "Basketball goal",
+      "Fire pit",
+      "Grill",
+      "Dining seats 17",
+      "Six king suites",
+      "Kids' bunkroom",
+      "Covered outdoor space",
+      "Paved road access"
+     ],
+     "real_bedrooms": 7
+    },
+    "state": "TN",
+    "title": "Summit Swagger",
+    "photos": [],
+    "rating": null,
+    "sleeps": 24,
+    "source": "other",
+    "country": "US",
+    "bedrooms": 7,
+    "bathrooms": 8,
+    "created_at": "2026-11-28T16:47:57.073886+00:00",
+    "fetched_at": "2026-11-28T16:47:56.987+00:00",
+    "partner_id": null,
+    "updated_at": "2026-11-28T16:48:44.955299+00:00",
+    "description": null,
+    "elevation_ft": 1017,
+    "external_ref": null,
+    "fetch_status": "ok",
+    "review_count": null,
+    "canonical_url": "https://www.mountainvibevacations.com/rentals/Summit-Swagger/",
+    "price_night_cents": null
+   }
+  },
+  {
+   "id": "1bd02471-8343-4e16-8bd6-9a26ca70b59f",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "listing_id": "25c3aa03-f399-4888-ba4c-c99078076bf9",
+   "trip_destination_id": "1914e09b-43f4-483d-b7b4-c81a3cda56cf",
+   "added_by": null,
+   "household_id": null,
+   "added_via": "ai",
+   "is_sponsored": false,
+   "partner_id": null,
+   "notes": null,
+   "status": "scored",
+   "gate_pass": false,
+   "total": 75,
+   "ai_summary": "Great Smoky Mansion is a big Gatlinburg house with exactly 7 real bedrooms: six kings plus a large bunk room. It also has a summer pool, game room, theater and basketball court, a few minutes from the Smokies and Dollywood, so the kids and the nature-lovers are well covered. A main-level king bedroom with a walk-in shower could suit Grandma Ruth, but nobody has confirmed a step-free path from the car to the door. The biggest unknowns are price, reviews, and whether the indoor kitchen and dining table can handle a nightly dinner for 14.",
+   "red_flags": [
+    "No price listed, so the $14,000 ceiling can't be checked yet.",
+    "Unconfirmed whether there are steps between parking and the main-level bedroom; the listing only mentions a 'grand entrance' on a two-level house.",
+    "No rating or reviews shown.",
+    "Indoor kitchen and dining table are not described at all, which matters for nightly dinners for 14.",
+    "Large pool and hot tubs with a 2-year-old and a 4-year-old: no mention of a pool fence or gate.",
+    "No crib or pack-and-play mentioned for the 2-year-old.",
+    "Cat allergy: the listing says nothing about pets or whether cats have stayed in the house.",
+    "Tampa's trip is about 7 hours with a connection."
+   ],
+   "verify_checklist": [
+    "Total price for 7 nights in our chosen week (June–July 2027), all fees included, and confirm it is under $14,000.",
+    "Is there a step-free path from parking to the front door and to Bedroom 1 (main-level king with walk-in shower)? Any steps at all?",
+    "Describe the indoor kitchen: second fridge, dishwasher, and a dining table that seats 14.",
+    "Is there a deck or porch with seating for 10 adults in the evening? Is it covered?",
+    "Is the pool fenced or gated, and are the hot tubs lockable, for our toddlers?",
+    "Is a crib or pack-and-play available for our 2-year-old?",
+    "How many reviews does the listing have and what is the rating?",
+    "Has a cat lived in or stayed at the house recently, and do you allow cats? (One of us is allergic.)",
+    "Is the driveway steep or winding to reach the house?",
+    "Can the pool be relied on to be open in June and July?",
+    "My brother is allergic to cats. Has a cat lived in or stayed at the house recently, and do you allow cats?"
+   ],
+   "avail_status": "unknown",
+   "avail_note": null,
+   "avail_by": null,
+   "avail_at": null,
+   "is_finalist": false,
+   "created_at": "2026-11-28T16:53:33.559721+00:00",
+   "updated_at": "2026-11-28T16:54:19.10547+00:00",
+   "listings": {
+    "id": "25c3aa03-f399-4888-ba4c-c99078076bf9",
+    "lat": 35.7312232757748,
+    "lng": -83.5045048457318,
+    "city": "Gatlinburg",
+    "facts": {
+     "bed_plan": "Grandma Ruth can take Bedroom 1, the main-level king with a walk-in shower. The other adults spread across the five upstairs king rooms, with the den and Bedroom 6 sleeper sofas as overflow if there are more than six adult pairings. All four kids can share the main-level bunk room, but a crib for the 2-year-old is unconfirmed.",
+     "highlights": [
+      "Main-level king suite",
+      "Walk-in shower main level",
+      "Kids' bunk room",
+      "Six king bedrooms",
+      "Seasonal backyard pool",
+      "Hot tubs",
+      "Game room and arcade",
+      "Private movie theater",
+      "Half-court basketball",
+      "Outdoor kitchen",
+      "Ping pong table",
+      "Fees included in price"
+     ],
+     "real_bedrooms": 7
+    },
+    "state": "TN",
+    "title": "7 Bedroom Mansion in Gatlinburg! Wow!!!",
+    "photos": [],
+    "rating": null,
+    "sleeps": 28,
+    "source": "vrbo",
+    "country": "US",
+    "bedrooms": 7,
+    "bathrooms": null,
+    "created_at": "2026-11-28T16:53:33.513187+00:00",
+    "fetched_at": "2026-11-28T16:53:33.402+00:00",
+    "partner_id": null,
+    "updated_at": "2026-11-28T16:54:19.153981+00:00",
+    "description": null,
+    "elevation_ft": 1289,
+    "external_ref": null,
+    "fetch_status": "ok",
+    "review_count": null,
+    "canonical_url": "https://www.vrbo.com/4430657",
+    "price_night_cents": null
+   }
+  },
+  {
+   "id": "4e21d8b0-f070-4502-9ef0-91da66e47449",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "listing_id": "93d6f443-1126-4d89-b2e0-71e079583a1b",
+   "trip_destination_id": "c7707e52-0606-4fbf-9932-45306e101913",
+   "added_by": null,
+   "household_id": null,
+   "added_via": "ai",
+   "is_sponsored": false,
+   "partner_id": null,
+   "notes": null,
+   "status": "scored",
+   "gate_pass": false,
+   "total": 74,
+   "ai_summary": "This is a large luxury cabin in Blue Ridge, GA, listed with 8 king bedrooms, triple bunks, a private pool, a hot tub, a game room and a screened porch, with the national forest steps away. It fits our four households and nightly group dinners well, and it's an easy drive for Atlanta and Nashville. The big unknowns are the price (none listed, plus a possible $20 per adult per night fee) and whether Grandma Ruth can get from the car to the main-floor master suite without steps. There are also no reviews on record, and the pool needs a safety plan for the 2- and 4-year-olds.",
+   "red_flags": [
+    "No price listed: can't confirm we're under $14,000.",
+    "$20/person/night fee for guests over 16 (about $1,400 for 10 adults over 7 nights) may or may not be in the quote.",
+    "Heated pool costs extra ($100/night June-Sept) and is not included in pricing.",
+    "No rating or reviews shown; the 'top-rated' claim is unverified.",
+    "Step-free entry for Grandma Ruth is not confirmed; mountain cabins often have steep drives and stairs.",
+    "Private pool and hot tub with a 2- and 4-year-old: ask about pool fencing, gates or alarms.",
+    "Pet friendly (dogs allowed): ask whether cats have ever stayed, because of the cat allergy.",
+    "HOA asks guests not to park on the street; three driveways should cover our cars, but confirm.",
+    "Bunk beds aren't suitable for the 2-year-old; a crib or pack-and-play is needed."
+   ],
+   "verify_checklist": [
+    "Exact total price for our 7 nights in June/July 2027, and whether the $20/person/night adult fee is included.",
+    "Exact bedroom breakdown: how many enclosed king rooms are on the lower level, and are the triple bunks in their own enclosed room?",
+    "Is the main-floor king suite on the same level as the entrance, with no steps from parking to the door?",
+    "Is there a crib or pack-and-play for the 2-year-old?",
+    "Is there a dishwasher and/or second fridge, and a dining table that seats 14?",
+    "How many people can sit on the screened porch or deck at once?",
+    "Review history and rating for this property.",
+    "Is the pool fenced, gated or alarmed for toddlers?",
+    "Has a cat lived in or stayed at the house recently, and are cats ever allowed? (Brother's cat allergy.)",
+    "Heated pool cost and booking deadline for our dates.",
+    "My brother is allergic to cats. Has a cat lived in or stayed at the house recently, and do you allow cats?"
+   ],
+   "avail_status": "unknown",
+   "avail_note": null,
+   "avail_by": null,
+   "avail_at": null,
+   "is_finalist": false,
+   "created_at": "2026-11-28T16:50:07.123727+00:00",
+   "updated_at": "2026-11-28T16:50:56.235608+00:00",
+   "listings": {
+    "id": "93d6f443-1126-4d89-b2e0-71e079583a1b",
+    "lat": 34.8673864255466,
+    "lng": -84.3159692768349,
+    "city": "Blue Ridge",
+    "facts": {
+     "bed_plan": "Grandma Ruth would take the main-floor king master, and the other adults and couples would spread across the remaining king suites (at least 6 are clearly described, and the title claims 8). The 11- and 8-year-olds would use the triple bunks downstairs, and the 4- and 2-year-olds would sleep with parents, with a crib still to be confirmed. The exact lower-level room count is unknown.",
+     "highlights": [
+      "8 king bedrooms (listed)",
+      "Main-floor king suite",
+      "Triple bunk beds",
+      "Private pool",
+      "Hot tub",
+      "Game room & arcade",
+      "Gourmet kitchen",
+      "Outdoor kitchen & grill",
+      "Screened-in porch",
+      "Wraparound deck",
+      "Fire pit",
+      "National forest next door"
+     ],
+     "real_bedrooms": 8
+    },
+    "state": "GA",
+    "title": "LUX 8 King Mountain Retreat – Sleeps 25, Stunning Views & Exclusive Furnishings!",
+    "photos": [],
+    "rating": null,
+    "sleeps": 25,
+    "source": "vrbo",
+    "country": "US",
+    "bedrooms": 8,
+    "bathrooms": 7,
+    "created_at": "2026-11-28T16:50:07.081286+00:00",
+    "fetched_at": "2026-11-28T16:50:06.965+00:00",
+    "partner_id": null,
+    "updated_at": "2026-11-28T16:50:56.286264+00:00",
+    "description": null,
+    "elevation_ft": 1762,
+    "external_ref": null,
+    "fetch_status": "ok",
+    "review_count": null,
+    "canonical_url": "https://www.vrbo.com/4531960",
+    "price_night_cents": null
+   }
+  },
+  {
+   "id": "61eaed6e-c8b4-4979-9e47-635f69148772",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "listing_id": "096f74d4-b8d6-4465-b798-ab1c79dcb0ab",
+   "trip_destination_id": "0a05129c-7c59-4f51-98a6-bd652181efb2",
+   "added_by": "5c204039-16a2-4a8a-9679-c9ddecb8d002",
+   "household_id": "2be91588-8a10-4997-a1be-40ecc1b2df99",
+   "added_via": "member",
+   "is_sponsored": false,
+   "partner_id": null,
+   "notes": null,
+   "status": "scored",
+   "gate_pass": false,
+   "total": 71,
+   "ai_summary": "This is a 7-bedroom oceanfront house on Hilton Head's Burkes Beach with a private pool and spa, an elevator, and a big list of game-room extras for the kids. The bedding fits the family well: plenty of king and queen rooms for couples, a bunk room for the four kids, and a first-floor king suite with a walk-in shower that could work for Grandma Ruth. The big unknowns are price, which isn't listed, and whether Grandma can get from the car to her room without steps, since the elevator is small and 'not ADA compliant'. Travel is long for everyone, with Nashville facing about an 8-hour drive, and the cancellation terms are strict.",
+   "red_flags": [
+    "No price listed: can't confirm it's under $14,000 for the week.",
+    "Step-free access for Grandma not confirmed: the house sits above a ground-level garage, and the elevator is small (35\" door) and 'not ADA compliant'.",
+    "Strict cancellation: 50% deposit is forfeited 31-89 days out, and everything is forfeited within 30 days.",
+    "Only 11 reviews behind the 4.9 rating.",
+    "Cats: guests can't bring cats, but ask whether the owners keep or have had a cat there (brother's allergy). Dogs are allowed, so pet dander is possible.",
+    "No cribs, highchairs, beach chairs or beach towels included; the 2-year-old's gear must be rented or brought.",
+    "Pool heat isn't offered Memorial Day to Labor Day (likely fine in summer).",
+    "Nashville drive is about 8 hours, close to the 9-hour limit; June-July is also the start of hurricane season.",
+    "Listing says both 8 and 7 bathrooms."
+   ],
+   "verify_checklist": [
+    "Exact total for 7 nights in our chosen week (June 5-July 31, 2027), before taxes and fees.",
+    "Can Grandma get from the parked car to the first-floor king suite with no steps (elevator from the garage, or a level entry)?",
+    "How many people does the dining table seat? Is there a dishwasher, and a second full fridge?",
+    "Is there a covered porch or deck with seating for about 10 adults, away from the bedrooms?",
+    "Has a cat lived in or stayed at the house recently, and are cats ever allowed (including the owner's)?",
+    "Can a crib and highchair be rented and delivered?",
+    "What state or national parks and nature preserves are within about 30 minutes?",
+    "When were the most recent reviews written?",
+    "Confirm the bathroom count (8 vs 7).",
+    "Confirm the cancellation dates and whether trip insurance is offered.",
+    "My brother is allergic to cats. Has a cat lived in or stayed at the house recently, and do you allow cats?"
+   ],
+   "avail_status": "unknown",
+   "avail_note": null,
+   "avail_by": null,
+   "avail_at": null,
+   "is_finalist": false,
+   "created_at": "2026-11-28T16:48:56.15014+00:00",
+   "updated_at": "2026-11-28T16:49:43.487658+00:00",
+   "listings": {
+    "id": "096f74d4-b8d6-4465-b798-ab1c79dcb0ab",
+    "lat": 32.1992979342703,
+    "lng": -80.7554690836203,
+    "city": "Hilton Head Island",
+    "facts": {
+     "bed_plan": "Grandma Ruth takes Bedroom 1, the first-floor king with a walk-in shower, and the other couples spread across the king, queen and two-queen rooms with at least one room to spare. All four kids share the bunk room with four full beds. The 2-year-old may need a rented crib, and we don't know how the households pair up into couples.",
+     "highlights": [
+      "Oceanfront beach access",
+      "Private pool and spa",
+      "Elevator",
+      "First-floor king suite",
+      "Kids' bunk room",
+      "Gourmet kitchen",
+      "Outdoor kitchen",
+      "Media room",
+      "Arcade games",
+      "Ping pong and air hockey",
+      "Parking for 6 cars",
+      "Free daily mini golf"
+     ],
+     "real_bedrooms": 7
+    },
+    "state": "SC",
+    "title": "12 Sea Front Lane",
+    "photos": [],
+    "rating": null,
+    "sleeps": 22,
+    "source": "other",
+    "country": "US",
+    "bedrooms": 7,
+    "bathrooms": 8,
+    "created_at": "2026-11-28T16:48:56.087179+00:00",
+    "fetched_at": "2026-11-28T16:48:55.991+00:00",
+    "partner_id": null,
+    "updated_at": "2026-11-28T16:49:43.535713+00:00",
+    "description": null,
+    "elevation_ft": 69,
+    "external_ref": null,
+    "fetch_status": "ok",
+    "review_count": null,
+    "canonical_url": "https://www.vacationhomesofhiltonhead.com/vacation-rentals/12-sea-front-lane",
+    "price_night_cents": null
+   }
+  }
+ ],
+ "noms": [
+  {
+   "id": "be3c833e-b049-451e-8c05-54c0e515745a",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "household_id": "dbf06728-bf6d-4191-8662-39491f2cb1e7",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "nominated_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:54:20.563421+00:00"
+  },
+  {
+   "id": "3a2a1d85-081a-437b-a948-714f91dde2b7",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "household_id": "dbf06728-bf6d-4191-8662-39491f2cb1e7",
+   "trip_listing_id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "nominated_by": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "created_at": "2026-11-28T16:54:20.730603+00:00"
+  },
+  {
+   "id": "97ba86b9-3a53-4939-b186-a0dba831f59a",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "household_id": "d88555eb-03ea-417d-ab1e-0c6671253082",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "nominated_by": "93838d5a-b29e-4975-9d54-1e5a74c30a1e",
+   "created_at": "2026-11-28T16:54:20.840793+00:00"
+  },
+  {
+   "id": "8d1a2884-2760-428b-a65d-af9d00eb4f2b",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "household_id": "d88555eb-03ea-417d-ab1e-0c6671253082",
+   "trip_listing_id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "nominated_by": "93838d5a-b29e-4975-9d54-1e5a74c30a1e",
+   "created_at": "2026-11-28T16:54:21.006406+00:00"
+  },
+  {
+   "id": "e3b0f662-c9d0-467d-aa0e-f6c7176faf7a",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "household_id": "93d6c81e-437c-4bb0-9af3-10bfe8c3c207",
+   "trip_listing_id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "nominated_by": "d1b5b506-d1ca-41e0-a700-12ca72f553ed",
+   "created_at": "2026-11-28T16:54:21.117707+00:00"
+  },
+  {
+   "id": "ab0ed423-f3d7-482f-97fe-29cb54e16840",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "household_id": "93d6c81e-437c-4bb0-9af3-10bfe8c3c207",
+   "trip_listing_id": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc",
+   "nominated_by": "d1b5b506-d1ca-41e0-a700-12ca72f553ed",
+   "created_at": "2026-11-28T16:54:21.244489+00:00"
+  },
+  {
+   "id": "b17abbe5-3cb9-4e9a-a4bc-b1d7dfdea144",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "household_id": "2be91588-8a10-4997-a1be-40ecc1b2df99",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "nominated_by": "5c204039-16a2-4a8a-9679-c9ddecb8d002",
+   "created_at": "2026-11-28T16:54:21.452779+00:00"
+  }
+ ],
+ "evals": [
+  {
+   "id": "79d836e2-c514-42dc-9d6f-5a791db1df69",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "11675978-3ab9-40bd-91a4-0d0a86952dc0",
+   "trip_listing_id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.82,
+   "why": "Longest trip about 7.5 hours; others average 4 hours.",
+   "evidence": [
+    "6.5 h",
+    "7.5 h",
+    "2 h",
+    "3.75 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:52:06.747487+00:00"
+  },
+  {
+   "id": "8810f2e3-6041-4486-b87a-1e4dcd422c02",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d3cea83-0d6d-4022-b4a3-81bf5e9b6f09",
+   "trip_listing_id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.8,
+   "why": "The house itself is a rainy-day solution: a theater room, PS4, foosball, ping pong, pool table, toys and books, plus a meadow with cornhole outside. Lake Blue Ridge, Aska trails and downtown are about 10 minutes away. Bigger indoor attractions mean a 1.5-hour trip to Chattanooga.",
+   "evidence": [
+    "theater room",
+    "rec room with PS4 and foosball",
+    "Ping pong",
+    "toys, books, kids' dishes and a stroller",
+    "about 10 minutes from downtown Blue Ridge, Aska Adventure Area trails and Lake Blue Ridge"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:52:06.747487+00:00"
+  },
+  {
+   "id": "4edab917-c7a7-48e5-bee6-49c073180dc9",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5cd006db-0ac3-4931-9194-e8cc7e351026",
+   "trip_listing_id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.7,
+   "why": "The house is about 0.1 mile from the national forest, with Aska trails and Lake Blue Ridge about 10 minutes away. That is strong national-forest access, though not a national park.",
+   "evidence": [
+    "0.1 mi to the national forest",
+    "Aska Adventure Area trails and Lake Blue Ridge"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:52:06.747487+00:00"
+  },
+  {
+   "id": "f32a03ec-48b4-479c-b99e-0e6e02d5fba3",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d425c09-7188-4404-a09a-ac45d40e5097",
+   "trip_listing_id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.5,
+   "why": "No price is listed, so value can't be judged. Scored at market rate until we get a quote for our week.",
+   "evidence": [
+    "price_per_night_usd: null"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:52:06.747487+00:00"
+  },
+  {
+   "id": "06631e54-9d6d-4602-b14c-0c9827b37336",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "46d1b876-1b42-47b1-bbb4-5866dab52bff",
+   "trip_listing_id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.9,
+   "why": "Nightly group dinners are well covered: a gourmet chef's kitchen upstairs, a second full kitchen/bar in the basement, and a dining table for 14 (exactly our group). There is also a 6-seat breakfast room and deck dining for 14. A dishwasher isn't explicitly listed.",
+   "evidence": [
+    "The dining room table seats 14, the breakfast room seats 6, and there is a gourmet chef's kitchen",
+    "full kitchen/bar",
+    "main deck dining for 14",
+    "loft sitting area seats 10"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:52:06.747487+00:00"
+  },
+  {
+   "id": "fa09ba3a-8411-4cef-b9e3-b799efcd5710",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5d44e1a7-9afe-4a6f-880f-9fb02167f5f7",
+   "trip_listing_id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.9,
+   "why": "A perfect 10/10 rating across 79 reviews is excellent. We can't see how recent the reviews are.",
+   "evidence": [
+    "rating: 10",
+    "review_count: 79"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:52:06.747487+00:00"
+  },
+  {
+   "id": "cadc05b5-4385-4a67-a097-7dda59a9f072",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "99ee91bb-d21f-4a65-9b41-b15fc3a83651",
+   "trip_listing_id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "This looks promising: the listing mentions an entry ramp, an elevator and ADA features on the basement/main level. But it doesn't say there is a bedroom with a full bath on the level the ramp leads to, or that the path from parking to the ramp is step-free. The host needs to confirm before we count it.",
+   "evidence": [
+    "Accessibility features include an entry ramp, elevator and ADA features on the basement/main level",
+    "3-car garage ... and driveway parking for 8 cars"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:52:06.747487+00:00"
+  },
+  {
+   "id": "6e6ef251-1342-4134-81a8-56b95d57a556",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "da49025c-f537-43ba-99d8-f6eb9f268cd0",
+   "trip_listing_id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.95,
+   "why": "The main deck has dining for 14 plus seating for 10. A separate covered lower deck has a fire table that seats 10 next to the hot tub. That clearly fits all 10 adults, though we don't know how close the lower deck is to any bedrooms.",
+   "evidence": [
+    "main deck dining for 14 plus seating for 10",
+    "a covered lower deck with a fire table seating 10 and a 7-person hot tub",
+    "fire pit by the waterfall"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:52:06.747487+00:00"
+  },
+  {
+   "id": "e7d52e6e-c879-4455-90c2-3c89bf8bd9bb",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "b1ed1238-5106-4b2b-9a52-1dd0d93b27da",
+   "trip_listing_id": null,
+   "trip_destination_id": "1914e09b-43f4-483d-b7b4-c81a3cda56cf",
+   "passed": true,
+   "raw": null,
+   "why": "Longest door-to-door trip about 7 hours against a 9-hour limit.",
+   "evidence": [
+    "4 h",
+    "4 h",
+    "6 h",
+    "7 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:44:02.722517+00:00"
+  },
+  {
+   "id": "ccd7af94-79c4-4238-b259-a9e0dfd57ebc",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "11675978-3ab9-40bd-91a4-0d0a86952dc0",
+   "trip_listing_id": null,
+   "trip_destination_id": "1914e09b-43f4-483d-b7b4-c81a3cda56cf",
+   "passed": null,
+   "raw": 0.85,
+   "why": "Longest trip about 7 hours; others average 5 hours.",
+   "evidence": [
+    "4 h",
+    "4 h",
+    "6 h",
+    "7 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:44:02.722517+00:00"
+  },
+  {
+   "id": "6974f4e2-9746-48cc-9021-d1eaaf935618",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d3cea83-0d6d-4022-b4a3-81bf5e9b6f09",
+   "trip_listing_id": null,
+   "trip_destination_id": "1914e09b-43f4-483d-b7b4-c81a3cda56cf",
+   "passed": null,
+   "raw": 0.95,
+   "why": "Gatlinburg and Pigeon Forge are among the densest kid-activity areas in the Southeast. Dollywood has dedicated toddler areas plus rides for an 11-year-old, and Ripley's Aquarium and WonderWorks cover rainy days, all within about 30 minutes.",
+   "evidence": [
+    "Dollywood and Splash Country in Pigeon Forge",
+    "Ripley's Aquarium of the Smokies in downtown Gatlinburg",
+    "Easy national park trails and creeks"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:44:02.722517+00:00"
+  },
+  {
+   "id": "de24e8ae-75a0-433d-95f1-01bb6c01ce3a",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5cd006db-0ac3-4931-9194-e8cc7e351026",
+   "trip_listing_id": null,
+   "trip_destination_id": "1914e09b-43f4-483d-b7b4-c81a3cda56cf",
+   "passed": null,
+   "raw": 1,
+   "why": "Gatlinburg sits at the main north entrance to Great Smoky Mountains National Park. No pre-computed value was supplied, but this fact is not in doubt.",
+   "evidence": [
+    "Town borders Great Smoky Mountains National Park",
+    "Sugarlands Visitor Center about 2 miles from downtown"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:44:02.722517+00:00"
+  },
+  {
+   "id": "eadbf6de-4241-43ec-894a-a6f018457244",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "b1ed1238-5106-4b2b-9a52-1dd0d93b27da",
+   "trip_listing_id": null,
+   "trip_destination_id": "c7707e52-0606-4fbf-9932-45306e101913",
+   "passed": true,
+   "raw": null,
+   "why": "Longest door-to-door trip about 7.5 hours against a 9-hour limit.",
+   "evidence": [
+    "3.75 h",
+    "2 h",
+    "7.5 h",
+    "6.5 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:44:57.293133+00:00"
+  },
+  {
+   "id": "2a72b846-8885-4506-ba0b-c06f3375f9ce",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "11675978-3ab9-40bd-91a4-0d0a86952dc0",
+   "trip_listing_id": null,
+   "trip_destination_id": "c7707e52-0606-4fbf-9932-45306e101913",
+   "passed": null,
+   "raw": 0.82,
+   "why": "Longest trip about 7.5 hours; others average 4 hours.",
+   "evidence": [
+    "3.75 h",
+    "2 h",
+    "7.5 h",
+    "6.5 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:44:57.293133+00:00"
+  },
+  {
+   "id": "00fe09a2-7b12-45d6-8d44-b8e6f93914a4",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d3cea83-0d6d-4022-b4a3-81bf5e9b6f09",
+   "trip_listing_id": null,
+   "trip_destination_id": "c7707e52-0606-4fbf-9932-45306e101913",
+   "passed": null,
+   "raw": 0.65,
+   "why": "Summer outdoor options are good for all ages: the scenic railway, lake beaches, blueberry picking and gem mining work even for the 2- and 4-year-olds, while tubing and the adventure park suit the 8- and 11-year-olds. Rainy-day options in town are thin, and the best ones (Tennessee Aquarium, Creative Discovery Museum) are about 1.5 hours away in Chattanooga.",
+   "evidence": [
+    "Blue Ridge Scenic Railway runs to McCaysville/Copperhill",
+    "Toccoa River tubing outfitters typically have minimum age/weight rules, so likely not for the 2-year-old",
+    "Lake Blue Ridge beach at Morganton Point",
+    "Mercier Orchards blueberry season roughly June-July"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:44:57.293133+00:00"
+  },
+  {
+   "id": "64570b76-bebe-463d-9786-6d7b042915b6",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5cd006db-0ac3-4931-9194-e8cc7e351026",
+   "trip_listing_id": null,
+   "trip_destination_id": "c7707e52-0606-4fbf-9932-45306e101913",
+   "passed": null,
+   "raw": 0.7,
+   "why": "Blue Ridge is surrounded by the Chattahoochee National Forest, with the Aska trails, Fall Branch Falls, the Toccoa River and TVA-run Lake Blue Ridge within 15-20 minutes. Vogel and Fort Mountain state parks are about 45 minutes away. Great Smoky Mountains National Park is 2+ hours away, so it is not adjacent to a national park.",
+   "evidence": [
+    "Chattahoochee National Forest borders town",
+    "Lake Blue Ridge and the Toccoa River are adjacent",
+    "Cohutta Wilderness and the Benton MacKaye Trail are nearby",
+    "Vogel SP and Fort Mountain SP are roughly 45 min away"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:44:57.293133+00:00"
+  },
+  {
+   "id": "190bdeab-4d22-49b0-8eee-6320a0ebb9f8",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "b1ed1238-5106-4b2b-9a52-1dd0d93b27da",
+   "trip_listing_id": null,
+   "trip_destination_id": "0a05129c-7c59-4f51-98a6-bd652181efb2",
+   "passed": true,
+   "raw": null,
+   "why": "Longest door-to-door trip about 8 hours against a 9-hour limit.",
+   "evidence": [
+    "8 h",
+    "5 h",
+    "6.5 h",
+    "6 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:45:50.689167+00:00"
+  },
+  {
+   "id": "cdf00433-2e3d-42bc-86bd-35842b4e9b13",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "11675978-3ab9-40bd-91a4-0d0a86952dc0",
+   "trip_listing_id": null,
+   "trip_destination_id": "0a05129c-7c59-4f51-98a6-bd652181efb2",
+   "passed": null,
+   "raw": 0.76,
+   "why": "Longest trip about 8 hours; others average 6 hours.",
+   "evidence": [
+    "8 h",
+    "5 h",
+    "6.5 h",
+    "6 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:45:50.689167+00:00"
+  },
+  {
+   "id": "c28c3856-2183-40f2-ab0b-da73df2bf2f9",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d3cea83-0d6d-4022-b4a3-81bf5e9b6f09",
+   "trip_listing_id": null,
+   "trip_destination_id": "0a05129c-7c59-4f51-98a6-bd652181efb2",
+   "passed": null,
+   "raw": 0.75,
+   "why": "Calm Atlantic beaches, flat bike paths, playgrounds, dolphin cruises, crabbing and mini golf work for both the 2-year-old and the 11-year-old. Rainy-day options on the island are thin: a small children's museum, a discovery museum and a movie theater. Savannah's museums are 45–60 minutes away.",
+   "evidence": [
+    "Wide, gently sloping beaches and over 60 miles of bike paths",
+    "The Sandbox children's museum and Coastal Discovery Museum on island",
+    "Savannah day trip for rainy days"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:45:50.689167+00:00"
+  },
+  {
+   "id": "69133a00-70db-4066-88b9-2090ede64158",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5cd006db-0ac3-4931-9194-e8cc7e351026",
+   "trip_listing_id": null,
+   "trip_destination_id": "0a05129c-7c59-4f51-98a6-bd652181efb2",
+   "passed": null,
+   "raw": 0.5,
+   "why": "There is no national park nearby. Pinckney Island National Wildlife Refuge is about 15 minutes away and Sea Pines Forest Preserve is on the island, but both are modest in scale. Hunting Island State Park, the strongest park option, is about 1 hr 15 min away, beyond the 30-minute mark.",
+   "evidence": [
+    "Pinckney Island NWR about 15 min, flat walking trails",
+    "Sea Pines Forest Preserve (inside the gated Sea Pines community; gate fee)",
+    "Hunting Island State Park about 1h15m",
+    "Savannah NWR about 40 min"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:45:50.689167+00:00"
+  },
+  {
+   "id": "e087a5ba-5a43-496a-8189-3834f413274f",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "1356aab0-477d-4006-af84-fcb47c4d79e8",
+   "trip_listing_id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "The site lists 8 bedrooms with real beds: 5 king bedrooms and 3 bunkrooms (queen-over-queen ×2, queen-over-king), each with its own bath. Futons and sleeper sofas were not counted. That clears the 7-room minimum even before counting the extras.",
+   "evidence": [
+    "Bedroom 1–5: King Bed + Private Bathroom",
+    "Bunkroom 1: Queen-over-Queen Bunk + Private Bath",
+    "Bunkroom 2: Queen-over-Queen Bunk + Private Bathroom",
+    "Bunkroom 3: Queen-over-King Bunk + Private Bathroom",
+    "8 bedrooms"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:46:56.76083+00:00"
+  },
+  {
+   "id": "8408e9c1-5d96-4f82-b739-e1e6b811a5d6",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "3143987a-80ac-44f4-a156-05a29bd2d969",
+   "trip_listing_id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "The only price shown is a range of $669 to $3,339 a night. Seven nights could cost anywhere from about $4,700 to $23,400 before taxes and fees. Summer weeks for a large luxury cabin are likely toward the higher end, so we need a real quote for our dates.",
+   "evidence": [
+    "$669 - $3339 /night",
+    "Rates listed as a range ... (varies by date)"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:46:56.76083+00:00"
+  },
+  {
+   "id": "3f00bdf8-a695-4649-84b7-b751039fb91f",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "b1ed1238-5106-4b2b-9a52-1dd0d93b27da",
+   "trip_listing_id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "Longest door-to-door trip about 7 hours against a 9-hour limit.",
+   "evidence": [
+    "7 h",
+    "6 h",
+    "4 h",
+    "4 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:46:56.76083+00:00"
+  },
+  {
+   "id": "e840a9ff-a83e-47bd-999c-9655a94d19e9",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "38c969b6-0fdf-427c-b68a-289a7c3d6234",
+   "trip_listing_id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.85,
+   "why": "Five king bedrooms cover every couple, with Grandma Ruth on the main level. Three bunkrooms with queen-size bunks easily hold the four kids, and futons give spare space. The drawbacks: a crib or pack-and-play for the 2-year-old is not mentioned, and some kids may end up on a different floor from their parents.",
+   "evidence": [
+    "5 king bedrooms across main and upper levels",
+    "3 bunkrooms (queen-over-queen, queen-over-queen, queen-over-king)",
+    "Futons in Bedrooms 2, 3, 5 and game room"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:46:56.76083+00:00"
+  },
+  {
+   "id": "219bb514-5d69-49c5-9f38-bbc30b2d5f5a",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "11675978-3ab9-40bd-91a4-0d0a86952dc0",
+   "trip_listing_id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.85,
+   "why": "Longest trip about 7 hours; others average 5 hours.",
+   "evidence": [
+    "7 h",
+    "6 h",
+    "4 h",
+    "4 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:46:56.76083+00:00"
+  },
+  {
+   "id": "6750e452-3fa3-4188-ae1f-350f49aa2002",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d3cea83-0d6d-4022-b4a3-81bf5e9b6f09",
+   "trip_listing_id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.95,
+   "why": "For rainy days the house itself has a private indoor pool, a home theater, an arcade and game room, and a pool table. Dollywood, The Island, downtown Gatlinburg and the national park are all minutes away, which covers every age from 2 to 11.",
+   "evidence": [
+    "Private Indoor Pool – Year-round fun",
+    "Home Theater Room – 100\" screen",
+    "Multiple Arcade & Video Games",
+    "minutes from ... Dollywood, The Island in Pigeon Forge and Great Smoky Mountains National Park"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:46:56.76083+00:00"
+  },
+  {
+   "id": "3bc6b3f8-8aaa-4e63-b2cb-3aa7787cf04b",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5cd006db-0ac3-4931-9194-e8cc7e351026",
+   "trip_listing_id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.9,
+   "why": "The cabin is in the Glades area of Gatlinburg, which sits at the doorstep of Great Smoky Mountains National Park. The listing says the park is minutes away.",
+   "evidence": [
+    "minutes from ... Great Smoky Mountains National Park",
+    "Gatlinburg is a mountain resort town at the doorstep of Great Smoky Mountains National Park"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:46:56.76083+00:00"
+  },
+  {
+   "id": "210bd465-5817-44fe-97f1-005d2ea4c2e3",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d425c09-7188-4404-a09a-ac45d40e5097",
+   "trip_listing_id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.5,
+   "why": "Without a quote for our summer week, the price can't be compared with the market. The rate works out to anywhere from about $84 to $417 per bedroom-night, so this gets a neutral score for now.",
+   "evidence": [
+    "$669 - $3339 /night",
+    "8 bedrooms"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:46:56.76083+00:00"
+  },
+  {
+   "id": "72154f13-df7d-4cbd-bbf7-181b56bce267",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "46d1b876-1b42-47b1-bbb4-5866dab52bff",
+   "trip_listing_id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.6,
+   "why": "There is a gourmet kitchen with stainless appliances and ample prep space, a 'spacious dining area', and a guest mentioned ice machines. The listing never says whether the table seats 14, or whether there is a second fridge or a dishwasher. The living room is called 'cozy'.",
+   "evidence": [
+    "Gourmet Kitchen – Fully stocked with stainless steel appliances and ample prep space",
+    "Spacious Dining Area – Perfect for group meals",
+    "Cozy Living Room",
+    "Review: 'the ice machines were a nice touch'"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:46:56.76083+00:00"
+  },
+  {
+   "id": "1e63746d-9d63-44b4-8a4b-3c1b2a875114",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5d44e1a7-9afe-4a6f-880f-9fb02167f5f7",
+   "trip_listing_id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.85,
+   "why": "The cabin has a perfect 5.0 across 20 reviews, the most recent from November 2026. Several reviews praise the management company more than the house itself.",
+   "evidence": [
+    "5.0/5.0 • 20 Reviews",
+    "Most recent review Nov 13, 2026"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:46:56.76083+00:00"
+  },
+  {
+   "id": "4012921d-9b64-453e-a965-7004e2d95c3b",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "99ee91bb-d21f-4a65-9b41-b15fc3a83651",
+   "trip_listing_id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "The main level has a ramp entry and is described as wheelchair accessible. Bedroom 2 is on that level, with a king bed and an ADA-friendly bathroom with a roll-in shower. One October 2026 guest noted that this shower lacks grab bars, so ask the host to add them.",
+   "evidence": [
+    "Main Level (Ramp Entry – Wheelchair Accessible)",
+    "Bedroom 2: King Bed + Futon + ADA-Friendly Bathroom (Roll-in Shower)",
+    "Review: 'the handicap cabin needs grab bars in the shower'"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:46:56.76083+00:00"
+  },
+  {
+   "id": "d624d0c5-70bc-4e91-84ad-4abf76809651",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "da49025c-f537-43ba-99d8-f6eb9f268cd0",
+   "trip_listing_id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.5,
+   "why": "There is a deck with a hot tub, and the listing mentions rocking chairs and a charcoal grill. Nothing says how big the deck is, whether it is covered, or whether it can seat 10 adults.",
+   "evidence": [
+    "Hot Tub – Unwind on the deck",
+    "Rocking Chairs",
+    "Grill (Charcoal)"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:46:56.76083+00:00"
+  },
+  {
+   "id": "22e46340-3d56-4118-a741-99720a351255",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "1356aab0-477d-4006-af84-fcb47c4d79e8",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "The listing describes 8 bedrooms: 7 king bedrooms with private baths plus a bunk room. Photo captions confirm 7 of them (Bedrooms 1–5 and 8 king, Bedroom 7 bunks), and the description covers the missing Bedroom 6 caption.",
+   "evidence": [
+    "7 King Bedrooms with private bathrooms",
+    "1 Bunk Bedroom with 2 queen bunk beds",
+    "Bedroom 1- King | Bedroom 2- King | Bedroom 3- King | Bedroom 4- King | Bedroom 5- King | Bedroom 7- Two Twin Bunks | Bedroom 8- King",
+    "bedrooms_listed: 8"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:47:45.075176+00:00"
+  },
+  {
+   "id": "9b109495-f109-452f-b770-c4de2087d122",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "3143987a-80ac-44f4-a156-05a29bd2d969",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "The listing gives no nightly rate or total, so we can't tell whether 7 nights stays under $14,000. Summer weeks near Dollywood for an 8-bedroom cabin could come close, so get a quote.",
+   "evidence": [
+    "price_per_night_usd: null",
+    "estimated_total_usd: null"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:47:45.075176+00:00"
+  },
+  {
+   "id": "2ba3cee4-ca0e-4eeb-9227-60051764fd28",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "b1ed1238-5106-4b2b-9a52-1dd0d93b27da",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "Longest door-to-door trip about 7 hours against a 9-hour limit.",
+   "evidence": [
+    "7 h",
+    "6 h",
+    "4 h",
+    "4 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:47:45.075176+00:00"
+  },
+  {
+   "id": "4110c07a-690b-4656-946f-12fbb989ca22",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "38c969b6-0fdf-427c-b68a-289a7c3d6234",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.9,
+   "why": "Seven king suites, each with its own bath, can cover every couple with rooms to spare, and the bunk room suits the 11- and 8-year-olds. The open questions are a crib or safe bed for the 2-year-old, and whether the bunks are queen or twin, since the listing says both.",
+   "evidence": [
+    "7 King Bedrooms with private bathrooms",
+    "1 Bunk Bedroom with 2 queen bunk beds",
+    "Bedroom 7- Two Twin Bunks"
+   ],
+   "confidence": "high",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:47:45.075176+00:00"
+  },
+  {
+   "id": "8dcd0e3f-13e3-4567-aa64-364b7566b8ff",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "11675978-3ab9-40bd-91a4-0d0a86952dc0",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.85,
+   "why": "Longest trip about 7 hours; others average 5 hours.",
+   "evidence": [
+    "7 h",
+    "6 h",
+    "4 h",
+    "4 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:47:45.075176+00:00"
+  },
+  {
+   "id": "0dd47900-c974-4c51-9979-689d2a59d78e",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d3cea83-0d6d-4022-b4a3-81bf5e9b6f09",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.9,
+   "why": "There are strong rainy-day options right in the house: a private heated indoor pool, game room, movie theater and game console. Dollywood and Gatlinburg are each about 15 minutes away, which works for all four kids' ages.",
+   "evidence": [
+    "12-foot X 24-foot private INDOOR HEATED pool",
+    "EPIC GAME ROOM with pool table, multicade, and air hockey",
+    "Movie theater",
+    "15 Min to Dollywood",
+    "15 Min Drive To Gatlinburg"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:47:45.075176+00:00"
+  },
+  {
+   "id": "2ae7f711-7bff-41fc-8bbe-c1cb38f99ccb",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5cd006db-0ac3-4931-9194-e8cc7e351026",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.85,
+   "why": "Gatlinburg sits at the doorstep of Great Smoky Mountains National Park, and this cabin is about 15 minutes from Gatlinburg. That puts the park within an easy drive, though the house is not right next to it.",
+   "evidence": [
+    "15 Min Drive To Gatlinburg",
+    "Gatlinburg is a mountain resort town at the doorstep of Great Smoky Mountains National Park",
+    "Mountain view"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:47:45.075176+00:00"
+  },
+  {
+   "id": "a6f4a6e7-2706-452f-a5f1-6397a1e94492",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d425c09-7188-4404-a09a-ac45d40e5097",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.5,
+   "why": "No price is listed, so we can't compare cost per bedroom-night to other big Smokies cabins. This is scored at market rate until we get a quote.",
+   "evidence": [
+    "price_per_night_usd: null"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:47:45.075176+00:00"
+  },
+  {
+   "id": "0fe989f7-7ce9-4b1f-8703-7a889a7bd4ed",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "46d1b876-1b42-47b1-bbb4-5866dab52bff",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.65,
+   "why": "The kitchen is fully stocked with a dishwasher and freezer, plus an outdoor kitchen and gas grill, which helps for big group dinners. However, the stove is electric, no second fridge is mentioned, and there is a dining table but nothing says it seats 14.",
+   "evidence": [
+    "Fully stocked kitchen, including a standard coffee maker and an electric stove",
+    "Dishwasher",
+    "Freezer",
+    "Private outdoor kitchen",
+    "BBQ grill: gas",
+    "Dining table"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:47:45.075176+00:00"
+  },
+  {
+   "id": "665bcf3a-2f2b-4598-8a15-b8c08d3b72f4",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5d44e1a7-9afe-4a6f-880f-9fb02167f5f7",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.7,
+   "why": "A solid 4.77 across 91 reviews: good and well-established, but short of the 4.9+ top tier.",
+   "evidence": [
+    "rating: 4.77",
+    "review_count: 91"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:47:45.075176+00:00"
+  },
+  {
+   "id": "1f819cc0-09f6-442c-be19-a790a10e4305",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "99ee91bb-d21f-4a65-9b41-b15fc3a83651",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "The listing says 'First Floor access' near parking, but it never says a king suite sits on the entry level or that the path from the cars has no steps. A 6,000 sq ft mountain cabin with four rear decks is very likely multi-level, so the host must confirm.",
+   "evidence": [
+    "First Floor access and enough parking for 8-10 vehicles!",
+    "4 Separate rear decks",
+    "6000 Square Foot"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:47:45.075176+00:00"
+  },
+  {
+   "id": "ad813157-bd9d-480d-9bbc-d9c7a80d4055",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "da49025c-f537-43ba-99d8-f6eb9f268cd0",
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.85,
+   "why": "The house has a 'giant outdoor covered pavilion' and a 'massive covered outdoor entertainment area' with an outdoor fireplace, plus four rear decks. That should easily hold 10 adults, though the exact seating and its distance from the bedrooms aren't stated.",
+   "evidence": [
+    "Giant outdoor covered pavilion",
+    "A massive covered outdoor entertainment area",
+    "Outdoor Fireplace",
+    "4 Separate rear decks with breathtaking views!",
+    "spacious outdoor gazebo"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:47:45.075176+00:00"
+  },
+  {
+   "id": "d3f8854f-294e-4f0f-8472-cfcbce6974ca",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "1356aab0-477d-4006-af84-fcb47c4d79e8",
+   "trip_listing_id": "707c8856-b970-4817-8b01-0ee15dc9730a",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "The site lists the beds room by room: six king bedrooms plus an enclosed bunkroom with six built-in queen beds. That makes exactly 7 real bedrooms, with no spare room beyond the requirement.",
+   "evidence": [
+    "7 Bedroom, 7 Full Bathrooms, and 2 Half Bathrooms",
+    "6 King bedrooms",
+    "Guest Bunkroom - 6 Queen Custom Built-In Beds"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:48:44.830882+00:00"
+  },
+  {
+   "id": "eb7962b3-d57d-4a26-838d-031052278749",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "3143987a-80ac-44f4-a156-05a29bd2d969",
+   "trip_listing_id": "707c8856-b970-4817-8b01-0ee15dc9730a",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "No nightly rate or total is shown, so we can't check it against the $14,000 ceiling. A 7-bedroom luxury home with an indoor pool in June or July could come close to that limit, so get a written quote.",
+   "evidence": [
+    "price_per_night_usd: null",
+    "estimated_total_usd: null"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:48:44.830882+00:00"
+  },
+  {
+   "id": "ab462512-4906-4e90-9775-904c29b831a5",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "b1ed1238-5106-4b2b-9a52-1dd0d93b27da",
+   "trip_listing_id": "707c8856-b970-4817-8b01-0ee15dc9730a",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "Longest door-to-door trip about 7 hours against a 9-hour limit.",
+   "evidence": [
+    "7 h",
+    "6 h",
+    "4 h",
+    "4 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:48:44.830882+00:00"
+  },
+  {
+   "id": "585399f0-b945-406a-9601-dcfd4a6b8cd1",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "38c969b6-0fdf-427c-b68a-289a7c3d6234",
+   "trip_listing_id": "707c8856-b970-4817-8b01-0ee15dc9730a",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.85,
+   "why": "Six king bedrooms cover every couple, with one king room to spare. A dedicated bunkroom with six built-in queens easily holds all four kids. The main doubt is whether the 2-year-old can safely sleep in a built-in bed or needs a crib in a parents' room.",
+   "evidence": [
+    "6 King bedrooms",
+    "6 Queen built in beds in kids room",
+    "Sleeps 24 comfortably"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:48:44.830882+00:00"
+  },
+  {
+   "id": "b8ba96a1-21b9-40b4-a644-03576c9c4788",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "11675978-3ab9-40bd-91a4-0d0a86952dc0",
+   "trip_listing_id": "707c8856-b970-4817-8b01-0ee15dc9730a",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.85,
+   "why": "Longest trip about 7 hours; others average 5 hours.",
+   "evidence": [
+    "7 h",
+    "6 h",
+    "4 h",
+    "4 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:48:44.830882+00:00"
+  },
+  {
+   "id": "5bdffdc1-4c42-45c7-b085-a2545750d817",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d3cea83-0d6d-4022-b4a3-81bf5e9b6f09",
+   "trip_listing_id": "707c8856-b970-4817-8b01-0ee15dc9730a",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.9,
+   "why": "The house itself covers rainy days for every age: indoor heated pool, theater, arcade, basketball, pool table and foosball. Pigeon Forge is close, with Dollywood 11 miles away, plus The Island, the alpine coaster, the Titanic Museum and dinner shows.",
+   "evidence": [
+    "Indoor Heated Pool(28'Lx10'W)",
+    "Home Theater on pool level",
+    "Game Area with Basketball Goal",
+    "Dollywood - 11 miles",
+    "Smoky Mountain Alpine Coaster - 5 miles",
+    "Titanic Museum - 8 miles"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:48:44.830882+00:00"
+  },
+  {
+   "id": "e64e0fa4-6b60-4d3f-ac94-21a307e7df06",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d425c09-7188-4404-a09a-ac45d40e5097",
+   "trip_listing_id": "1bd02471-8343-4e16-8bd6-9a26ca70b59f",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.5,
+   "why": "No price is listed, so we can't compare it with similar big homes in the area. The listing does say all fees are included, which helps once we get a quote.",
+   "evidence": [
+    "price_per_night_usd: null",
+    "Our prices include all fees."
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:54:19.024903+00:00"
+  },
+  {
+   "id": "43ad1937-d4e9-465c-84ec-9defe1058b11",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5cd006db-0ac3-4931-9194-e8cc7e351026",
+   "trip_listing_id": "707c8856-b970-4817-8b01-0ee15dc9730a",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.7,
+   "why": "Great Smoky Mountains National Park is within an easy drive, but the house is not right beside it. Gatlinburg is 16 miles away and Cades Cove 30 miles. No pre-computed value was given, so this is estimated from the listed distances.",
+   "evidence": [
+    "Gatlinburg - 16 miles",
+    "Cades Cove - 30 miles",
+    "Mountain View"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:48:44.830882+00:00"
+  },
+  {
+   "id": "82bfe9a1-e8e9-4aaa-99f4-174588ca69bd",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d425c09-7188-4404-a09a-ac45d40e5097",
+   "trip_listing_id": "707c8856-b970-4817-8b01-0ee15dc9730a",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.5,
+   "why": "Value can't be judged because no price is listed, so this gets a neutral score until we have a quote.",
+   "evidence": [
+    "price_per_night_usd: null"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:48:44.830882+00:00"
+  },
+  {
+   "id": "341efdf7-956d-4ac9-80bd-608997dd6656",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "46d1b876-1b42-47b1-bbb4-5866dab52bff",
+   "trip_listing_id": "707c8856-b970-4817-8b01-0ee15dc9730a",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.75,
+   "why": "The kitchen is fully stocked and the dining area seats 17, enough for all 14 of us at one table, with a big house and several lounges. A second fridge or a dishwasher is not mentioned, and it's unclear whether one living room holds everyone at once.",
+   "evidence": [
+    "Seating for 17 to dine in the Kitchen/Dining Area",
+    "Fully stocked kitchen",
+    "Grill for a cookout"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:48:44.830882+00:00"
+  },
+  {
+   "id": "3f095727-f203-4959-af5d-1184d314b972",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5d44e1a7-9afe-4a6f-880f-9fb02167f5f7",
+   "trip_listing_id": "707c8856-b970-4817-8b01-0ee15dc9730a",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.85,
+   "why": "The property page shows a 5-star rating from 85 reviews, which is excellent. We couldn't see how recent the reviews are.",
+   "evidence": [
+    "Rating 5 (85)"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:48:44.830882+00:00"
+  },
+  {
+   "id": "83f49f34-e732-4698-a0b6-0c0579d3b916",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "99ee91bb-d21f-4a65-9b41-b15fc3a83651",
+   "trip_listing_id": "707c8856-b970-4817-8b01-0ee15dc9730a",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "This is a 3-level mountain home. The 'main level' is the 2nd floor and has three king suites with en-suite baths, and the 1st floor also has a king suite with a full bath. Nothing says which level you enter on from the driveway or whether there are steps to the door, so Grandma Ruth's access is unconfirmed.",
+   "evidence": [
+    "Over 6,800 sq ft of interior space on 3 levels",
+    "MAIN LEVEL (2nd Floor): Guest Bedroom - King Bed, Private En-Suite Bathroom with Soaking Tub and Walk-In Shower",
+    "ENTERTAINMENT LEVEL (1st Floor): Guest Bedroom - King Bed, Private En-Suite",
+    "Ring floodlight camera on the front porch pointing toward the driveway"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:48:44.830882+00:00"
+  },
+  {
+   "id": "c0c50c92-4276-4a54-8025-9da6a3fd4b6c",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "da49025c-f537-43ba-99d8-f6eb9f268cd0",
+   "trip_listing_id": "707c8856-b970-4817-8b01-0ee15dc9730a",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.7,
+   "why": "The listing describes 'amazing' covered and uncovered outdoor entertainment space, plus a fire pit, hot tub and front porch. It doesn't say how much seating there is or whether 10 adults fit together.",
+   "evidence": [
+    "Amazing outdoor entertainment space (covered and uncovered)",
+    "Fire Pit",
+    "Hot Tub"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:48:44.830882+00:00"
+  },
+  {
+   "id": "7b720cf6-88ed-430e-8804-3b30fd2dbe9b",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "1356aab0-477d-4006-af84-fcb47c4d79e8",
+   "trip_listing_id": "61eaed6e-c8b4-4979-9e47-635f69148772",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "The site lists all seven bedrooms with their beds: four kings, one room with two queens, one queen, and a bunk room with two full-over-full bunks. That meets the 7-bedroom minimum with no lofts or sofa beds counted.",
+   "evidence": [
+    "Bedroom 1: First Floor, Primary, King Bed",
+    "Bedroom 2: First Floor, Two Queen Beds",
+    "Bedroom 4: Second Floor, 2 Full/Full Bunks",
+    "Bedroom 7: Third Floor, Primary, King Bed"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:49:43.409107+00:00"
+  },
+  {
+   "id": "3bc8b1c6-3876-4fdc-b0dc-e4f29bcc8814",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "3143987a-80ac-44f4-a156-05a29bd2d969",
+   "trip_listing_id": "61eaed6e-c8b4-4979-9e47-635f69148772",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "The listing gives no nightly rate or quote, so we can't check the $14,000 ceiling. This is a large oceanfront home in peak summer, so the price could be high. Get a written quote.",
+   "evidence": [
+    "price_per_night_usd: null",
+    "estimated_total_usd: null"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:49:43.409107+00:00"
+  },
+  {
+   "id": "f049563e-35d1-4551-af56-d5b3ad207be1",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "b1ed1238-5106-4b2b-9a52-1dd0d93b27da",
+   "trip_listing_id": "61eaed6e-c8b4-4979-9e47-635f69148772",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "Longest door-to-door trip about 8 hours against a 9-hour limit.",
+   "evidence": [
+    "6 h",
+    "6.5 h",
+    "5 h",
+    "8 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:49:43.409107+00:00"
+  },
+  {
+   "id": "f052844a-6bee-4b8a-94a2-70ae265826d1",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "38c969b6-0fdf-427c-b68a-289a7c3d6234",
+   "trip_listing_id": "61eaed6e-c8b4-4979-9e47-635f69148772",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.85,
+   "why": "Six rooms have a king, a queen or two queens, which covers every couple with room to spare. All four kids fit in the bunk room with four full beds. Grandma can take the first-floor king suite. One room uses a shared bath, and the 2-year-old may need a crib, which must be rented.",
+   "evidence": [
+    "4 king rooms, 1 queen room, 1 two-queen room",
+    "Bedroom 4: 2 Full/Full Bunks",
+    "Bedroom 6: Shared Bathroom",
+    "Children's Items (Cribs, Highchairs, etc.) not included"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:49:43.409107+00:00"
+  },
+  {
+   "id": "15781986-4511-463b-b911-144b97238056",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "11675978-3ab9-40bd-91a4-0d0a86952dc0",
+   "trip_listing_id": "61eaed6e-c8b4-4979-9e47-635f69148772",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.76,
+   "why": "Longest trip about 8 hours; others average 6 hours.",
+   "evidence": [
+    "6 h",
+    "6.5 h",
+    "5 h",
+    "8 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:49:43.409107+00:00"
+  },
+  {
+   "id": "e49c9239-9bd3-4ac6-bfea-515da6823f4b",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d3cea83-0d6d-4022-b4a3-81bf5e9b6f09",
+   "trip_listing_id": "61eaed6e-c8b4-4979-9e47-635f69148772",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.85,
+   "why": "There's a lot for the 8- and 11-year-olds: beach, pool, media room, arcade games, ping pong, air hockey, foosball, billiards, a putting green and daily free mini golf. The media room and arcade cover rainy days. For the 2- and 4-year-olds it's mostly beach and pool with close supervision, and no toddler gear is included.",
+   "evidence": [
+    "Media Room",
+    "Arcade Games: NBA Jams, Golden Tee, Simpsons",
+    "Ping Pong table, Air Hockey Table, Foosball Table and Putting Green",
+    "one free round of miniature golf each day at Adventure Cove",
+    "first row beach access"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:49:43.409107+00:00"
+  },
+  {
+   "id": "0b8b497f-be58-48da-8b72-367f1e6b9d78",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5cd006db-0ac3-4931-9194-e8cc7e351026",
+   "trip_listing_id": "61eaed6e-c8b4-4979-9e47-635f69148772",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.5,
+   "why": "We have no computed park data for this rule, and the listing doesn't name any state or national parks nearby. It only mentions beach, bike trails and marsh views, so this is a middling placeholder score.",
+   "evidence": [
+    "marsh and ocean views",
+    "scenic bike trails",
+    "No park data provided"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:49:43.409107+00:00"
+  },
+  {
+   "id": "f27de37e-bdc1-4490-90bb-86f74372db36",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d425c09-7188-4404-a09a-ac45d40e5097",
+   "trip_listing_id": "61eaed6e-c8b4-4979-9e47-635f69148772",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.5,
+   "why": "The price is unknown, so we can't compare value to other large Hilton Head homes in June or July. This is a default middle score.",
+   "evidence": [
+    "No nightly rate or total listed"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:49:43.409107+00:00"
+  },
+  {
+   "id": "70716ec7-ab34-486a-9434-0f8b2c333ba3",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "46d1b876-1b42-47b1-bbb4-5866dab52bff",
+   "trip_listing_id": "61eaed6e-c8b4-4979-9e47-635f69148772",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.65,
+   "why": "There is a gourmet kitchen, a separate dining room, a living room, an outdoor kitchen and an extra mini-fridge upstairs, which is a good setup for nightly group dinners. The listing doesn't say how many the dining table seats or whether there's a dishwasher or second full fridge.",
+   "evidence": [
+    "gourmet kitchen ... ample space for meal preparation",
+    "First Floor: Kitchen, Living Room, Dining Room",
+    "Outdoor Kitchen",
+    "Coffee Bar/ Mini-Fridge"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:49:43.409107+00:00"
+  },
+  {
+   "id": "ef790ad0-8a20-440a-b9e0-96e5bde32f26",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5d44e1a7-9afe-4a6f-880f-9fb02167f5f7",
+   "trip_listing_id": "61eaed6e-c8b4-4979-9e47-635f69148772",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.65,
+   "why": "The rating is excellent at 4.9, but it rests on only 11 reviews, and we don't know how recent they are.",
+   "evidence": [
+    "Rating 4.9 (11)"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:49:43.409107+00:00"
+  },
+  {
+   "id": "5a09f5d7-9b26-4e2d-b0d0-3617124ce30d",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "99ee91bb-d21f-4a65-9b41-b15fc3a83651",
+   "trip_listing_id": "61eaed6e-c8b4-4979-9e47-635f69148772",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "Bedroom 1 is a first-floor king suite with a walk-in shower, and there is an elevator. But the 'first floor' sits above a ground-level garage, and the listing doesn't say whether the elevator runs from the garage or whether Grandma can get from the car to the door without steps. The host needs to confirm the route.",
+   "evidence": [
+    "Bedroom 1: First Floor, Primary, King Bed, TV, Ensuite Bathroom (Walk-in Shower)",
+    "Ground Level/ Garage",
+    "Elevator: 42\" Deep 42\" Wide. Doorway into the elevator is 35\" wide. (not ADA compliant)"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:49:43.409107+00:00"
+  },
+  {
+   "id": "b29c454b-a193-4551-bb49-9b8f68f94f38",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5cd006db-0ac3-4931-9194-e8cc7e351026",
+   "trip_listing_id": "1bd02471-8343-4e16-8bd6-9a26ca70b59f",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.95,
+   "why": "Gatlinburg sits at the doorstep of Great Smoky Mountains National Park. The listing doesn't give the house's exact location, so the drive to the park entrance isn't confirmed.",
+   "evidence": [
+    "Gatlinburg is a mountain resort town at the doorstep of Great Smoky Mountains National Park"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:54:19.024903+00:00"
+  },
+  {
+   "id": "a8ff0fe7-dc09-42e7-bc70-9065e7e0086e",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "da49025c-f537-43ba-99d8-f6eb9f268cd0",
+   "trip_listing_id": "61eaed6e-c8b4-4979-9e47-635f69148772",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.6,
+   "why": "There is a pool deck with an outdoor kitchen, several balconies, and 'landscaped outdoor spaces, perfect for al fresco dining'. The listing doesn't say whether there's covered seating for 10 adults. The balconies are attached to bedrooms, so they're no good for evening talk while kids sleep.",
+   "evidence": [
+    "Outdoor Kitchen, Pool & Spa",
+    "Full bathroom with access to pool deck",
+    "Balcony (Shared)",
+    "perfect for al fresco dining"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:49:43.409107+00:00"
+  },
+  {
+   "id": "218fd3eb-63c4-494f-ad1c-fb0354e23caa",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "1356aab0-477d-4006-af84-fcb47c4d79e8",
+   "trip_listing_id": "4e21d8b0-f070-4502-9ef0-91da66e47449",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "The listing gives 8 bedrooms, and the title says 8 king beds. Four king suites are clearly on the main floor and more king suites are downstairs, but the page never names exactly how many are on the lower level, or whether the triple bunks have their own enclosed room.",
+   "evidence": [
+    "bedrooms_listed: 8",
+    "Title: 'LUX 8 King Mountain Retreat'",
+    "Main floor: king master suite plus three additional king suites",
+    "Lower level: additional king suites and three sets of triple bunk beds"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:50:56.152616+00:00"
+  },
+  {
+   "id": "719c1398-48d4-489b-8309-d4cea534e3f0",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "3143987a-80ac-44f4-a156-05a29bd2d969",
+   "trip_listing_id": "4e21d8b0-f070-4502-9ef0-91da66e47449",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "No nightly rate or total is shown, so we can't check it against the $14,000 limit. There is also a $20 per person per night fee for guests over 16, which is about $1,400 for our 10 adults over 7 nights, and the listing doesn't make clear whether that is part of the quoted price.",
+   "evidence": [
+    "price_per_night_usd: null",
+    "estimated_total_usd: null",
+    "Fee of $20/person/night for each guest over 16",
+    "Prices include all fees",
+    "Heated pool $100/night June-Sept, not included in pricing"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:50:56.152616+00:00"
+  },
+  {
+   "id": "3f19bda5-28d0-41b3-8654-afa2281791db",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "b1ed1238-5106-4b2b-9a52-1dd0d93b27da",
+   "trip_listing_id": "4e21d8b0-f070-4502-9ef0-91da66e47449",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "Longest door-to-door trip about 7.5 hours against a 9-hour limit.",
+   "evidence": [
+    "6.5 h",
+    "7.5 h",
+    "2 h",
+    "3.75 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:50:56.152616+00:00"
+  },
+  {
+   "id": "e8a2301f-76f4-4de5-b0d8-8ead80f05be4",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "38c969b6-0fdf-427c-b68a-289a7c3d6234",
+   "trip_listing_id": "4e21d8b0-f070-4502-9ef0-91da66e47449",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.8,
+   "why": "If all 8 rooms really have kings, every couple and Grandma gets a king room with space to spare. The older kids can use the triple bunks. The 2- and 4-year-olds would need a crib or a spot in a parents' room, and the lower-level room breakdown isn't spelled out.",
+   "evidence": [
+    "8 King",
+    "three sets of triple bunk beds",
+    "sleeps 25"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:50:56.152616+00:00"
+  },
+  {
+   "id": "c390a833-3ee6-47e3-b263-ef3e5f52dfbf",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "11675978-3ab9-40bd-91a4-0d0a86952dc0",
+   "trip_listing_id": "4e21d8b0-f070-4502-9ef0-91da66e47449",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.82,
+   "why": "Longest trip about 7.5 hours; others average 4 hours.",
+   "evidence": [
+    "6.5 h",
+    "7.5 h",
+    "2 h",
+    "3.75 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:50:56.152616+00:00"
+  },
+  {
+   "id": "163726d5-0b6a-4b3b-9255-97c872c2f192",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d3cea83-0d6d-4022-b4a3-81bf5e9b6f09",
+   "trip_listing_id": "4e21d8b0-f070-4502-9ef0-91da66e47449",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.8,
+   "why": "On-site there is a pool, a game room with pool table and arcade games, and board games, which covers rainy days for the 8- and 11-year-olds. Mini golf and the scenic railway are minutes away. Options built for the 2- and 4-year-olds are thinner, and the pool needs close supervision for them.",
+   "evidence": [
+    "Private pool ... with waterfall feature",
+    "Converted garage game room with pool table, arcade games",
+    "Cohutta Cove Mini Golf 4 min drive",
+    "Blue Ridge Scenic Railway 5 min drive",
+    "Board and card game cabinet"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:50:56.152616+00:00"
+  },
+  {
+   "id": "b6152572-0e62-4a32-b734-e087d072962e",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5cd006db-0ac3-4931-9194-e8cc7e351026",
+   "trip_listing_id": "4e21d8b0-f070-4502-9ef0-91da66e47449",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.75,
+   "why": "Chattahoochee National Forest is a 1-minute walk from the house, and Lake Blue Ridge and the Toccoa River are nearby. It's a national forest rather than a national park, so it scores a bit below the top.",
+   "evidence": [
+    "Chattahoochee National Forest 1 min walk",
+    "Destination: Lake Blue Ridge and the Toccoa River"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:50:56.152616+00:00"
+  },
+  {
+   "id": "ea144490-5f37-4a2c-9ce5-f384e6cc3ee4",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d425c09-7188-4404-a09a-ac45d40e5097",
+   "trip_listing_id": "4e21d8b0-f070-4502-9ef0-91da66e47449",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.5,
+   "why": "No price is listed, so we can't compare it to other big Blue Ridge cabins. This is scored at market rate until we get a quote.",
+   "evidence": [
+    "price_per_night_usd: null"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:50:56.152616+00:00"
+  },
+  {
+   "id": "8725847f-9527-4e2e-8bb8-0e900d81c487",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "46d1b876-1b42-47b1-bbb4-5866dab52bff",
+   "trip_listing_id": "4e21d8b0-f070-4502-9ef0-91da66e47449",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.7,
+   "why": "There is a gourmet kitchen with a gas range, plus a kitchenette, an outdoor kitchen and grill, and multiple living and dining areas, which is good for nightly big dinners. The listing doesn't mention a dishwasher or second fridge, or a single table that seats all 14.",
+   "evidence": [
+    "Gourmet kitchen with granite counters and high-end gas range",
+    "Kitchenette",
+    "Outdoor kitchen, grill",
+    "Multiple living and dining areas"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:50:56.152616+00:00"
+  },
+  {
+   "id": "d7eeff24-686b-4dbf-b301-f9c70a5429ce",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5d44e1a7-9afe-4a6f-880f-9fb02167f5f7",
+   "trip_listing_id": "4e21d8b0-f070-4502-9ef0-91da66e47449",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.4,
+   "why": "We have no rating or review count for this listing. The 'top-rated for families' note came from a web search and isn't verified on the page.",
+   "evidence": [
+    "rating: null",
+    "review_count: null",
+    "Note: 'top-rated for families' (web search, unverified)"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:50:56.152616+00:00"
+  },
+  {
+   "id": "543ab8ad-1f3f-4456-ba86-cf03bf261fe8",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "99ee91bb-d21f-4a65-9b41-b15fc3a83651",
+   "trip_listing_id": "4e21d8b0-f070-4502-9ef0-91da66e47449",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "There is a main-floor king master suite with a walk-in shower, which is promising for Grandma Ruth. But the listing doesn't say whether the main floor is the entry level, or whether there are steps between the driveways and the front door, and this is a mountain cabin.",
+   "evidence": [
+    "Main floor has a king master suite with fireplace, soaking tub and walk-in shower",
+    "Three driveways with ample parking",
+    "Rural mountain location"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:50:56.152616+00:00"
+  },
+  {
+   "id": "48039663-4a19-498a-b175-9a20f08c0b31",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "da49025c-f537-43ba-99d8-f6eb9f268cd0",
+   "trip_listing_id": "4e21d8b0-f070-4502-9ef0-91da66e47449",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.8,
+   "why": "The house has a wraparound deck, several more decks, a screened-in porch, and an open-air pool house with swinging chairs and bar seating, plus a fire pit, so there is plenty of evening space. Exactly how much seating there is and whether 10 adults fit in one spot isn't stated.",
+   "evidence": [
+    "multiple decks and wraparound deck with mountain views",
+    "screened-in porch",
+    "Open-air pool house with outdoor kitchen, grill, swinging chairs and bar seating",
+    "fire pit"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:50:56.152616+00:00"
+  },
+  {
+   "id": "0dfa9c91-c495-49a3-b222-bedbb5837fa3",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "1356aab0-477d-4006-af84-fcb47c4d79e8",
+   "trip_listing_id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "The listing breaks down 9 bedrooms: 5 kings, 2 queens and 2 bunk rooms. That is comfortably above the 7 we need, even before counting loft or sofa space.",
+   "evidence": [
+    "9 bedrooms (5K, 2Q, 2 bunk rooms)",
+    "Beds per room (from the page): 9 bedrooms: 5 king, 2 queen, 2 bunk rooms"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:52:06.747487+00:00"
+  },
+  {
+   "id": "c962ad48-2a71-41df-9611-f7aa37736f73",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "3143987a-80ac-44f4-a156-05a29bd2d969",
+   "trip_listing_id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "No nightly rate or total is shown, so we can't check it against the $14,000 cap. A 12,000 sq ft luxury lodge in summer could easily run close to or above $2,000 a night, so we need a real quote.",
+   "evidence": [
+    "price_per_night_usd: null",
+    "estimated_total_usd: null",
+    "the listing says prices include all fees",
+    "$45 administrative fee per booking"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:52:06.747487+00:00"
+  },
+  {
+   "id": "76ae842e-1ec8-4c7c-b311-5a70c3928dcb",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "b1ed1238-5106-4b2b-9a52-1dd0d93b27da",
+   "trip_listing_id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "Longest door-to-door trip about 7.5 hours against a 9-hour limit.",
+   "evidence": [
+    "6.5 h",
+    "7.5 h",
+    "2 h",
+    "3.75 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:52:06.747487+00:00"
+  },
+  {
+   "id": "3baef2c0-b68e-42dd-9c39-03332fac9395",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "38c969b6-0fdf-427c-b68a-289a7c3d6234",
+   "trip_listing_id": "a3bb6793-546b-46af-9e6a-938f60941422",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.9,
+   "why": "Seven king or queen rooms cover every couple and any single adults. Two bunk rooms can take the 11- and 8-year-old, and there are cribs and toddler beds for the little ones. The 4- and 2-year-old shouldn't be on top bunks, and we don't know which floors the rooms are on.",
+   "evidence": [
+    "5K, 2Q, 2 bunk rooms",
+    "4 pack-and-play cribs, 6 inflatable toddler beds",
+    "sleeps 20"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:52:06.747487+00:00"
+  },
+  {
+   "id": "9b2b7569-32bb-45af-878e-d4e64409365c",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "1356aab0-477d-4006-af84-fcb47c4d79e8",
+   "trip_listing_id": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "The listing names seven bedrooms with real beds: five king suites and two basement bunk rooms, each with a queen and a bunk bed. The pull-out sofa and bean-bag futon don't count, and the bed totals on the page conflict (13 vs 10), but seven real rooms still appear.",
+   "evidence": [
+    "Bedrooms 1-5: king suites with en-suite full baths",
+    "Bunk Room 1 and Bunk Room 2: each one queen bed and one bunk bed",
+    "Listing says 13 beds in one place and 10 beds in another"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:53:16.036769+00:00"
+  },
+  {
+   "id": "3b5bd5b9-f25f-4ee8-b67b-a2bfe0094545",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "3143987a-80ac-44f4-a156-05a29bd2d969",
+   "trip_listing_id": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "The listing gives no nightly rate or total, so we can't check the stay against the $14,000 limit. It does say prices include all fees.",
+   "evidence": [
+    "price_per_night_usd: null",
+    "estimated_total_usd: null",
+    "Listing says prices include all fees"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:53:16.036769+00:00"
+  },
+  {
+   "id": "37d56c0e-0129-4695-b50f-24b659c5aa45",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "b1ed1238-5106-4b2b-9a52-1dd0d93b27da",
+   "trip_listing_id": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "Longest door-to-door trip about 7 hours against a 9-hour limit.",
+   "evidence": [
+    "7 h",
+    "6 h",
+    "4 h",
+    "4 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:53:16.036769+00:00"
+  },
+  {
+   "id": "085e6dfa-8709-4b97-a7c6-33306b9fdca1",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "38c969b6-0fdf-427c-b68a-289a7c3d6234",
+   "trip_listing_id": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.75,
+   "why": "Five king suites with private baths cover most couples and Grandma, and the two bunk rooms each have a queen plus a bunk, which fits the four kids and any remaining adults. A Pack 'n Play is provided for the 2-year-old. Adults on the basement queens would share rooms with kids, so someone is a little squeezed and there is no spare room.",
+   "evidence": [
+    "Five king suites have en-suite full baths",
+    "2 bunk rooms in the basement",
+    "each one queen bed and one bunk bed",
+    "Pack 'n Play and high chair provided"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:53:16.036769+00:00"
+  },
+  {
+   "id": "57588f7c-4701-4bde-bbe9-5d3915e0f90d",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "11675978-3ab9-40bd-91a4-0d0a86952dc0",
+   "trip_listing_id": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.85,
+   "why": "Longest trip about 7 hours; others average 5 hours.",
+   "evidence": [
+    "7 h",
+    "6 h",
+    "4 h",
+    "4 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:53:16.036769+00:00"
+  },
+  {
+   "id": "30cac83a-2d15-42ea-b70e-09c04e6b3f8c",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d3cea83-0d6d-4022-b4a3-81bf5e9b6f09",
+   "trip_listing_id": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.9,
+   "why": "The house has a game room with pool table, arcade and console, a swim spa, and board games for rainy days. Gatlinburg and Pigeon Forge (Dollywood, 15-30 minutes away) offer plenty for every age from 2 to 11. The swim spa needs close supervision with the toddler and preschooler.",
+   "evidence": [
+    "Lower-level game room with pool table, arcade games, game console",
+    "private 14-ft swim spa",
+    "Board games",
+    "0.4 miles from downtown Gatlinburg",
+    "Pigeon Forge's Dollywood and attractions 15-30 minutes away"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:53:16.036769+00:00"
+  },
+  {
+   "id": "11bfbad6-f0cb-4709-9ad7-95d634e04fe1",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5cd006db-0ac3-4931-9194-e8cc7e351026",
+   "trip_listing_id": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 1,
+   "why": "The cabin borders Great Smoky Mountains National Park on three sides, which is as good as it gets.",
+   "evidence": [
+    "bordering Great Smoky Mountains National Park on three sides"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:53:16.036769+00:00"
+  },
+  {
+   "id": "266c6461-cf4c-456a-9620-c6088ed4444b",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d425c09-7188-4404-a09a-ac45d40e5097",
+   "trip_listing_id": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.5,
+   "why": "No price is listed, so value can't be compared to other large Gatlinburg cabins in summer. Scored at the middle until we get a quote.",
+   "evidence": [
+    "price_per_night_usd: null",
+    "estimated_total_usd: null"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:53:16.036769+00:00"
+  },
+  {
+   "id": "17e4d0ed-b0cf-444d-89db-e0eac5bd3021",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "46d1b876-1b42-47b1-bbb4-5866dab52bff",
+   "trip_listing_id": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.7,
+   "why": "There's a fully equipped kitchen, a 'large dining area', a living room with a gas fireplace, and a second fridge in the basement kitchenette. The listing doesn't say how many the table seats or whether there's a dishwasher, and the extra fridge is two floors from the main kitchen.",
+   "evidence": [
+    "Fully equipped kitchen and large dining area",
+    "kitchenette with microwave and fridge",
+    "Main living area has a gas fireplace and 70\" HDTV"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:53:16.036769+00:00"
+  },
+  {
+   "id": "a0abdc6e-91cc-4c2b-a0f5-26539372fec8",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5d44e1a7-9afe-4a6f-880f-9fb02167f5f7",
+   "trip_listing_id": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.4,
+   "why": "Only 6 reviews, with a rating of 8 (likely out of 10, about 4 stars). That's a thin and middling track record.",
+   "evidence": [
+    "rating: 8",
+    "review_count: 6"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:53:16.036769+00:00"
+  },
+  {
+   "id": "50b75940-4ec7-4630-b38d-5bc5637c5b38",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "99ee91bb-d21f-4a65-9b41-b15fc3a83651",
+   "trip_listing_id": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "King suites 1-3 with en-suite full baths are on the 'main level', but the listing doesn't say whether that's the entry level or whether the walk from the driveway has steps. The kitchen and living room are on the upper level, so Grandma would likely face stairs for every family dinner.",
+   "evidence": [
+    "main level has king suites 1-3",
+    "upper level has the kitchen, living room, and king suites 4-5",
+    "Free driveway parking",
+    "Notes: it has multiple levels, which may be hard on Grandma's knee"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:53:16.036769+00:00"
+  },
+  {
+   "id": "e75fab04-cb6a-4412-9051-0ee91f5e6e90",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "da49025c-f537-43ba-99d8-f6eb9f268cd0",
+   "trip_listing_id": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.7,
+   "why": "The listing describes an 'expansive deck' with views, plus a balcony and a fire pit. It doesn't say how much seating there is, whether any of it is covered, or how close the deck sits to the bedrooms.",
+   "evidence": [
+    "an expansive deck with mountain, valley, park and city skyline views",
+    "Balcony",
+    "Fire pit"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:53:16.036769+00:00"
+  },
+  {
+   "id": "b3196cb2-dcb1-413f-ba9a-661ae35e26d8",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "1356aab0-477d-4006-af84-fcb47c4d79e8",
+   "trip_listing_id": "1bd02471-8343-4e16-8bd6-9a26ca70b59f",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "The listing names seven bedrooms and the bed in each one: six rooms with a king bed and one bunk room with queen and twin bunks. The den sleeper sofa is not counted, and that still leaves exactly 7.",
+   "evidence": [
+    "Bedroom 1: King Bed – Private Bathroom with walk-in shower",
+    "Bedroom 2: Bunk Room with 2 sets of queen bunks – 2 sets of twin bunks",
+    "Bedrooms 3, 4, 5, 6 and 7: King Bed",
+    "Den: Sleeper sofa (not counted)"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:54:19.024903+00:00"
+  },
+  {
+   "id": "90c674ce-820b-4ba4-990e-d8fd79e41ebb",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "3143987a-80ac-44f4-a156-05a29bd2d969",
+   "trip_listing_id": "1bd02471-8343-4e16-8bd6-9a26ca70b59f",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "The listing gives no nightly rate and no total, so we can't check it against the $14,000 limit. It does say prices include all fees.",
+   "evidence": [
+    "price_per_night_usd: null",
+    "estimated_total_usd: null",
+    "Our prices include all fees. No hidden fees."
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:54:19.024903+00:00"
+  },
+  {
+   "id": "a53faaf2-a5a3-4c80-8a61-e9248e1f8299",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "b1ed1238-5106-4b2b-9a52-1dd0d93b27da",
+   "trip_listing_id": "1bd02471-8343-4e16-8bd6-9a26ca70b59f",
+   "trip_destination_id": null,
+   "passed": true,
+   "raw": null,
+   "why": "Longest door-to-door trip about 7 hours against a 9-hour limit.",
+   "evidence": [
+    "7 h",
+    "6 h",
+    "4 h",
+    "4 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:54:19.024903+00:00"
+  },
+  {
+   "id": "167b0507-c94d-44bd-8ea2-c4001ef2bf40",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "38c969b6-0fdf-427c-b68a-289a7c3d6234",
+   "trip_listing_id": "1bd02471-8343-4e16-8bd6-9a26ca70b59f",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.8,
+   "why": "There are six king rooms for the adults and a large bunk room for the four kids, so every couple gets a proper bed. Margin is thin if the adults need more than six rooms, and the listing doesn't mention a crib for the 2-year-old.",
+   "evidence": [
+    "Six bedrooms with king beds",
+    "Bunk room sleeps 12 (queen and twin bunks)",
+    "Den sleeper sofa and Bedroom 6 sleeper sofa as overflow",
+    "No crib or pack-and-play mentioned"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:54:19.024903+00:00"
+  },
+  {
+   "id": "25f49a7f-49a0-4910-9524-32d64d4cf413",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "11675978-3ab9-40bd-91a4-0d0a86952dc0",
+   "trip_listing_id": "1bd02471-8343-4e16-8bd6-9a26ca70b59f",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.85,
+   "why": "Longest trip about 7 hours; others average 5 hours.",
+   "evidence": [
+    "7 h",
+    "6 h",
+    "4 h",
+    "4 h"
+   ],
+   "confidence": "medium",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:54:19.024903+00:00"
+  },
+  {
+   "id": "f1549334-7aab-401d-9a7d-d3bdc0fe62a0",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "2d3cea83-0d6d-4022-b4a3-81bf5e9b6f09",
+   "trip_listing_id": "1bd02471-8343-4e16-8bd6-9a26ca70b59f",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.9,
+   "why": "The house has a pool (open in June and July), game room, arcade, movie theater, ping pong and a basketball court, which covers rainy days and older kids. Gatlinburg and nearby Pigeon Forge/Dollywood offer plenty for every age, from the 2-year-old to the 11-year-old.",
+   "evidence": [
+    "massive pool... Open from April through September",
+    "game room filled with Arcade games, Pool table, foosball",
+    "private movie theater",
+    "private half-court basketball court",
+    "Pigeon Forge's Dollywood and attractions 15-30 minutes away"
+   ],
+   "confidence": "high",
+   "needs_host": false,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:54:19.024903+00:00"
+  },
+  {
+   "id": "13e5c362-b85f-4c82-a9d4-ae5819818e7c",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "46d1b876-1b42-47b1-bbb4-5866dab52bff",
+   "trip_listing_id": "1bd02471-8343-4e16-8bd6-9a26ca70b59f",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.5,
+   "why": "The listing mentions an outdoor kitchen (April–September) and a bar area. It says nothing about the indoor kitchen, a second fridge, a dishwasher, or a dining table that seats 14 for nightly family dinners.",
+   "evidence": [
+    "fully equipped outdoor kitchen (April through September)",
+    "bar area in game room",
+    "Indoor kitchen and dining table not described"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:54:19.024903+00:00"
+  },
+  {
+   "id": "d57015b2-eba1-4f42-a1ff-00f5a3daf81a",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "5d44e1a7-9afe-4a6f-880f-9fb02167f5f7",
+   "trip_listing_id": "1bd02471-8343-4e16-8bd6-9a26ca70b59f",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.4,
+   "why": "No rating or review count came through for this listing, so we can't tell whether it is new or well reviewed.",
+   "evidence": [
+    "rating: null",
+    "review_count: null"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:54:19.024903+00:00"
+  },
+  {
+   "id": "0182b228-5720-47b9-820d-db67419bd131",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "99ee91bb-d21f-4a65-9b41-b15fc3a83651",
+   "trip_listing_id": "1bd02471-8343-4e16-8bd6-9a26ca70b59f",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": null,
+   "why": "Bedroom 1 is on the main level with a king bed and a private bath with a walk-in shower, which is a good start. The listing says nothing about steps between the parking area and the 'grand entrance', or whether that entrance is on the same level as Bedroom 1.",
+   "evidence": [
+    "Main Level: Bedroom 1: King Bed – Private Bathroom with walk-in shower",
+    "The grand entrance immediately sets the stage",
+    "House has a main level and an upper level"
+   ],
+   "confidence": "medium",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:54:19.024903+00:00"
+  },
+  {
+   "id": "3041822b-df33-4f34-8e46-c1594d4e1b0f",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "constraint_id": "da49025c-f537-43ba-99d8-f6eb9f268cd0",
+   "trip_listing_id": "1bd02471-8343-4e16-8bd6-9a26ca70b59f",
+   "trip_destination_id": null,
+   "passed": null,
+   "raw": 0.5,
+   "why": "There is a backyard pool area with an outdoor kitchen and hot tubs, plus a private balcony off the master suite. The listing never describes a deck or porch with seating for 10 adults, or whether it is covered.",
+   "evidence": [
+    "outdoor kitchen... with poolside bathrooms",
+    "luxurious hot tubs",
+    "private access to your own private balcony (master suite)"
+   ],
+   "confidence": "low",
+   "needs_host": true,
+   "model": "claude-opus-5-5",
+   "scored_at": "2026-11-28T16:54:19.024903+00:00"
+  }
+ ],
+ "ballot": {
+  "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+  "user_id": "9d0f04c5-3700-4fde-996b-843c27e3d433",
+  "ranking": [
+   "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "a3bb6793-546b-46af-9e6a-938f60941422"
+  ],
+  "approvals": [],
+  "scores": {},
+  "updated_at": "2026-11-28T16:54:22.103548+00:00"
+ },
+ "result": {
+  "id": "c11056d2-39fd-4212-9a07-07d74214da33",
+  "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+  "method": "irv",
+  "computed_at": "2026-11-28T16:54:30.219961+00:00",
+  "rounds": [
+   {
+    "counts": {
+     "4b2a3130-f966-4511-bdd1-28bc68c8f03d": 0.5,
+     "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc": 0,
+     "a3bb6793-546b-46af-9e6a-938f60941422": 1.5,
+     "c7afcc8d-08b9-46d8-9eed-f4babdc189ab": 2
+    },
+    "winner": null,
+    "eliminated": "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc"
+   },
+   {
+    "counts": {
+     "4b2a3130-f966-4511-bdd1-28bc68c8f03d": 0.5,
+     "a3bb6793-546b-46af-9e6a-938f60941422": 1.5,
+     "c7afcc8d-08b9-46d8-9eed-f4babdc189ab": 2
+    },
+    "winner": null,
+    "eliminated": "4b2a3130-f966-4511-bdd1-28bc68c8f03d"
+   },
+   {
+    "counts": {
+     "a3bb6793-546b-46af-9e6a-938f60941422": 1.5,
+     "c7afcc8d-08b9-46d8-9eed-f4babdc189ab": 2.5
+    },
+    "winner": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+    "eliminated": null
+   }
+  ],
+  "tally": {
+   "4b2a3130-f966-4511-bdd1-28bc68c8f03d": 5,
+   "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc": 0,
+   "a3bb6793-546b-46af-9e6a-938f60941422": 7,
+   "c7afcc8d-08b9-46d8-9eed-f4babdc189ab": 7.5
+  },
+  "final_ranking": [
+   "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "a3bb6793-546b-46af-9e6a-938f60941422",
+   "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "62b0b150-5258-4d1a-8ac4-bdd3cc85f9dc"
+  ],
+  "winner_trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+  "published": true
+ },
+ "vetoes": [],
+ "weekVotes": [
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "week_start": "2027-06-05",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.594552+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "week_start": "2027-06-12",
+   "choice": "prefer",
+   "updated_at": "2026-11-28T16:54:19.594552+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "week_start": "2027-06-19",
+   "choice": "prefer",
+   "updated_at": "2026-11-28T16:54:19.594552+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "week_start": "2027-06-26",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.594552+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "week_start": "2027-07-03",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.594552+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "week_start": "2027-07-10",
+   "choice": "no",
+   "updated_at": "2026-11-28T16:54:19.594552+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "week_start": "2027-07-17",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.594552+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "week_start": "2027-07-24",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.594552+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "befd31fa-4bf2-48e1-9421-427b233d43e2",
+   "week_start": "2027-06-05",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.756956+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "befd31fa-4bf2-48e1-9421-427b233d43e2",
+   "week_start": "2027-06-12",
+   "choice": "prefer",
+   "updated_at": "2026-11-28T16:54:19.756956+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "befd31fa-4bf2-48e1-9421-427b233d43e2",
+   "week_start": "2027-06-19",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.756956+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "befd31fa-4bf2-48e1-9421-427b233d43e2",
+   "week_start": "2027-06-26",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.756956+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "befd31fa-4bf2-48e1-9421-427b233d43e2",
+   "week_start": "2027-07-03",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.756956+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "befd31fa-4bf2-48e1-9421-427b233d43e2",
+   "week_start": "2027-07-10",
+   "choice": "no",
+   "updated_at": "2026-11-28T16:54:19.756956+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "befd31fa-4bf2-48e1-9421-427b233d43e2",
+   "week_start": "2027-07-17",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.756956+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "befd31fa-4bf2-48e1-9421-427b233d43e2",
+   "week_start": "2027-07-24",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.756956+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "93838d5a-b29e-4975-9d54-1e5a74c30a1e",
+   "week_start": "2027-06-05",
+   "choice": "no",
+   "updated_at": "2026-11-28T16:54:19.930197+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "93838d5a-b29e-4975-9d54-1e5a74c30a1e",
+   "week_start": "2027-06-12",
+   "choice": "prefer",
+   "updated_at": "2026-11-28T16:54:19.930197+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "93838d5a-b29e-4975-9d54-1e5a74c30a1e",
+   "week_start": "2027-06-19",
+   "choice": "prefer",
+   "updated_at": "2026-11-28T16:54:19.930197+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "93838d5a-b29e-4975-9d54-1e5a74c30a1e",
+   "week_start": "2027-06-26",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.930197+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "93838d5a-b29e-4975-9d54-1e5a74c30a1e",
+   "week_start": "2027-07-03",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.930197+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "93838d5a-b29e-4975-9d54-1e5a74c30a1e",
+   "week_start": "2027-07-10",
+   "choice": "no",
+   "updated_at": "2026-11-28T16:54:19.930197+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "93838d5a-b29e-4975-9d54-1e5a74c30a1e",
+   "week_start": "2027-07-17",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.930197+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "93838d5a-b29e-4975-9d54-1e5a74c30a1e",
+   "week_start": "2027-07-24",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:19.930197+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "9d0f04c5-3700-4fde-996b-843c27e3d433",
+   "week_start": "2027-06-05",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.087694+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "9d0f04c5-3700-4fde-996b-843c27e3d433",
+   "week_start": "2027-06-12",
+   "choice": "prefer",
+   "updated_at": "2026-11-28T16:54:20.087694+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "9d0f04c5-3700-4fde-996b-843c27e3d433",
+   "week_start": "2027-06-19",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.087694+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "9d0f04c5-3700-4fde-996b-843c27e3d433",
+   "week_start": "2027-06-26",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.087694+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "9d0f04c5-3700-4fde-996b-843c27e3d433",
+   "week_start": "2027-07-03",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.087694+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "9d0f04c5-3700-4fde-996b-843c27e3d433",
+   "week_start": "2027-07-10",
+   "choice": "no",
+   "updated_at": "2026-11-28T16:54:20.087694+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "9d0f04c5-3700-4fde-996b-843c27e3d433",
+   "week_start": "2027-07-24",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.087694+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "d1b5b506-d1ca-41e0-a700-12ca72f553ed",
+   "week_start": "2027-06-05",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.264787+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "d1b5b506-d1ca-41e0-a700-12ca72f553ed",
+   "week_start": "2027-06-12",
+   "choice": "prefer",
+   "updated_at": "2026-11-28T16:54:20.264787+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "d1b5b506-d1ca-41e0-a700-12ca72f553ed",
+   "week_start": "2027-06-19",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.264787+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "d1b5b506-d1ca-41e0-a700-12ca72f553ed",
+   "week_start": "2027-06-26",
+   "choice": "no",
+   "updated_at": "2026-11-28T16:54:20.264787+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "d1b5b506-d1ca-41e0-a700-12ca72f553ed",
+   "week_start": "2027-07-03",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.264787+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "d1b5b506-d1ca-41e0-a700-12ca72f553ed",
+   "week_start": "2027-07-10",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.264787+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "d1b5b506-d1ca-41e0-a700-12ca72f553ed",
+   "week_start": "2027-07-17",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.264787+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "d1b5b506-d1ca-41e0-a700-12ca72f553ed",
+   "week_start": "2027-07-24",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.264787+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "5c204039-16a2-4a8a-9679-c9ddecb8d002",
+   "week_start": "2027-06-05",
+   "choice": "no",
+   "updated_at": "2026-11-28T16:54:20.44344+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "5c204039-16a2-4a8a-9679-c9ddecb8d002",
+   "week_start": "2027-06-12",
+   "choice": "prefer",
+   "updated_at": "2026-11-28T16:54:20.44344+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "5c204039-16a2-4a8a-9679-c9ddecb8d002",
+   "week_start": "2027-06-19",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.44344+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "5c204039-16a2-4a8a-9679-c9ddecb8d002",
+   "week_start": "2027-06-26",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.44344+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "5c204039-16a2-4a8a-9679-c9ddecb8d002",
+   "week_start": "2027-07-03",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.44344+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "5c204039-16a2-4a8a-9679-c9ddecb8d002",
+   "week_start": "2027-07-10",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.44344+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "5c204039-16a2-4a8a-9679-c9ddecb8d002",
+   "week_start": "2027-07-17",
+   "choice": "ok",
+   "updated_at": "2026-11-28T16:54:20.44344+00:00"
+  },
+  {
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "5c204039-16a2-4a8a-9679-c9ddecb8d002",
+   "week_start": "2027-07-24",
+   "choice": "no",
+   "updated_at": "2026-11-28T16:54:20.44344+00:00"
+  }
+ ],
+ "messages": [
+  {
+   "id": "d7ab6cb2-3ce1-4c0c-bd3f-99e0e9ef6241",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "body": "Rules are set and everyone's in. Add any house you find; the site scores them all the same way.",
+   "mentions": [],
+   "trip_listing_id": null,
+   "trip_destination_id": null,
+   "reply_to": null,
+   "created_at": "2026-11-28T16:54:22.522842+00:00"
+  },
+  {
+   "id": "8c4429f5-a1f6-4192-9e68-4253432b0ad4",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "93838d5a-b29e-4975-9d54-1e5a74c30a1e",
+   "body": "This one has the main-floor king for Mom. I asked the host to confirm the steps from the driveway.",
+   "mentions": [],
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_destination_id": null,
+   "reply_to": null,
+   "created_at": "2026-11-28T16:54:23.645476+00:00"
+  },
+  {
+   "id": "80dd8312-ec6d-4734-8f85-8b3e2f3df54a",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "befd31fa-4bf2-48e1-9421-427b233d43e2",
+   "body": "If I don't have to climb stairs I will cook for all of you.",
+   "mentions": [],
+   "trip_listing_id": "c7afcc8d-08b9-46d8-9eed-f4babdc189ab",
+   "trip_destination_id": null,
+   "reply_to": null,
+   "created_at": "2026-11-28T16:54:24.770864+00:00"
+  },
+  {
+   "id": "9cf27f8f-0fe7-4d72-b70f-5ba121dbfd55",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "9d0f04c5-3700-4fde-996b-843c27e3d433",
+   "body": "The pool on this one would keep the little ones busy all week.",
+   "mentions": [],
+   "trip_listing_id": "4b2a3130-f966-4511-bdd1-28bc68c8f03d",
+   "trip_destination_id": null,
+   "reply_to": null,
+   "created_at": "2026-11-28T16:54:25.947036+00:00"
+  },
+  {
+   "id": "72da853f-7fcf-4fd0-8dd5-6842b2705b8a",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "d1b5b506-d1ca-41e0-a700-12ca72f553ed",
+   "body": "The week of June 12 works for all of us. Can we lock it?",
+   "mentions": [],
+   "trip_listing_id": null,
+   "trip_destination_id": null,
+   "reply_to": null,
+   "created_at": "2026-11-28T16:54:27.145046+00:00"
+  },
+  {
+   "id": "c0d23b43-ffc2-4ac6-91f9-1c29aee547b5",
+   "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+   "user_id": "72fa9fa5-6dcf-4de6-bcb0-a2c23471ac7a",
+   "body": "Locked. Voting closes Sunday night.",
+   "mentions": [],
+   "trip_listing_id": null,
+   "trip_destination_id": null,
+   "reply_to": null,
+   "created_at": "2026-11-28T16:54:28.282222+00:00"
+  }
+ ],
+ "windows": [],
+ "me": {
+  "trip_id": "eaeeb66e-da62-4eb2-88d0-623af9b26640",
+  "user_id": "9d0f04c5-3700-4fde-996b-843c27e3d433",
+  "household_id": "d88555eb-03ea-417d-ab1e-0c6671253082",
+  "role": "member",
+  "chat_read_at": null,
+  "joined_at": "2026-11-28T16:43:12.96781+00:00",
+  "profiles": {
+   "display_name": "Megan"
+  }
+ },
+ "built_at": "2026-11-28"
+}
