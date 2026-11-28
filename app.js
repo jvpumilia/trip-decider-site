@@ -42,10 +42,17 @@
   window.TD.callFn = callFn;
 
   // ---------------------------------------------------------------- auth
+  // where a signed-out visitor was trying to go (an email link to a trip, the partner page); used once after sign-in
+  function takeNext() { try { const n = JSON.parse(localStorage.getItem("td_next") || "null"); localStorage.removeItem("td_next"); if (n && Date.now() - n.at < 3600e3) return n.to; } catch { /* fine */ } return null; }
+  function keepNext(to) { try { localStorage.setItem("td_next", JSON.stringify({ to, at: Date.now() })); } catch { /* fine */ } }
   async function boot() {
     const { data: { session } } = await sb.auth.getSession();
     S.session = session;
-    sb.auth.onAuthStateChange((_e, s) => { const was = !!S.session; S.session = s; if (s && !was) { let next = null; try { const n = JSON.parse(localStorage.getItem("td_next") || "null"); localStorage.removeItem("td_next"); if (n && Date.now() - n.at < 3600e3) next = n.to; } catch { /* fine */ } if (next) { go(next); return; } if (location.hash.startsWith("#/signin")) { go("#/"); return; } } route(); });
+    sb.auth.onAuthStateChange((_e, s) => { const was = !!S.session, before = S.session?.user?.id; S.session = s;
+      // a different person (or nobody) is at the keyboard now: forget everything the last one had loaded
+      if ((s?.user?.id || null) !== (before || null)) { S.trip = null; S.profile = null; ranking = null; unwatch(); }
+      if (!s && was) { try { localStorage.removeItem("td_next"); } catch { /* fine */ } $("#userchip").hidden = true; if (location.hash && location.hash !== "#/") { go("#/"); return; } route(); return; }
+      if (s && !was) { const next = takeNext(); if (next && next !== location.hash) { go(next); return; } if (location.hash.startsWith("#/signin")) { go("#/"); return; } } route(); });
     await route();
   }
   async function loadProfile() {
@@ -55,12 +62,13 @@
     if (!data) { const { data: created } = await sb.from("profiles").insert({ id: uid(), display_name: S.session.user.user_metadata?.name || (S.session.user.email || "Member").split("@")[0], email: S.session.user.email }).select("*").single(); S.profile = created; }
     $("#userchip").hidden = false; $("#user-name").textContent = S.profile?.display_name || S.session.user.email;
   }
-  $("#signout").onclick = async () => { await sb.auth.signOut(); $("#userchip").hidden = true; go("#/"); };
+  $("#signout").onclick = async () => { await sb.auth.signOut(); };
 
-  function renderAuth(joinCode) {
+  function renderAuth(joinCode, deep) {
     $("#app").innerHTML = `<div class="card pad auth stack">
       <h1>Where are we going?</h1>
       <p class="muted">Your group writes its own rules. Every option is scored the same way. Then you decide by a method you agreed on first.</p>
+      ${deep && !joinCode ? `<p class="notice">Sign in and we'll take you straight to your trip.</p>` : ""}
       ${joinCode ? `<p class="notice">You've been invited to a trip (code <b>${esc(joinCode)}</b>). Sign in and you'll join it automatically.</p>` : ""}
       <div class="tabs small"><button class="tab active" data-t="link">Email me a link</button><button class="tab" data-t="in">Password</button><button class="tab" data-t="up">Create account</button></div>
       <form id="f-link" class="stack"><label class="f">Email <input type="email" name="email" required autocomplete="email"></label><button class="btn primary">Send me a sign-in link</button><p class="muted tiny">No password to remember. We email you a link that signs you in; it works once and expires in an hour. First time here? The same link creates your account.</p></form>
@@ -192,6 +200,7 @@
     return { trip: trip.data, rules: rules.data, members: members.data || [], households: households.data || [], constraints: constraints.data || [], dests: dests.data || [], listings: listings.data || [], noms: noms.data || [], evals: evals.data || [], ballot: ballot.data, result: (results.data || [])[0] || null, vetoes: vetoes.data || [], weekVotes: weekVotes.data || [], messages: messages.data || [], windows: windows || [], favs: new Set((favs.data || []).map((f) => f.trip_listing_id)), seen: new Set((seen.data || []).map((f) => f.trip_listing_id)), me };
   }
   let realtime = null;
+  function unwatch() { if (realtime) { sb.removeChannel(realtime); realtime = null; } }
   function watch(id) {
     if (realtime) { sb.removeChannel(realtime); realtime = null; }
     let t;
@@ -280,9 +289,9 @@
     const T = S.trip;
     const dests = [...T.dests].sort((a, b) => b.total - a.total);
     el.innerHTML = `
-      <div class="card stack"><h3>Suggest a place</h3><p class="muted small">A town, a park, a resort, a region: the site works out where a group like yours would actually stay, scores it against your rules, estimates travel from every household, and pulls in any partner houses there.</p>
+      <div class="card stack"${S.demo ? " hidden" : ""}><h3>Suggest a place</h3><p class="muted small">A town, a park, a resort, a region: the site works out where a group like yours would actually stay, scores it against your rules, estimates travel from every household, and pulls in any partner houses there.</p>
         <form id="f-place" class="row"><label class="f" style="flex:1">Where? <input name="text" required placeholder="e.g. Gatlinburg, Outer Banks, Yellowstone, Disney World"></label><button class="btn primary">Score this place</button></form><div id="place-progress" class="progress" hidden></div></div>
-      <div class="cards">${dests.map((d) => `<div class="card house" data-open-dest="${d.id}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div class="t">${esc(d.places?.facts?.display_name || d.places?.name)}<div class="muted tiny">${esc(d.places?.region)}, ${esc(d.places?.country)}${d.places?.elevation_ft != null ? " · " + d.places.elevation_ft.toLocaleString() + " ft" : ""}</div></div><span class="score">${d.total}<small>/100</small></span></div>${d.status !== "scored" ? `<span class="tag sun"><span class="spinner"></span>scoring…</span>` : d.gate_pass ? `<span class="tag ok">passes your deal-breakers</span>` : `<span class="tag warn">fails a deal-breaker</span>`}<p class="small">${esc((d.summary || "").slice(0, 180))}${(d.summary || "").length > 180 ? "…" : ""}</p><div class="muted tiny">${T.listings.filter((l) => l.trip_destination_id === d.id).length} houses here</div></div>`).join("") || `<p class="empty">No places yet.</p>`}</div>`;
+      <div class="cards">${dests.map((d) => `<div class="card house" data-open-dest="${d.id}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div class="t">${esc(d.places?.facts?.display_name || d.places?.name)}<div class="muted tiny">${esc(d.places?.region)}, ${esc(d.places?.country)}${d.places?.elevation_ft != null ? " · " + d.places.elevation_ft.toLocaleString() + " ft" : ""}</div></div><span class="score">${d.total}<small>/100</small></span></div>${d.status !== "scored" ? `<span class="tag sun"><span class="spinner"></span>scoring…</span>` : d.gate_pass ? `<span class="tag ok">passes your deal-breakers</span>` : `<span class="tag warn">fails a deal-breaker</span>`}<p class="small">${esc((d.summary || "").slice(0, 180))}${(d.summary || "").length > 180 ? "…" : ""}</p><div class="muted tiny">${((n) => `${n} house${n === 1 ? "" : "s"}`)(T.listings.filter((l) => l.trip_destination_id === d.id).length)} here</div></div>`).join("") || `<p class="empty">No places yet.</p>`}</div>`;
     $$("[data-open-dest]", el).forEach((c) => c.onclick = () => destModal(c.dataset.openDest));
     $("#f-place").onsubmit = async (e) => {
       e.preventDefault(); const text = new FormData(e.target).get("text").trim(); const b = e.target.querySelector("button"); b.disabled = true;
@@ -335,7 +344,7 @@
     const L = l.listings, noms = nomsFor(l.id);
     const img = (L.photos && L.photos[0]) || "";
     return `<div class="card house" data-open-house="${l.id}">
-      <div class="img" style="${img ? `background-image:url('${esc(img)}')` : ""}">${favBtn(l)}${isNew(l) ? `<span class="tag ok newtag">New</span>` : ""}</div>
+      ${img ? `<div class="img" style="background-image:url('${esc(img)}')">${favBtn(l)}${isNew(l) ? `<span class="tag ok newtag">New</span>` : ""}</div>` : (S.demo ? "" : `<div class="noimg">${isNew(l) ? `<span class="tag ok">New</span>` : "<span></span>"}${favBtn(l)}</div>`)}
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div class="t">${esc(L.title)}</div><span class="score">${l.status === "scored" ? l.total : "–"}<small>/100</small></span></div>
       <div class="muted tiny">${esc([L.city, L.state].filter(Boolean).join(", "))} · ${L.bedrooms ?? "?"} BR · ${L.bathrooms ?? "?"} BA${L.sleeps ? " · sleeps " + L.sleeps : ""}${L.price_night_cents ? " · " + money(L.price_night_cents) + "/night" : ""}</div>
       <div class="chips">${statusTag(l)}${l.is_sponsored ? `<span class="tag sponsored">Sponsored</span>` : ""}${l.added_via === "ai" ? `<span class="tag info">Found by search</span>` : ""}${gateTag(l, false)}${l.avail_status === "unavailable" ? `<span class="tag warn">not available</span>` : l.avail_status === "available" ? `<span class="tag ok">availability confirmed</span>` : ""}${calendarTag(l)}${noms.map((n) => `<span class="tag sun">★ ${esc(hhName(n.household_id))}</span>`).join("")}</div>
@@ -366,6 +375,7 @@
         ${S.demo ? "" : `<div class="chips"><button class="chipbtn ${houseFilter === "all" ? "on" : ""}" data-hf="all">All ${all.length}</button><button class="chipbtn ${houseFilter === "fav" ? "on" : ""}" data-hf="fav" ${nFav ? "" : "disabled"}>♥ My favorites ${nFav}</button><button class="chipbtn ${houseFilter === "new" ? "on" : ""}" data-hf="new" ${nNew ? "" : "disabled"}>New since I joined ${nNew}</button></div>`}</div>
       <div class="cards">${list.map(houseCard).join("") || `<p class="empty">No houses yet. Paste a listing link above, or open a place and search the web.</p>`}</div>`;
     $$("[data-open-house]", el).forEach((c) => c.onclick = () => houseModal(c.dataset.openHouse));
+    if (S.demo) { $("#add-house").hidden = true; return; }
     $$("[data-fav]", el).forEach((b) => b.onclick = async (e) => { e.stopPropagation(); await toggleFav(b.dataset.fav); renderTrip("houses"); });
     $$("[data-hf]", el).forEach((b) => b.onclick = () => { houseFilter = b.dataset.hf; renderTrip("houses"); });
     const fs = $("#f-submit"), fp = $("#f-preview");
@@ -650,8 +660,15 @@
     }
     if (S.demo) { S.demo = false; S.trip = null; ranking = null; }
     if (h.startsWith("#/welcome")) { renderLanding(); return; }
-    if (!S.session) { $("#userchip").hidden = true; if (pendingJoin || h.startsWith("#/signin")) renderAuth(pendingJoin); else if (h.startsWith("#/partners")) renderPartners(); else renderLanding(); return; }
+    if (!S.session) {
+      $("#userchip").hidden = true;
+      const deep = /^#\/(trip|new)\b/.test(h);   // e.g. a link in a reminder email
+      if (deep) keepNext(h);
+      if (pendingJoin || deep || h.startsWith("#/signin")) renderAuth(pendingJoin, deep); else if (h.startsWith("#/partners")) renderPartners(); else renderLanding();
+      return;
+    }
     if (!S.profile) await loadProfile();
+    if (h === "#/" || h.startsWith("#/signin")) { const next = takeNext(); if (next && next !== h) { go(next); return; } }
     if (h.startsWith("#/password")) { renderPassword(); return; }
     if (pendingJoin) {
       const code = pendingJoin; pendingJoin = null;
