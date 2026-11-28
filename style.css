@@ -127,3 +127,27 @@ h2 .fav { position: static; background: #eef0ec; vertical-align: middle; margin-
 .mention { color: var(--accent); }
 .noimg { display: flex; justify-content: space-between; align-items: center; }
 .noimg .fav { position: static; background: #eef0ec; }
+
+/* keyboard and screen-reader support */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.btn.primary:focus-visible, .steps .s.cur:focus-visible { outline-color: var(--ink); }
+main:focus { outline: none; }
+.skip { position: absolute; left: 8px; top: -60px; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 8px; z-index: 60; font-weight: 700; }
+.skip:focus { top: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* phone width */
+@media (max-width: 720px) { .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+code { overflow-wrap: anywhere; }
+.card { overflow-wrap: break-word; min-width: 0; }
+.userchip { white-space: nowrap; min-width: 0; }
+.userchip #user-name { overflow: hidden; text-overflow: ellipsis; max-width: 40vw; }
+@media (max-width: 560px) {
+  .brand small { display: none; }
+  .wrap { padding: 16px 12px 56px; }
+  h1 { font-size: 24px; }
+  .tab { padding: 10px 9px; font-size: 13.5px; }
+  .card { padding: 14px; } .card.pad { padding: 16px; }
+  .modal { padding: 0; } .modal-card { border-radius: 0; min-height: 100%; padding: 54px 16px 16px; }
+}

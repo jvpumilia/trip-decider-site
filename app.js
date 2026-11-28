@@ -12,10 +12,25 @@
   const fmtDate = (s) => s ? new Date(/^\d{4}-\d{2}-\d{2}$/.test(s) ? s + "T00:00:00" : s).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
   const fmtDT = (s) => s ? new Date(s).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
   let toastT; const toast = (m, ms = 3500) => { const t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), ms); };
-  const openModal = (html) => { $("#modal-body").innerHTML = html; $("#modal").hidden = false; document.body.style.overflow = "hidden"; };
-  const closeModal = () => { $("#modal").hidden = true; document.body.style.overflow = ""; };
+  $("#skip").onclick = (e) => { e.preventDefault(); $("#app").focus(); };   // must not touch the address: the hash is the route
+  // The house/place sheet. Keyboard users land on its close button, Tab stays inside it, and closing puts them back where they were.
+  let modalFrom = null;
+  const openModal = (html) => { if ($("#modal").hidden) modalFrom = document.activeElement; $("#modal-body").innerHTML = html; $("#modal").hidden = false; document.body.style.overflow = "hidden"; $("#modal-close").focus({ preventScroll: true }); };
+  const closeModal = () => { if ($("#modal").hidden) return; $("#modal").hidden = true; document.body.style.overflow = ""; if (modalFrom && modalFrom.isConnected) modalFrom.focus({ preventScroll: true }); modalFrom = null; };
   $("#modal-close").onclick = closeModal; $("#modal").onclick = (e) => { if (e.target === $("#modal")) closeModal(); };
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#modal").hidden) closeModal(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("#modal").hidden) { closeModal(); return; }
+    if (e.key === "Tab" && !$("#modal").hidden) {
+      const f = $$("#modal a[href], #modal button:not([disabled]), #modal input, #modal select, #modal textarea, #modal summary, #modal [tabindex]").filter((x) => x.offsetParent !== null);
+      if (!f.length) return; const first = f[0], last = f[f.length - 1];
+      if (!$("#modal").contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      return;
+    }
+    // cards that open on click also open with Enter or Space
+    if ((e.key === "Enter" || e.key === " ") && e.target === document.activeElement && e.target.getAttribute && e.target.getAttribute("role") === "button" && e.target.hasAttribute("tabindex")) { e.preventDefault(); e.target.click(); }
+  });
   const go = (hash) => { location.hash = hash; };
 
   const S = { session: null, profile: null, trip: null, demo: false };
@@ -220,7 +235,7 @@
   const onBallot = () => S.trip.listings.filter((l) => l.is_finalist && l.status === "scored" && l.avail_status !== "unavailable" && !S.trip.vetoes.some((v) => v.trip_listing_id === l.id));
   const isFav = (l) => S.trip.favs?.has(l.id);
   const isNew = (l) => !S.demo && S.trip.me && l.added_by !== uid() && !S.trip.seen?.has(l.id) && new Date(l.created_at).getTime() > new Date(S.trip.me.joined_at).getTime();
-  const favBtn = (l) => S.demo ? "" : `<button class="fav ${isFav(l) ? "on" : ""}" data-fav="${l.id}" title="${isFav(l) ? "Remove from my favorites" : "Save to my favorites (only you see this)"}" aria-label="favorite">${isFav(l) ? "♥" : "♡"}</button>`;
+  const favBtn = (l) => S.demo ? "" : `<button class="fav ${isFav(l) ? "on" : ""}" data-fav="${l.id}" title="${isFav(l) ? "Remove from my favorites" : "Save to my favorites (only you see this)"}" aria-label="${isFav(l) ? "Remove from my favorites" : "Save to my favorites"}" aria-pressed="${isFav(l) ? "true" : "false"}">${isFav(l) ? "♥" : "♡"}</button>`;
   async function toggleFav(id) {
     const l = S.trip.listings.find((x) => x.id === id); if (!l) return;
     if (isFav(l)) { await sb.from("favorites").delete().eq("user_id", uid()).eq("trip_listing_id", id); S.trip.favs.delete(id); }
@@ -291,7 +306,7 @@
     el.innerHTML = `
       <div class="card stack"${S.demo ? " hidden" : ""}><h3>Suggest a place</h3><p class="muted small">A town, a park, a resort, a region: the site works out where a group like yours would actually stay, scores it against your rules, estimates travel from every household, and pulls in any partner houses there.</p>
         <form id="f-place" class="row"><label class="f" style="flex:1">Where? <input name="text" required placeholder="e.g. Gatlinburg, Outer Banks, Yellowstone, Disney World"></label><button class="btn primary">Score this place</button></form><div id="place-progress" class="progress" hidden></div></div>
-      <div class="cards">${dests.map((d) => `<div class="card house" data-open-dest="${d.id}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div class="t">${esc(d.places?.facts?.display_name || d.places?.name)}<div class="muted tiny">${esc(d.places?.region)}, ${esc(d.places?.country)}${d.places?.elevation_ft != null ? " · " + d.places.elevation_ft.toLocaleString() + " ft" : ""}</div></div><span class="score">${d.total}<small>/100</small></span></div>${d.status !== "scored" ? `<span class="tag sun"><span class="spinner"></span>scoring…</span>` : d.gate_pass ? `<span class="tag ok">passes your deal-breakers</span>` : `<span class="tag warn">fails a deal-breaker</span>`}<p class="small">${esc((d.summary || "").slice(0, 180))}${(d.summary || "").length > 180 ? "…" : ""}</p><div class="muted tiny">${((n) => `${n} house${n === 1 ? "" : "s"}`)(T.listings.filter((l) => l.trip_destination_id === d.id).length)} here</div></div>`).join("") || `<p class="empty">No places yet.</p>`}</div>`;
+      <div class="cards">${dests.map((d) => `<div class="card house" data-open-dest="${d.id}" role="button" tabindex="0"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div class="t">${esc(d.places?.facts?.display_name || d.places?.name)}<div class="muted tiny">${esc(d.places?.region)}, ${esc(d.places?.country)}${d.places?.elevation_ft != null ? " · " + d.places.elevation_ft.toLocaleString() + " ft" : ""}</div></div><span class="score">${d.total}<small>/100</small></span></div>${d.status !== "scored" ? `<span class="tag sun"><span class="spinner"></span>scoring…</span>` : d.gate_pass ? `<span class="tag ok">passes your deal-breakers</span>` : `<span class="tag warn">fails a deal-breaker</span>`}<p class="small">${esc((d.summary || "").slice(0, 180))}${(d.summary || "").length > 180 ? "…" : ""}</p><div class="muted tiny">${((n) => `${n} house${n === 1 ? "" : "s"}`)(T.listings.filter((l) => l.trip_destination_id === d.id).length)} here</div></div>`).join("") || `<p class="empty">No places yet.</p>`}</div>`;
     $$("[data-open-dest]", el).forEach((c) => c.onclick = () => destModal(c.dataset.openDest));
     $("#f-place").onsubmit = async (e) => {
       e.preventDefault(); const text = new FormData(e.target).get("text").trim(); const b = e.target.querySelector("button"); b.disabled = true;
@@ -343,7 +358,7 @@
   function houseCard(l) {
     const L = l.listings, noms = nomsFor(l.id);
     const img = (L.photos && L.photos[0]) || "";
-    return `<div class="card house" data-open-house="${l.id}">
+    return `<div class="card house" data-open-house="${l.id}" role="button" tabindex="0">
       ${img ? `<div class="img" style="background-image:url('${esc(img)}')">${favBtn(l)}${isNew(l) ? `<span class="tag ok newtag">New</span>` : ""}</div>` : (S.demo ? "" : `<div class="noimg">${isNew(l) ? `<span class="tag ok">New</span>` : "<span></span>"}${favBtn(l)}</div>`)}
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div class="t">${esc(L.title)}</div><span class="score">${l.status === "scored" ? l.total : "–"}<small>/100</small></span></div>
       <div class="muted tiny">${esc([L.city, L.state].filter(Boolean).join(", "))} · ${L.bedrooms ?? "?"} BR · ${L.bathrooms ?? "?"} BA${L.sleeps ? " · sleeps " + L.sleeps : ""}${L.price_night_cents ? " · " + money(L.price_night_cents) + "/night" : ""}</div>
@@ -362,7 +377,7 @@
         <form id="f-preview" class="row"><label class="f" style="flex:1">Paste the listing link (Airbnb, VRBO, a cabin company…) <input name="url" type="url" placeholder="https://www.airbnb.com/rooms/…"></label><button class="btn primary">Read the listing</button><button class="btn" type="button" id="manual">Enter by hand</button></form>
         <form id="f-submit" class="stack" hidden>
           <p id="prefill-note" class="msg info" hidden></p>
-          <details class="stack"><summary class="small">Site blocked our reader? Paste the listing's text instead</summary><textarea id="paste-text" rows="5" placeholder="Select all the text on the listing page, copy, paste here"></textarea><button class="btn small" type="button" id="paste-go">Read the pasted text</button></details>
+          <details class="stack"><summary class="small">Site blocked our reader? Paste the listing's text instead</summary><textarea id="paste-text" aria-label="The listing's text" rows="5" placeholder="Select all the text on the listing page, copy, paste here"></textarea><button class="btn small" type="button" id="paste-go">Read the pasted text</button></details>
           <input type="hidden" name="url"><input type="hidden" name="photos"><input type="hidden" name="description"><input type="hidden" name="rating"><input type="hidden" name="review_count">
           <label class="f">Name of the house <input name="title" required></label>
           <div class="row"><label class="f">City / town <input name="city" required></label><label class="f">State / province <input name="state" required maxlength="40"></label></div>
@@ -428,7 +443,7 @@
         ${L.canonical_url ? `<a class="btn" id="listing-link" href="${esc(L.canonical_url)}" target="_blank" rel="noopener">${l.is_sponsored ? "Book direct with the owner ↗" : "Open the listing ↗"}</a>` : ""}
         ${(l.added_by === uid() || isOrg()) && l.status !== "scoring" ? `<button class="btn small" id="rescore">Re-score</button><button class="btn small" id="rephoto">Refresh photos</button>` : ""}
       </div>
-      ${l.is_sponsored ? `<details class="card"><summary><b>Ask the owner a question</b></summary><form id="f-inquire" class="stack" style="margin-top:10px"><textarea name="message" rows="3" maxlength="2000" required placeholder="e.g. Is there a bedroom and full bath on the entry level? Is the week of June 12 open?"></textarea><p class="muted tiny">Sending this shares your name and email address with the owner so they can reply to you. Nothing about you or your group is shared with them until you send.</p><div class="row"><button class="btn">Send to the owner</button></div></form></details>` : ""}
+      ${l.is_sponsored ? `<details class="card"><summary><b>Ask the owner a question</b></summary><form id="f-inquire" class="stack" style="margin-top:10px"><textarea name="message" aria-label="Your question for the owner" rows="3" maxlength="2000" required placeholder="e.g. Is there a bedroom and full bath on the entry level? Is the week of June 12 open?"></textarea><p class="muted tiny">Sending this shares your name and email address with the owner so they can reply to you. Nothing about you or your group is shared with them until you send.</p><div class="row"><button class="btn">Send to the owner</button></div></form></details>` : ""}
       <div class="card stack"><b>Availability for our dates</b>${calendarTag(l) ? `<div>${calendarTag(l)}</div>` : ""}<p class="muted tiny">The site can't read a host's calendar. When you check, record what you learned. "Not available" removes the house from the ballot; it is the only thing that does.</p>
         <div class="row"><button class="btn small ${l.avail_status === "available" ? "primary" : ""}" data-av="available">Confirmed open</button><button class="btn small danger" data-av="unavailable">Not available for our dates</button><button class="btn small ghost" data-av="unknown">Clear</button></div>
         ${l.avail_note ? `<div class="muted tiny">${esc(l.avail_note)}</div>` : ""}
@@ -505,9 +520,9 @@
     const since = S.demo ? "9999" : (T.me?.chat_read_at || T.me?.joined_at || "");
     el.innerHTML = `<div class="card stack"><h3>Family chat</h3><p class="muted small">One thread for everyone. Tag a house so the conversation stays attached to it. Type @ and a name to get someone's attention; they'll get an email.</p>
       <div id="chat-list" style="max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:10px">${msgs.map((m) => { const t = tagOf(m); const toMe = !S.demo && (m.mentions || []).includes(uid()); const fresh = m.user_id !== uid() && m.created_at > since; return `<div class="chatmsg ${toMe ? "tome" : ""} ${fresh ? "fresh" : ""}"><div class="avatar">${esc(nameOf(m.user_id).split(/\s+/).map((x) => x[0]).join("").slice(0, 2).toUpperCase())}</div><div style="min-width:0"><div class="tiny"><b>${esc(nameOf(m.user_id))}</b> <span class="muted">${fmtDT(m.created_at)}</span>${t ? ` · <a href="#" data-open-house="${t.id}">${esc(t.listings.title.slice(0, 40))}</a>` : ""}${fresh ? ` <span class="tag ok">new</span>` : ""}</div><div style="white-space:pre-wrap">${show(m.body)}</div></div></div>`; }).join("") || `<p class="empty">No messages yet. Say hello.</p>`}</div>
-      <form id="f-chat" class="stack"><textarea name="body" rows="2" maxlength="4000" placeholder="Say something… type @ and a name to mention someone" required></textarea>
+      <form id="f-chat" class="stack"><textarea name="body" rows="2" maxlength="4000" aria-label="Your message" placeholder="Say something… type @ and a name to mention someone" required></textarea>
         <div class="chips">${names.filter((n) => n.id !== (S.demo ? "" : uid())).sort((a, b) => a.name.localeCompare(b.name)).map((n) => `<button type="button" class="chipbtn" data-at="${esc(n.name)}">@${esc(n.name)}</button>`).join("")}<button type="button" class="chipbtn" data-at="everyone">@everyone</button></div>
-        <div class="row"><select name="tag" style="max-width:320px"><option value="">No house tagged</option>${T.listings.map((l) => `<option value="${l.id}">${esc(l.listings.title.slice(0, 50))}</option>`).join("")}</select><button class="btn primary">Send</button></div></form></div>`;
+        <div class="row"><select name="tag" aria-label="Tag a house" style="max-width:320px"><option value="">No house tagged</option>${T.listings.map((l) => `<option value="${l.id}">${esc(l.listings.title.slice(0, 50))}</option>`).join("")}</select><button class="btn primary">Send</button></div></form></div>`;
     wireOpeners(el);
     const list = $("#chat-list"); list.scrollTop = list.scrollHeight;
     const ta = $("#f-chat textarea");
