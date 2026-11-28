@@ -2,6 +2,8 @@
    database under row-level security; the AI work goes through the edge functions (signup, rules, ingest, tally). */
 (() => {
   const CFG = window.TD_CONFIG;
+  // Error monitoring: uncaught errors and failed server calls go to Sentry (no personal data, no session replay).
+  try { if (window.Sentry && CFG.SENTRY_DSN && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.Sentry.init({ dsn: CFG.SENTRY_DSN, tracesSampleRate: 0, sendDefaultPii: false, environment: "production" }); } catch { /* never block the app */ }
   const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY);
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -23,7 +25,7 @@
     const { data: { session } } = await sb.auth.getSession();
     const res = await fetch(`${CFG.SUPABASE_URL}/functions/v1/${name}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY, Authorization: `Bearer ${session?.access_token || CFG.SUPABASE_KEY}` }, body: JSON.stringify(body) });
     let j = null; try { j = await res.json(); } catch { j = null; }
-    if (!res.ok) { const e = new Error(j?.error || `Request failed (${res.status})`); e.status = res.status; e.extra = j; throw e; }
+    if (!res.ok) { const e = new Error(j?.error || `Request failed (${res.status})`); e.status = res.status; e.extra = j; if (res.status >= 500) { try { window.Sentry?.captureException(e, { tags: { fn: name, action: body?.action || "" } }); } catch { /* ignore */ } } throw e; }
     return j;
   }
   window.TD.callFn = callFn;
